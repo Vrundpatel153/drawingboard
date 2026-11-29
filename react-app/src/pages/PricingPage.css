@@ -527,8 +527,10 @@
 
 .pricing-page-root #deliverables-v17 .pin svg {
   width: 100%;
-  height: 150px;
-  margin-top: auto;
+  max-width: 260px;
+  height: 180px;
+  margin: 16px auto 0;
+  display: block;
 }
 
 .pricing-page-root #deliverables-v17 .pin svg [stroke] {
