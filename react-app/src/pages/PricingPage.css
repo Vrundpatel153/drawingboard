@@ -728,38 +728,7 @@
   flex-wrap: wrap;
 }
 
-/* Footer */
-.pricing-page-root footer {
-  border-top: 1px solid var(--line);
-  padding: 35px 0;
-  background: var(--p);
-}
-
-.pricing-page-root .footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.pricing-page-root .footer-links {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.pricing-page-root .footer-links a {
-  text-decoration: none;
-  color: var(--ink);
-  transition: opacity 0.2s;
-}
-
-.pricing-page-root .footer-links a:hover {
-  opacity: 0.7;
-}
+/* Legacy footer styles removed in favor of EditorialFooter */
 
 .pricing-page-root .menu {
   display: none;

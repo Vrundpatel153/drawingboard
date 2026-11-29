@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import { WHATSAPP_NUMBER } from '../utils/siteConfig';
+import EditorialFooter from '../components/EditorialFooter';
 import './PricingPage.css';
 
 const SERVICES_DATA = [
@@ -637,19 +638,8 @@ export default function PricingPage() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer>
-        <div className="wrap footer-content">
-          <span className="logo">THE DRAWING BOARD.</span>
-          <div className="footer-links">
-            <Link to="/">Home</Link>
-            <Link to="/work">Work</Link>
-            <Link to="/services">Services</Link>
-            <Link to="/brand-readiness">Brand Readiness</Link>
-            <a href="#">Back to top ↑</a>
-          </div>
-        </div>
-      </footer>
+      {/* Editorial Global Footer */}
+      <EditorialFooter />
     </div>
   );
 }

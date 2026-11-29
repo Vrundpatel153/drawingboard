@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import { WHATSAPP_NUMBER } from '../utils/siteConfig';
+import EditorialFooter from '../components/EditorialFooter';
 import './NewHomePage.css';
 
 const WORDS = ['brands', 'packaging', 'websites', 'launches'];
@@ -715,35 +716,8 @@ export default function NewHomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer style={{ position: 'relative' }}>
-        <svg className="pen2" viewBox="0 0 250 340" aria-hidden="true">
-          <use href="#newhome-penn" />
-        </svg>
-        <div className="wrap">
-          <p className="mono">/ Founders, start here</p>
-          <h2 className="d" style={{ marginTop: '14px' }}>
-            Your shelf<br />is <span>waiting.</span>
-          </h2>
-          <div style={{ marginTop: '28px', display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-            <Link className="btn" to="/brand-readiness">
-              Start a project ↗
-            </Link>
-            <Link className="btn y" to="/pricing">
-              View Pricing Guide ↗
-            </Link>
-          </div>
-          <div className="bar mono">
-            <span>© 2026 The Drawing Board Studio</span>
-            <span>
-              <a href="https://linkedin.com/company/thedrawingboard" target="_blank" rel="noreferrer">LinkedIn</a> ·{' '}
-              <a href="https://twitter.com/thedrawingboard" target="_blank" rel="noreferrer">X</a> ·{' '}
-              <a href="mailto:hello@drawingsboard.com">Email</a>
-            </span>
-            <span>Designed by people, proofed by Kern</span>
-          </div>
-        </div>
-      </footer>
+      {/* Editorial Global Footer */}
+      <EditorialFooter />
 
       {/* Quick View Case Modal */}
       {activeModalCase && (
