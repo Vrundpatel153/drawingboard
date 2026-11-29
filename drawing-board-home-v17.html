@@ -6,6 +6,13 @@
 <title>The Drawing Board — Draw first. Argue later.</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&amp;family=Big+Shoulders+Display:wght@800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
 <style>
+@font-face {
+  font-family: 'Naugh';
+  src: url('/fonts/naugh/naugh.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 :root{--paper:#FCFAEF;--ink:#2B2675;--blue:#D1D84E;--hi:#FCFAEF;--hot:#D1D84E;--card:#FCFAEF;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
@@ -25,7 +32,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .btn:hover{transform:translateY(-3px)}
 .btn.y{background:var(--hi);color:#2B2675}
 .hero{padding:clamp(36px,6vw,80px) 0 0;position:relative}
-.hero h1{font-size:clamp(72px,17vw,300px)}
+.hero h1{font-family:'Naugh','Big Shoulders Display','Bricolage Grotesque',sans-serif;font-weight:400;letter-spacing:-.04em;line-height:.88;font-size:clamp(65px,15vw,260px)}
 .hero h1 .l2{display:block}
 .hl{background:linear-gradient(transparent 62%,var(--hi) 62%);color:var(--ink);padding:0 .06em}
 .blue{color:var(--blue)}
