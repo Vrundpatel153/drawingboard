@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Naugh';
+  src: url('/fonts/naugh/naugh.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 .pricing-page-root {
   --o: #2B2675;
   --p: #FCFAEF;
@@ -8,7 +16,7 @@
   --accent: #2B2675;
   --lime: #D1D84E;
   --lavender: #A99BF7;
-  --orange: #EB903D;
+  --orange: #ED913C;
   --vista: #FCFAEF;
 
   background: var(--p);
@@ -161,10 +169,10 @@
 .pricing-page-root .hero h1 {
   position: relative;
   text-align: center;
-  font-family: 'Bricolage Grotesque', Arial, sans-serif;
-  font-weight: 800;
-  line-height: 0.88;
-  letter-spacing: -0.075em;
+  font-family: 'Naugh', 'Bricolage Grotesque', Arial, sans-serif;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
   font-size: clamp(48px, 9vw, 120px);
   margin: 30px auto 25px;
   color: var(--ink);

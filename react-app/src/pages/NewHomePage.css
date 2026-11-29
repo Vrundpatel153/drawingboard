@@ -1,11 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
+@font-face {
+  font-family: 'Naugh';
+  src: url('/fonts/naugh/naugh.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 .newhome-root {
   --paper: #FCFAEF;
   --ink: #2B2675;
   --lime: #D1D84E;
   --lavender: #A99BF7;
-  --orange: #EB903D;
+  --orange: #ED913C;
   --card: #FCFAEF;
   --line: rgba(43, 38, 117, 0.2);
 
@@ -216,9 +224,13 @@
 }
 
 .newhome-root .hero h1 {
-  font-size: clamp(68px, 16vw, 240px);
+  font-family: 'Naugh', 'Big Shoulders Display', 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(58px, 13.5vw, 210px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  font-weight: 400;
   color: var(--ink);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .newhome-root .hero h1 .l2 {
