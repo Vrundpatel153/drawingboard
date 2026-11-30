@@ -105,23 +105,29 @@ export default function NewContactPage() {
       {/* Hero Header */}
       <header className="hero">
         <div className="wrap">
-          <div className="pen" aria-hidden="true">
-            <span className="bub">Kern. Ring ring. I’ll pick up.</span>
-            <svg viewBox="0 0 250 340"><use href="#newcontact-penn" /></svg>
-          </div>
-          <p className="mono" style={{ marginBottom: '20px' }}>Contact · 15-minute calls · Briefs welcome</p>
-          <h1 className="d">
-            Got a<br />project?<span className="l2">Or just <span className="hl">hello?</span></span>
-          </h1>
-          <div className="row">
-            <p>Tell us what you’re building. A senior designer reads every message and replies personally.</p>
-            <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-              <Link className="btn" to="/brand-readiness">
-                Send a brief ↗
-              </Link>
-              <a className="btn y" href="mailto:hello@drawingsboard.com?subject=15-minute%20discovery%20call">
-                Book a call
-              </a>
+          <div className="hero-grid">
+            <div className="hero-content">
+              <p className="mono" style={{ marginBottom: '16px' }}>Contact · 15-minute calls · Briefs welcome</p>
+              <h1 className="d">
+                Got a project?<span className="l2">Or just <span className="hl">hello?</span></span>
+              </h1>
+              <div className="row">
+                <p>Tell us what you’re building. A senior designer reads every message and replies personally.</p>
+                <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+                  <Link className="btn" to="/brand-readiness">
+                    Send a brief ↗
+                  </Link>
+                  <a className="btn y" href="mailto:hello@drawingsboard.com?subject=15-minute%20discovery%20call">
+                    Book a call
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div className="hero-mascot" aria-hidden="true">
+              <div className="pen">
+                <span className="bub">Kern. Ring ring. I’ll pick up.</span>
+                <svg viewBox="0 0 250 340"><use href="#newcontact-penn" /></svg>
+              </div>
             </div>
           </div>
         </div>
@@ -192,7 +198,7 @@ export default function NewContactPage() {
       {/* Form Section */}
       <section className="yel" id="write">
         <div className="wrap">
-          <h2 className="d" style={{ fontSize: 'clamp(44px, 9vw, 140px)' }}>
+          <h2 className="d" style={{ fontSize: 'clamp(34px, 5.2vw, 68px)', lineHeight: 0.96, marginBottom: '24px' }}>
             Prefer to<br />type it out?
           </h2>
           <form className="fm" onSubmit={handleSubmit} noValidate>
@@ -344,7 +350,14 @@ export default function NewContactPage() {
         <Link className="l" to="/brand-readiness" data-l="Get a quote" aria-label="Get a quote">
           ↗
         </Link>
-        <a className="i" href="mailto:hello@drawingsboard.com?subject=Hello" data-l="Chat with us" aria-label="Chat with us">
+        <a
+          className="i"
+          href="https://wa.me/919428859768?text=Hello%20The%20Drawing%20Board%2C%20I%20am%20interested%20in%20discussing%20a%20project!"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-l="Chat on WhatsApp"
+          aria-label="Chat on WhatsApp"
+        >
           ↗
         </a>
       </div>

@@ -228,10 +228,10 @@
   text-align: center;
   font-family: 'Naugh', 'Bricolage Grotesque', Arial, sans-serif;
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.04em;
-  font-size: clamp(48px, 9vw, 120px);
-  margin: 30px auto 25px;
+  font-size: clamp(36px, 5.5vw, 76px);
+  margin: 24px auto 20px;
   color: var(--ink);
   max-width: 950px;
 }
@@ -883,9 +883,9 @@
   }
 
   .pricing-page-root .hero h1 {
-    font-size: clamp(42px, 12vw, 84px);
-    margin: 20px auto 16px;
-    line-height: 0.9;
+    font-size: clamp(32px, 8.5vw, 56px);
+    margin: 18px auto 14px;
+    line-height: 0.95;
   }
 
   .pricing-page-root .tag {

@@ -1,7 +1,17 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { WHATSAPP_URL } from '../utils/siteConfig';
 
 export default function WhatsAppButton() {
+  const location = useLocation();
+  const hasCustomFab = ['/newcontact', '/newhome', '/pricing'].some((p) =>
+    location.pathname.startsWith(p)
+  );
+
+  if (hasCustomFab) {
+    return null;
+  }
+
   return (
     <>
       <style>{`
@@ -11,6 +21,9 @@ export default function WhatsAppButton() {
           right: 24px;
           z-index: 999999;
           pointer-events: auto;
+        }
+        body:has(.fab) .floating-wa-btn {
+          display: none !important;
         }
         /* Hide floating button on mobile layout since WhatsApp icon is integrated inside sticky CTA bar */
         @media (max-width: 768px) {
