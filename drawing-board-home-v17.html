@@ -24,10 +24,15 @@ a{color:inherit;text-decoration:none}
 .d{font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.84}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--paper);border-bottom:1.5px solid var(--ink)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px;gap:14px}
-.logo{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:20px}
+.logo{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:20px;white-space:nowrap;display:inline-flex;align-items:center}
 .logo i{font-style:normal;background:var(--blue);color:#2B2675;padding:2px 8px;border-radius:6px;margin-right:6px}
 .links{display:flex;gap:24px}.links a:hover{color:var(--blue)}
-@media(max-width:760px){.links{display:none}}
+@media(max-width:760px){
+  nav .wrap{height:auto;min-height:56px;padding:8px 16px}
+  .logo{font-size:clamp(15px,4.2vw,19px);white-space:nowrap}
+  .links{display:none}
+  nav .btn{padding:8px 14px;font-size:13px;white-space:nowrap;flex-shrink:0}
+}
 .btn{display:inline-flex;gap:10px;align-items:center;background:var(--blue);color:#2B2675;padding:14px 26px;border-radius:99px;font-weight:800;border:1.5px solid var(--ink);box-shadow:0 8px 20px rgba(43,38,117,.12);transition:.15s}
 .btn:hover{transform:translateY(-3px)}
 .btn.y{background:var(--hi);color:#2B2675}

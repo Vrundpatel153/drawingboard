@@ -9,12 +9,19 @@
 }
 
 .newcontact-root {
-  --paper: #FCFAEF;
-  --ink: #2B2675;
-  --blue: #2B2675;
-  --hi: #D1D84E;
-  --hot: #A99BF7;
-  --card: #ffffff;
+  --deep-indigo: #2B2675;
+  --apple-green: #D1D84E;
+  --lavender: #A99BF7;
+  --orange: #ED913C;
+  --warm-ivory: #FCFAEF;
+
+  /* Strict Semantic Mappings */
+  --paper: var(--warm-ivory);
+  --ink: var(--deep-indigo);
+  --blue: var(--deep-indigo);
+  --hi: var(--apple-green);
+  --hot: var(--lavender);
+  --card: var(--warm-ivory);
   --line: rgba(43, 38, 117, 0.2);
 
   background: var(--paper);
@@ -341,8 +348,8 @@
 
 /* Form Section */
 .newcontact-root .yel {
-  background: #E4DEFC;
-  color: #2B2675;
+  background: var(--lavender);
+  color: var(--deep-indigo);
 }
 
 .newcontact-root .fm {
@@ -363,9 +370,9 @@
   border: 1.5px solid var(--ink);
   border-radius: 18px;
   padding: 14px 18px;
-  background: #fff;
+  background: var(--paper);
   font: inherit;
-  color: #2B2675;
+  color: var(--ink);
   font-size: 16px;
 }
 
@@ -414,10 +421,10 @@
 }
 
 .newcontact-root .rg div {
-  border: 1.5px solid #2B2675;
+  border: 1.5px solid var(--deep-indigo);
   border-radius: 28px;
   padding: 26px;
-  background: #fff;
+  background: var(--paper);
   transition: all 0.2s;
 }
 
@@ -658,17 +665,31 @@
 /* Responsive Media Queries */
 @media (max-width: 820px) {
   .newcontact-root > nav .wrap {
-    height: 56px;
+    height: auto;
+    min-height: 56px;
+    padding: 8px 16px;
+  }
+
+  .newcontact-root .logo {
+    font-size: clamp(15px, 4.2vw, 19px);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .newcontact-root .links {
     display: none;
   }
 
+  .newcontact-root .nav-actions {
+    flex-shrink: 0;
+  }
+
   .newcontact-root .menu-btn {
     display: block;
     padding: 6px 12px;
     font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .newcontact-root .nav-actions .btn {

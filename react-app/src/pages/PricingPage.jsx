@@ -302,7 +302,7 @@ export default function PricingPage() {
             </h1>
             <p className="hero-subtext">Know what goes in. Know what comes out.</p>
 
-            <svg aria-hidden="true" className="art" viewBox="0 0 480 260">
+            <svg aria-hidden="true" className="art" viewBox="-20 -20 520 300" style={{ overflow: 'visible' }}>
               <g fill="none" stroke="#A99BF7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.5">
                 <path d="M30 185Q95 100 145 170L195 200M450 185Q385 100 335 170L285 200"></path>
                 <path d="M195 200Q240 220 285 200"></path>
@@ -422,7 +422,7 @@ export default function PricingPage() {
                   {`0${pinnedStep + 1} / ${activeService.chapters[pinnedStep] ? activeService.chapters[pinnedStep][0] : ''}`}
                 </div>
                 <h3 id="stepTitle">{stepTitles[pinnedStep] || activeService.chapters[pinnedStep]?.[0]}</h3>
-                <svg aria-hidden="true" viewBox="0 0 250 210">
+                <svg aria-hidden="true" viewBox="-25 -25 300 260" style={{ overflow: 'visible' }}>
                   <g fill="none" stroke="#A99BF7" strokeWidth="2.5">
                     <circle cx="125" cy="105" r="46"></circle>
                     <ellipse cx="125" cy="105" rx="100" ry="24"></ellipse>

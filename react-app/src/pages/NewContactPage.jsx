@@ -173,7 +173,7 @@ export default function NewContactPage() {
 
             <a
               className="c s4"
-              style={{ '--b': '#FFFFFF', '--t': '#2B2675' }}
+              style={{ '--b': '#FCFAEF', '--t': '#2B2675' }}
               href="mailto:hello@drawingsboard.com?subject=Hello"
             >
               <span className="mono"><span>Option 03</span><span>→</span></span>
