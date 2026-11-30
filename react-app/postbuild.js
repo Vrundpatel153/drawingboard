@@ -579,6 +579,12 @@ async function run() {
       schemas: [buildFaqSchema(FAQ_BRANDING)]
     },
     {
+      route: '/newcontact',
+      title: 'Contact The Drawing Board — Got a project? Or just hello?',
+      description: 'Tell us what you’re building. 15-minute discovery calls, briefs welcome, fixed-scope sprints.',
+      schemas: [buildFaqSchema(FAQ_BRANDING)]
+    },
+    {
       route: '/contact',
       title: 'Initiate a Project Sprint | The Drawing Board',
       description: 'Book a 15-minute discovery call or submit your project brief directly to The Drawing Board.',
