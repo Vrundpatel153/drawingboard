@@ -22,8 +22,9 @@ a{color:inherit;text-decoration:none}
 .mono{font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
 .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3.5vw,44px)}
 .d{font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.84}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--paper);border-bottom:1.5px solid var(--ink)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px;gap:14px}
+nav:not(.tdb-footer nav){position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--paper);border-bottom:1.5px solid var(--ink)}
+nav:not(.tdb-footer nav) .wrap{display:flex;justify-content:space-between;align-items:center;height:62px;gap:14px}
+.tdb-footer nav{background:transparent !important;position:static !important;border:none !important;box-shadow:none !important}
 .logo{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:20px;white-space:nowrap;display:inline-flex;align-items:center}
 .logo i{font-style:normal;background:var(--blue);color:#2B2675;padding:2px 8px;border-radius:6px;margin-right:6px}
 .links{display:flex;gap:24px}.links a:hover{color:var(--blue)}

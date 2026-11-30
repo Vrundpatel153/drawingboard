@@ -197,6 +197,10 @@
   border-bottom: 1.5px solid var(--ink);
 }
 
+.newcontact-root .hero .wrap {
+  position: relative;
+}
+
 .newcontact-root .hero h1 {
   font-size: clamp(64px, 16vw, 240px);
   color: var(--ink);
@@ -208,7 +212,7 @@
 }
 
 .newcontact-root .hl {
-  background: linear-gradient(transparent 62%, var(--hi) 62%);
+  background: linear-gradient(transparent 72%, var(--hi) 72%);
   color: var(--ink);
   padding: 0 0.06em;
 }
@@ -636,9 +640,9 @@
 /* Pen mascot & bubble */
 .newcontact-root .pen {
   position: absolute;
-  right: 3%;
-  top: 10%;
-  width: clamp(100px, 16vw, 240px);
+  right: clamp(16px, 4vw, 60px);
+  top: clamp(16px, 2vw, 40px);
+  width: clamp(110px, 16vw, 240px);
   z-index: 5;
 }
 

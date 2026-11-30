@@ -42,68 +42,125 @@
 }
 
 /* Nav */
-.pricing-page-root header {
+.pricing-page-root .top-nav,
+.pricing-page-root > nav {
   position: sticky;
   top: 0;
   z-index: 50;
   background: var(--p);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1.5px solid var(--ink);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
-.pricing-page-root .nav {
+.pricing-page-root .top-nav .wrap,
+.pricing-page-root > nav .wrap {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 68px;
-  gap: 20px;
+  height: 66px;
+  gap: 16px;
 }
 
 .pricing-page-root .logo {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
   color: var(--ink);
-  text-decoration: none;
-}
-
-.pricing-page-root .navlinks {
-  display: flex;
-  gap: 24px;
+  display: inline-flex;
   align-items: center;
-}
-
-.pricing-page-root .navlinks a {
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--ink);
+  white-space: nowrap;
   text-decoration: none;
-  transition: opacity 0.2s;
 }
 
-.pricing-page-root .navlinks a:hover {
-  opacity: 0.7;
-}
-
-.pricing-page-root .navlinks a.pill {
+.pricing-page-root .logo i {
+  font-style: normal;
   background: var(--lime);
-  color: var(--ink) !important;
-  padding: 9px 18px;
-  font-size: 13px;
+  color: #2B2675;
+  padding: 2px 8px;
   border-radius: 6px;
-  border: 1px solid var(--ink);
+  margin-right: 8px;
+  font-size: 15px;
 }
 
-.pricing-page-root .navlinks a.pill:hover {
-  background: var(--ink);
-  color: var(--p) !important;
+.pricing-page-root .links {
+  display: flex;
+  gap: 22px;
+}
+
+.pricing-page-root .links a {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.pricing-page-root .links a:hover {
+  color: var(--lavender);
 }
 
 .pricing-page-root .nav-actions {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.pricing-page-root .nav-actions .btn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--lime);
+  color: #2B2675;
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 13px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 4px 12px rgba(43, 38, 117, 0.15);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.pricing-page-root .nav-actions .btn:hover {
+  transform: translateY(-2px);
+  background: var(--ink);
+  color: var(--p);
+}
+
+.pricing-page-root .menu-btn {
+  display: none;
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 8px 16px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: inherit;
+}
+
+.pricing-page-root .mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--p);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 20px clamp(16px, 3.5vw, 44px);
+}
+
+.pricing-page-root .mobile-links a {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .pricing-page-root .currency-toggle {
@@ -745,16 +802,38 @@
 }
 
 @media (max-width: 820px) {
-  .pricing-page-root .nav {
+  .pricing-page-root .top-nav .wrap,
+  .pricing-page-root > nav .wrap {
     height: auto;
     min-height: 56px;
-    padding: 6px 0;
+    padding: 8px 16px;
   }
 
   .pricing-page-root .logo {
-    font-size: clamp(15px, 4vw, 19px);
+    font-size: clamp(15px, 4.2vw, 19px);
     white-space: nowrap;
     line-height: 1.1;
+    flex-shrink: 0;
+  }
+
+  .pricing-page-root .links {
+    display: none;
+  }
+
+  .pricing-page-root .nav-actions {
+    flex-shrink: 0;
+  }
+
+  .pricing-page-root .nav-actions .btn {
+    display: none;
+  }
+
+  .pricing-page-root .menu-btn {
+    display: block;
+    padding: 6px 12px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .pricing-page-root .currency-toggle {

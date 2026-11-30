@@ -11,11 +11,19 @@ footer.tdb-footer {
   border-top: 1px solid rgba(169, 155, 247, 0.4);
 }
 
-.tdb-footer nav {
+.tdb-footer nav,
+.tdb-footer .footer-grid nav,
+footer.tdb-footer nav {
   background: transparent !important;
   position: static !important;
   border: none !important;
   backdrop-filter: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: block !important;
 }
 
 .tdb-footer .wrap {

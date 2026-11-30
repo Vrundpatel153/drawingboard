@@ -242,9 +242,20 @@ export default function PricingPage() {
   return (
     <div className="pricing-page-root">
       {/* Sticky Header */}
-      <header>
-        <div className="wrap nav">
-          <Link to="/" className="logo">THE DRAWING BOARD.</Link>
+      {/* Navigation */}
+      <nav aria-label="Primary" role="navigation" className="top-nav">
+        <div className="wrap">
+          <Link to="/newhome" className="logo">
+            <i>TDB</i>The Drawing Board
+          </Link>
+          <div className="links mono">
+            <Link to="/work">Work</Link>
+            <Link to="/services">Services</Link>
+            <Link to="/pricing">Pricing</Link>
+            <Link to="/studio">Studio</Link>
+            <Link to="/brand-readiness">Brand Readiness</Link>
+            <Link to="/newcontact">Contact</Link>
+          </div>
           <div className="nav-actions">
             <div className="currency-toggle" role="group" aria-label="Currency selector">
               <button
@@ -262,31 +273,31 @@ export default function PricingPage() {
                 USD $
               </button>
             </div>
+            <Link className="btn" to="/brand-readiness">
+              Let’s talk ↗
+            </Link>
             <button
-              className="menu"
-              aria-expanded={menuOpen}
+              className="menu-btn"
               onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
             >
-              Menu
+              {menuOpen ? 'Close −' : 'Menu +'}
             </button>
           </div>
-          <nav className={`navlinks ${menuOpen ? 'open' : ''}`}>
-            <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
+        </div>
+        {menuOpen && (
+          <div className="mobile-links mono">
             <Link to="/work" onClick={() => setMenuOpen(false)}>Work</Link>
             <Link to="/services" onClick={() => setMenuOpen(false)}>Services</Link>
-            <a href="#pricing" onClick={() => setMenuOpen(false)}>Pricing</a>
+            <Link to="/pricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
+            <Link to="/studio" onClick={() => setMenuOpen(false)}>Studio</Link>
             <Link to="/brand-readiness" onClick={() => setMenuOpen(false)}>Brand Readiness</Link>
-            <a
-              href="#enquire"
-              className="pill"
-              onClick={() => setMenuOpen(false)}
-            >
-              Start a project ↗
-            </a>
-          </nav>
-        </div>
+            <Link to="/newcontact" onClick={() => setMenuOpen(false)}>Contact</Link>
+          </div>
+        )}
         <div className="progress" style={{ width: `${scrollProgress}%` }}></div>
-      </header>
+      </nav>
 
       <main>
         {/* Hero Section */}
