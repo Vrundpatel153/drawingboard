@@ -374,6 +374,83 @@
   flex-wrap: wrap;
 }
 
+/* Trusted By Ambitious Brands Global (V2 Deep Indigo Theme) */
+.newhome-root .nh-logo-marquee-section {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 46px 0;
+  overflow: hidden;
+  width: 100%;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.newhome-root .nh-marquee-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--lime);
+  text-align: center;
+  margin-bottom: 26px;
+  font-weight: 600;
+}
+
+.newhome-root .nh-marquee-row {
+  overflow: hidden;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.newhome-root .nh-marquee-row:last-child {
+  margin-bottom: 0;
+}
+
+.newhome-root .nh-marquee-track {
+  display: flex;
+  gap: 44px;
+  align-items: center;
+  white-space: nowrap;
+  width: max-content;
+  animation: nh-logo-scroll 22s linear infinite;
+}
+
+.newhome-root .nh-marquee-track.rtl {
+  animation-direction: reverse;
+}
+
+.newhome-root .nh-marquee-track.slow {
+  animation-duration: 30s;
+}
+
+.newhome-root .nh-marquee-track.fast {
+  animation-duration: 18s;
+}
+
+.newhome-root .nh-marquee-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.newhome-root .nh-marquee-item img {
+  height: 26px;
+  width: auto;
+  opacity: 0.85;
+  filter: brightness(0) invert(1);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.newhome-root .nh-marquee-item img:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+@keyframes nh-logo-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 /* Orbital Hero Art */
 .newhome-root .hero-art {
   display: grid;

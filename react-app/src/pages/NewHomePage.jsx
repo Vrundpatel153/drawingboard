@@ -7,6 +7,45 @@ import './NewHomePage.css';
 
 const WORDS = ['brands', 'packaging', 'websites', 'launches'];
 
+const ROW1_LOGOS = [
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473008/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_clip_path_group.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473009/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001687.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473009/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001964.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473010/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001965.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473010/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001966.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473011/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000002217.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473012/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000002324.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473012/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000003522.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473013/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000003523.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473014/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000004603.png'
+];
+
+const ROW2_LOGOS = [
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473014/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_13.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473014/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_17_2.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473015/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_18_4.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473015/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_19_2.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473016/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_2_6.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473017/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_20_3.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473017/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_24_2.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473017/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_25_2.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473018/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_26_2.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473019/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_30_1.png'
+];
+
+const ROW3_LOGOS = [
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473019/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_4_6.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473019/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5_5.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473020/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5137_1.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473020/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5138_2.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473021/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5139_1.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473021/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5140_3.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473021/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5141_3.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473022/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5145.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473022/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5148.png',
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473023/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_6_9.png'
+];
+
 const CASE_STUDIES = [
   {
     slug: 'after8®---reimagining-intimacy-for-a-new-generation.',
@@ -412,34 +451,40 @@ export default function NewHomePage() {
               </a>
             </div>
           </div>
-
-          {/* Orbital Hero Art from Immersive V17 */}
-          <div className="hero-art">
-            <p>
-              Good thinking.<br />
-              Distinctive design.<br />
-              <b style={{ color: 'var(--ink)' }}>Real-world impact.</b>
-            </p>
-            <svg
-              aria-label="Original abstract drawing of ideas coming together"
-              role="img"
-              viewBox="0 0 320 290"
-              style={{ overflow: 'visible' }}
-            >
-              <g fill="none" stroke="#2B2675" strokeWidth="2">
-                <circle cx="160" cy="145" r="65"></circle>
-                <g className="orbit">
-                  <ellipse cx="160" cy="145" rx="125" ry="40"></ellipse>
-                  <ellipse cx="160" cy="145" rx="125" ry="40" transform="rotate(60 160 145)"></ellipse>
-                  <ellipse cx="160" cy="145" rx="125" ry="40" transform="rotate(120 160 145)"></ellipse>
-                  <circle cx="285" cy="145" fill="#D1D84E" r="9"></circle>
-                </g>
-              </g>
-              <path d="M160 110v70M125 145h70M135 120l50 50M185 120l-50 50" stroke="#2B2675" strokeLinecap="round" strokeWidth="10"></path>
-            </svg>
-          </div>
         </div>
       </header>
+
+      {/* Trusted By Ambitious Brands Global (V2 Deep Indigo Theme) */}
+      <section className="nh-logo-marquee-section" aria-label="Trusted by ambitious brands globally">
+        <div className="nh-marquee-title">TRUSTED BY AMBITIOUS BRANDS GLOBAL</div>
+        <div className="nh-marquee-row">
+          <div className="nh-marquee-track fast">
+            {ROW1_LOGOS.concat(ROW1_LOGOS).map((logo, i) => (
+              <div key={i} className="nh-marquee-item">
+                <img src={logo} alt={`Trusted brand ${i + 1}`} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="nh-marquee-row">
+          <div className="nh-marquee-track rtl">
+            {ROW2_LOGOS.concat(ROW2_LOGOS).map((logo, i) => (
+              <div key={i} className="nh-marquee-item">
+                <img src={logo} alt={`Trusted brand ${i + 1}`} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="nh-marquee-row">
+          <div className="nh-marquee-track slow">
+            {ROW3_LOGOS.concat(ROW3_LOGOS).map((logo, i) => (
+              <div key={i} className="nh-marquee-item">
+                <img src={logo} alt={`Trusted brand ${i + 1}`} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Marquee Banner */}
       <div className="mq" aria-hidden="true">
