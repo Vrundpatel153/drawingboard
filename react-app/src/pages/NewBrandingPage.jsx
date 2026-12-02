@@ -124,6 +124,21 @@ const STAGES = [
   }
 ];
 
+function detectInitialCurrency() {
+  try {
+    const saved = localStorage.getItem('tdb_currency');
+    if (saved === 'inr' || saved === 'usd') return saved;
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const lang = navigator.language || '';
+    if (tz.includes('Kolkata') || tz.includes('Calcutta') || lang.endsWith('-IN')) {
+      return 'inr';
+    }
+    return 'usd';
+  } catch {
+    return 'inr';
+  }
+}
+
 export default function NewBrandingPage() {
   useSEO({
     title: 'Brand Strategy & Identity Studio | The Drawing Board',
@@ -132,9 +147,19 @@ export default function NewBrandingPage() {
   });
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [currency, setCurrency] = useState(detectInitialCurrency);
   const [formState, setFormState] = useState({ name: '', email: '', company: '', category: '', budget: '', brief: '' });
   const [statusMsg, setStatusMsg] = useState('');
   const portfolioRef = useRef(null);
+
+  const handleCurrencyChange = (next) => {
+    setCurrency(next);
+    try {
+      localStorage.setItem('tdb_currency', next);
+    } catch {
+      // ignore
+    }
+  };
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
@@ -199,7 +224,9 @@ export default function NewBrandingPage() {
               We build distinctive brands for ambitious founders. From positioning and verbal identity to a complete visual system, we make every design decision accountable to your business ambition.
             </p>
             <div>
-              <p className="mono" style={{ marginBottom: '14px' }}>Brand identity engagements from ₹4,75,000</p>
+              <p className="mono" style={{ marginBottom: '14px' }}>
+                Brand identity engagements from {currency === 'inr' ? '₹4,75,000' : '$4,960'}
+              </p>
               <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 <a className="btn y" href="#enquire">Discuss your project ↗</a>
                 <a className="btn" href="#work">See our work ↗</a>
@@ -349,11 +376,30 @@ export default function NewBrandingPage() {
         <div className="wrap">
           <div className="head">
             <h2 className="d">Invest in<br />distinction.</h2>
+            <div className="currency-switch" role="group" aria-label="Select currency">
+              <button
+                type="button"
+                className={currency === 'inr' ? 'on' : ''}
+                onClick={() => handleCurrencyChange('inr')}
+              >
+                ₹ INR
+              </button>
+              <button
+                type="button"
+                className={currency === 'usd' ? 'on' : ''}
+                onClick={() => handleCurrencyChange('usd')}
+              >
+                $ USD
+              </button>
+            </div>
           </div>
           <div className="investment">
             <div>
               <p className="mono">Brand strategy &amp; identity</p>
-              <h3 className="stmt">₹4.75–7 lakh</h3>
+              <h3 className="stmt">{currency === 'inr' ? '₹4.75–7 lakh' : '$4,960–$7,300'}</h3>
+              <p className="mono" style={{ opacity: 0.78, marginTop: '4px' }}>
+                {currency === 'inr' ? '≈ $4,960–$7,300 USD' : '≈ ₹4.75–7 lakh INR'}
+              </p>
               <p>
                 Indicative investment for a complete branding engagement. Final fees depend on research depth, naming requirements, brand architecture and the complexity of the identity system.
               </p>

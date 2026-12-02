@@ -690,6 +690,39 @@
   line-height: 0.88;
 }
 
+.newbranding-root .price .alt {
+  opacity: 0.78;
+  font-weight: 600;
+  margin-top: -6px;
+}
+
+.newbranding-root .currency-switch {
+  display: inline-flex;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.newbranding-root .currency-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.newbranding-root .currency-switch button.on {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 .newbranding-root .price h3 {
   font-family: 'Big Shoulders Display', sans-serif;
   font-weight: 800;
@@ -977,5 +1010,18 @@
 
   .newbranding-root .portfolio article {
     flex: 0 0 82vw;
+  }
+
+  .newbranding-root .fab {
+    right: 10px;
+    bottom: 12px;
+    gap: 8px;
+  }
+
+  .newbranding-root .fab a,
+  .newbranding-root .fab button {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
   }
 }

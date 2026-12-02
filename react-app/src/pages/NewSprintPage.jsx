@@ -96,6 +96,21 @@ const STRIP_IMAGES = [
   'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472304/drawingsboard/01-case-studies/orient-developers/orient_page_04.jpg'
 ];
 
+function detectInitialCurrency() {
+  try {
+    const saved = localStorage.getItem('tdb_currency');
+    if (saved === 'inr' || saved === 'usd') return saved;
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const lang = navigator.language || '';
+    if (tz.includes('Kolkata') || tz.includes('Calcutta') || lang.endsWith('-IN')) {
+      return 'inr';
+    }
+    return 'usd';
+  } catch {
+    return 'inr';
+  }
+}
+
 export default function NewSprintPage() {
   useSEO({
     title: 'Brand Identity Sprint — The Drawing Board',
@@ -104,14 +119,35 @@ export default function NewSprintPage() {
   });
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [currency, setCurrency] = useState('inr');
+  const [currency, setCurrency] = useState(detectInitialCurrency);
   const [sprintChoice, setSprintChoice] = useState('Brand-to-Shelf');
   const [formState, setFormState] = useState({ name: '', email: '', company: '', phone: '', brief: '' });
   const [statusMsg, setStatusMsg] = useState('');
 
+  const handleCurrencyChange = (next) => {
+    setCurrency(next);
+    try {
+      localStorage.setItem('tdb_currency', next);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
   const prices = {
-    inr: { shelf: '₹3,50,000', market: '₹4,65,000', web: '₹1,15,000' },
-    usd: { shelf: '$3,650', market: '$4,850', web: '$1,200' }
+    inr: {
+      shelf: '₹3,50,000',
+      shelfAlt: '≈ $3,650 USD',
+      market: '₹4,65,000',
+      marketAlt: '≈ $4,850 USD',
+      web: '₹1,15,000'
+    },
+    usd: {
+      shelf: '$3,650',
+      shelfAlt: '≈ ₹3,50,000 INR',
+      market: '$4,850',
+      marketAlt: '≈ ₹4,65,000 INR',
+      web: '$1,200'
+    }
   }[currency];
 
   const handleSubmit = (e) => {
@@ -302,9 +338,21 @@ export default function NewSprintPage() {
         <div className="wrap">
           <div className="head">
             <h2 className="d">Pick your<br />sprint</h2>
-            <div className="chips" style={{ margin: 0 }}>
-              <button type="button" className={`chip ${currency === 'inr' ? 'on' : ''}`} onClick={() => setCurrency('inr')}>₹ INR</button>
-              <button type="button" className={`chip ${currency === 'usd' ? 'on' : ''}`} onClick={() => setCurrency('usd')}>$ USD</button>
+            <div className="currency-switch" role="group" aria-label="Select currency">
+              <button
+                type="button"
+                className={currency === 'inr' ? 'on' : ''}
+                onClick={() => handleCurrencyChange('inr')}
+              >
+                ₹ INR
+              </button>
+              <button
+                type="button"
+                className={currency === 'usd' ? 'on' : ''}
+                onClick={() => handleCurrencyChange('usd')}
+              >
+                $ USD
+              </button>
             </div>
           </div>
 
@@ -313,6 +361,7 @@ export default function NewSprintPage() {
               <span className="mono">Brand-to-Shelf · 4–6 weeks</span>
               <h3>Branding + logos + packaging</h3>
               <div className="big">{prices.shelf}</div>
+              <span className="alt mono">{prices.shelfAlt}</span>
               <ul>
                 <li>Discovery, competitive analysis, positioning, story and personas</li>
                 <li>Names ×9, taglines ×3, messaging, voice &amp; tone</li>
@@ -328,6 +377,7 @@ export default function NewSprintPage() {
               <span className="mono">Brand-to-Market · 6–8 weeks</span>
               <h3>Everything + website</h3>
               <div className="big">{prices.market}</div>
+              <span className="alt mono">{prices.marketAlt}</span>
               <ul>
                 <li>Everything in Brand-to-Shelf</li>
                 <li>Website designed and developed on your brand system</li>
