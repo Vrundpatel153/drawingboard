@@ -523,17 +523,69 @@
   letter-spacing: -0.035em;
 }
 
-/* 12-Column Bento Grid */
-.newhome-root .grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
+/* Horizontal Scrolling Selected Work Track */
+.newhome-root .work-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.newhome-root .work-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.newhome-root .work-nav-btn:hover {
+  background: var(--lime);
+  transform: translateY(-2px);
+}
+
+.newhome-root .grid,
+.newhome-root .grid.work-horizontal-track {
+  display: flex;
   gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 4px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) rgba(43, 38, 117, 0.14);
+}
+
+.newhome-root .grid::-webkit-scrollbar {
+  height: 7px;
+}
+
+.newhome-root .grid::-webkit-scrollbar-track {
+  background: rgba(43, 38, 117, 0.1);
+  border-radius: 99px;
+}
+
+.newhome-root .grid::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: 99px;
 }
 
 .newhome-root .c {
+  flex: 0 0 clamp(300px, 34vw, 430px);
+  scroll-snap-align: start;
   border: 1.5px solid var(--ink);
   border-radius: 28px;
-  padding: 24px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -545,12 +597,9 @@
   box-shadow: 0 10px 24px rgba(43, 38, 117, 0.06);
 }
 
-.newhome-root .c.s7 {
-  grid-column: span 7;
-}
-
+.newhome-root .c.s7,
 .newhome-root .c.s5 {
-  grid-column: span 5;
+  flex: 0 0 clamp(300px, 34vw, 430px);
 }
 
 .newhome-root .c:hover {
@@ -1207,13 +1256,18 @@
     flex-shrink: 0;
   }
 
-  .newhome-root .grid {
-    grid-template-columns: 1fr;
+  .newhome-root .grid,
+  .newhome-root .grid.work-horizontal-track {
+    display: flex;
+    gap: 16px;
+    padding: 4px 2px 18px;
   }
 
+  .newhome-root .c,
   .newhome-root .c.s7,
   .newhome-root .c.s5 {
-    grid-column: span 1;
+    flex: 0 0 82vw;
+    padding: 18px;
   }
 
   .newhome-root .story-grid {

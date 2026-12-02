@@ -193,6 +193,7 @@ export default function NewHomePage() {
 
   const [wordIdx, setWordIdx] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const workTrackRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [storyStage, setStoryStage] = useState(0);
   const [penOffset, setPenOffset] = useState(0);
@@ -445,7 +446,7 @@ export default function NewHomePage() {
         </div>
       </section>
 
-      {/* Selected Work Bento Grid */}
+      {/* Selected Work Horizontal Carousel */}
       <section id="work">
         <div className="wrap">
           <div className="head">
@@ -453,12 +454,30 @@ export default function NewHomePage() {
               <span className="mono">01 / Selected work</span>
               <h2 className="d">Brands we’ve<br />built</h2>
             </div>
-            <Link className="btn y" to="/work">
-              All projects ↗
-            </Link>
+            <div className="work-controls">
+              <button
+                type="button"
+                className="work-nav-btn"
+                aria-label="Scroll projects left"
+                onClick={() => workTrackRef.current?.scrollBy({ left: -380, behavior: 'smooth' })}
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                className="work-nav-btn"
+                aria-label="Scroll projects right"
+                onClick={() => workTrackRef.current?.scrollBy({ left: 380, behavior: 'smooth' })}
+              >
+                →
+              </button>
+              <Link className="btn y" to="/work">
+                All projects ↗
+              </Link>
+            </div>
           </div>
 
-          <div className="grid">
+          <div className="grid work-horizontal-track" ref={workTrackRef}>
             {CASE_STUDIES.map((c) => (
               <div
                 key={c.slug}
