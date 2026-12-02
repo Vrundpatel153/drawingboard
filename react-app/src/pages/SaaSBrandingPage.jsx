@@ -1393,7 +1393,7 @@ export default function SaaSBrandingPage() {
                   PRODUCTION CASE ARCHIVE // {saasProjectsData.length} VERIFIED SAAS IDENTITIES
                 </div>
                 <h2 style={{ fontSize: 'clamp(30px, 4vw, 50px)' }}>
-                  Nineteen SaaS identities, engineered end-to-end.
+                  {saasProjectsData.length} SaaS identities, engineered end-to-end.
                 </h2>
               </div>
               <p style={{ color: 'var(--ink-soft)', maxWidth: '480px', fontSize: '15.5px', lineHeight: 1.6 }}>

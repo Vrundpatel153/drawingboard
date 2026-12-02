@@ -4,6 +4,81 @@
  */
 
 export const SAAS_PROJECT_DETAILS = {
+  'fleetflow-ai': {
+    challenge: {
+      eyebrow: "THE AI LOGISTICS & CRM CHALLENGE",
+      title: "Designing human-in-the-loop AI agents for high-stakes supply chain operations.",
+      lead: "A 197-component logistics CRM where six specialized AI agents monitor every load while dispatchers keep final control.",
+      problem1: "Legacy fleet management and logistics CRMs overwhelm dispatchers with fragmented tables, late exception alerts, and manual rerouting workflows that cost hours during critical transit delays.",
+      problem2: "FleetFlow AI unifies autonomous agent intelligence with strict operational guardrails: six AI agents continuously watch loads, surface early risk evidence on screen, and draft fixes ready for one-click dispatcher approval across English (LTR) and Arabic (RTL).",
+      quoteLabel: "// AGENTIC PRODUCT INSIGHT",
+      quote: "\"In mission-critical logistics, AI earns trust not by hiding decisions in a black box, but by putting live operational evidence and reversible approvals right in the dispatcher's hands.\""
+    },
+    deliverables: [
+      {
+        title: "Agentic Product UI/UX",
+        sub: "// 249 MULTI-DEVICE SCREENS",
+        items: [
+          "6 autonomous AI agent monitoring views",
+          "Human-in-the-loop approval & guardrail flows",
+          "Live load tracking & dynamic rerouting console",
+          "Desktop, tablet & mobile responsive layouts"
+        ]
+      },
+      {
+        title: "Design System & Localization",
+        sub: "// 197-COMPONENT LIBRARY",
+        items: [
+          "197-component tokenized Figma system",
+          "Complete English (LTR) & Arabic (RTL) builds",
+          "Interactive operational data tables & filters",
+          "Strict high-contrast status & risk tokens"
+        ]
+      },
+      {
+        title: "Brand Identity & Motion",
+        sub: "// VISUAL SYSTEM & FILMS",
+        items: [
+          "FleetFlow AI logomark & visual identity",
+          "Product motion & UI showcase films",
+          "Marketing landing & developer handoff specs",
+          "Functional React/TypeScript UI kit alignment"
+        ]
+      },
+      {
+        title: "Verified Scope",
+        sub: "// SYSTEM METRICS",
+        items: [
+          "249 Production Screens Across Breakpoints",
+          "197 Modular Design System Components",
+          "Bilingual EN + AR (RTL) Architecture",
+          "Enterprise SaaS & CRM Ready"
+        ]
+      }
+    ],
+    swatches: [
+      { bg: '#0F172A', color: '#FFF', lbl: 'SLATE // #0F172A' },
+      { bg: '#2563EB', color: '#FFF', lbl: 'FLEET BLUE // #2563EB' },
+      { bg: '#10B981', color: '#FFF', lbl: 'SIGNAL GREEN // #10B981' },
+      { bg: '#F8FAFC', color: '#0F172A', lbl: 'SURFACE // #F8FAFC' }
+    ],
+    typography: {
+      primary: "Inter & Plus Jakarta Sans • UI Display & Hierarchy",
+      mono: "JetBrains Mono • Telemetry, Load IDs & Agent Logs",
+      body: "Inter & IBM Plex Sans Arabic • Bilingual LTR/RTL Legibility"
+    },
+    captions: [
+      "FleetFlow AI — Logistics CRM & Autonomous Agent Overview",
+      "Six Specialized AI Agents Monitoring Live Loads & Exceptions",
+      "Dispatcher Command Center & Real-Time Fleet Telemetry",
+      "Human-in-the-Loop Risk Flagging & Evidence-Backed Approvals",
+      "Dynamic Rerouting & Automated Load Planning Workflows",
+      "197-Component Design System & Token Architecture",
+      "Bilingual English (LTR) & Arabic (RTL) Interface Parity",
+      "Mobile & Tablet Companion Views for Field Operations"
+    ]
+  },
+
   henro: {
     challenge: {
       eyebrow: "THE CONSULTING & ANALYTICS CHALLENGE",
