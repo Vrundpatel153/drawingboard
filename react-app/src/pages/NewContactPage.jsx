@@ -117,8 +117,13 @@ export default function NewContactPage() {
                   <Link className="btn" to="/brand-readiness">
                     Send a brief ↗
                   </Link>
-                  <a className="btn y" href="mailto:hello@drawingsboard.com?subject=15-minute%20discovery%20call">
-                    Book a call
+                  <a
+                    className="btn y"
+                    href="https://wa.me/919428859768?text=Hello%20The%20Drawing%20Board%2C%20I%20am%20interested%20in%20discussing%20a%20project!"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Discuss on WhatsApp ↗
                   </a>
                 </div>
               </div>
