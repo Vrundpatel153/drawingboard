@@ -24,6 +24,8 @@ import BrandReadiness from './pages/BrandReadiness';
 import PricingPage from './pages/PricingPage';
 import NewHomePage from './pages/NewHomePage';
 import NewContactPage from './pages/NewContactPage';
+import NewBrandingPage from './pages/NewBrandingPage';
+import NewSprintPage from './pages/NewSprintPage';
 import SmoothScroll from './components/SmoothScroll';
 import WhatsAppButton from './components/WhatsAppButton';
 import GlobalCTAInterceptor from './components/GlobalCTAInterceptor';
@@ -138,6 +140,12 @@ export default function App() {
             <Route path="/newcontact" element={<NewContactPage />} />
             <Route path="/newcontact.html" element={<NewContactPage />} />
             <Route path="/new-contact" element={<NewContactPage />} />
+
+            {/* New Brand Identity & Sprint V2 routes */}
+            <Route path="/newbranding" element={<NewBrandingPage />} />
+            <Route path="/new-branding" element={<NewBrandingPage />} />
+            <Route path="/newsprint" element={<NewSprintPage />} />
+            <Route path="/new-sprint" element={<NewSprintPage />} />
 
             {/* Brand Readiness & Instant Quote routes */}
             <Route path="/brand-readiness" element={<BrandReadiness />} />

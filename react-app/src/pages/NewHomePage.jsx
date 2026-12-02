@@ -127,33 +127,53 @@ const STORY_DATA = [
 const SERVICES_LIST = [
   {
     num: '01',
-    name: 'Strategy',
-    desc: 'Positioning, audience whitespace, and a sharp reason to exist, settled before any mark is drawn.',
-    link: '/branding'
+    name: 'Brand strategy and identity',
+    desc: 'Positioning, audience, naming direction, visual identity and guidelines built around a clear strategic idea.',
+    link: '/newbranding',
+    cta: 'Explore Brand strategy & identity ↗',
+    bg: '#A99BF7',
+    textColor: '#FCFAEF',
+    tabPos: '74%'
   },
   {
     num: '02',
-    name: 'Identity',
-    desc: 'Marks, color systems, tokenized type, and visual patterns built as a living system that commands the real world.',
-    link: '/branding'
+    name: 'Packaging design and development',
+    desc: 'Packaging architecture, design systems, production-ready artwork and tactile material direction.',
+    link: '/packaging',
+    cta: 'Explore Packaging design ↗',
+    bg: '#D1D84E',
+    textColor: '#2B2675',
+    tabPos: '56%'
   },
   {
     num: '03',
-    name: 'Packaging',
-    desc: 'Print-ready structural dielines in the right paper stocks, foils, and tactile finishes, engineered to be picked up first.',
-    link: '/packaging'
+    name: 'Web & digital experiences',
+    desc: 'Brand-led websites and digital experiences, engineered with custom React, Framer, or Headless Shopify builds.',
+    link: '/web-development',
+    cta: 'Explore Web development ↗',
+    bg: '#2B2675',
+    textColor: '#FCFAEF',
+    tabPos: '40%'
   },
   {
     num: '04',
-    name: 'Web Platform',
-    desc: 'Custom React, Headless Shopify, or Framer builds that carry the brand experience seamlessly from shelf to screen.',
-    link: '/web-development'
+    name: 'SaaS branding & product design',
+    desc: 'A connected identity, product UI/UX and scalable digital design system built for software teams.',
+    link: '/saas-branding',
+    cta: 'Explore SaaS & product ↗',
+    bg: '#A99BF7',
+    textColor: '#FCFAEF',
+    tabPos: '24%'
   },
   {
     num: '05',
-    name: 'Spatial & Interiors',
-    desc: 'Your visual identity extended into physical retail stores, hospitality spaces, signage, and sales galleries.',
-    link: '/spatial-branding'
+    name: 'Spatial branding & interiors',
+    desc: 'Commercial hospitality and retail experiences, including interior design and execution coordination.',
+    link: '/spatial-branding',
+    cta: 'Explore Spatial & interiors ↗',
+    bg: '#D1D84E',
+    textColor: '#2B2675',
+    tabPos: '10%'
   }
 ];
 
@@ -193,6 +213,7 @@ export default function NewHomePage() {
 
   const [wordIdx, setWordIdx] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeCapIdx, setActiveCapIdx] = useState(0);
   const workTrackRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [storyStage, setStoryStage] = useState(0);
@@ -548,27 +569,56 @@ export default function NewHomePage() {
         </div>
       </section>
 
-      {/* Capabilities / What We Make */}
+      {/* Capabilities / Stacked Folder Tabs (From Home Page PDF) */}
       <section className="svc-section" id="services">
         <div className="wrap">
           <div className="head">
             <div>
               <span className="mono">03 / Capabilities</span>
-              <h2 className="d">What we<br /><span className="blue">make</span></h2>
+              <h2 className="d">One idea.<br />Every Touchpoint</h2>
             </div>
-            <Link className="btn y" to="/services">
-              Full Services Guide ↗
+            <Link className="btn y" to="/newbranding">
+              Brand Identity V2 ↗
             </Link>
           </div>
 
-          <div className="svc">
-            {SERVICES_LIST.map((srv) => (
-              <Link key={srv.num} to={srv.link}>
-                <span className="mono">{srv.num}</span>
-                <h3>{srv.name}</h3>
-                <p>{srv.desc}</p>
-              </Link>
-            ))}
+          <div className="cap-folders">
+            {SERVICES_LIST.map((srv, idx) => {
+              const isOpen = activeCapIdx === idx;
+              return (
+                <div
+                  key={srv.num}
+                  className={`cap-folder ${isOpen ? 'open' : ''}`}
+                  style={{ '--cap-bg': srv.bg, '--cap-fg': srv.textColor, '--tab-left': srv.tabPos }}
+                >
+                  <button
+                    type="button"
+                    className="cap-tab-handle"
+                    aria-expanded={isOpen}
+                    aria-label={`${srv.name} — toggle details`}
+                    onClick={() => setActiveCapIdx(isOpen ? -1 : idx)}
+                  >
+                    {isOpen ? '−' : '+'}
+                  </button>
+                  <button
+                    type="button"
+                    className="cap-folder-head"
+                    aria-expanded={isOpen}
+                    onClick={() => setActiveCapIdx(isOpen ? -1 : idx)}
+                  >
+                    <h3>{srv.name}</h3>
+                  </button>
+                  {isOpen && (
+                    <div className="cap-folder-body">
+                      <p>{srv.desc}</p>
+                      <Link className="cap-folder-link mono" to={srv.link}>
+                        {srv.cta}
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

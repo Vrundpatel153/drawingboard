@@ -1,0 +1,981 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@font-face {
+  font-family: 'Naugh';
+  src: url('/fonts/naugh/naugh.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.newbranding-root {
+  --deep-indigo: #2B2675;
+  --apple-green: #D1D84E;
+  --lavender: #A99BF7;
+  --lavender-soft: #E4DEFC;
+  --orange: #ED913C;
+  --warm-ivory: #FCFAEF;
+
+  --paper: var(--warm-ivory);
+  --ink: var(--deep-indigo);
+  --blue: var(--deep-indigo);
+  --hi: var(--apple-green);
+  --hot: var(--lavender);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.newbranding-root * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.newbranding-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.newbranding-root .mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.newbranding-root .wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3.5vw, 44px);
+}
+
+.newbranding-root .d {
+  font-family: 'Naugh', 'Big Shoulders Display', 'Bricolage Grotesque', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+/* Consistent V2 Nav */
+.newbranding-root > nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--ink);
+  backdrop-filter: blur(10px);
+}
+
+.newbranding-root > nav .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 62px;
+  gap: 14px;
+}
+
+.newbranding-root .logo {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.newbranding-root .logo i {
+  font-style: normal;
+  background: var(--hi);
+  color: var(--ink);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.newbranding-root .links {
+  display: flex;
+  gap: 24px;
+}
+
+.newbranding-root .links a {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+
+.newbranding-root .links a:hover,
+.newbranding-root .links a.active {
+  color: var(--orange);
+}
+
+.newbranding-root .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.newbranding-root .menu-btn {
+  display: none;
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.newbranding-root .mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 20px clamp(16px, 3.5vw, 44px);
+}
+
+/* Buttons */
+.newbranding-root .btn {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 26px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 15px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 8px 20px rgba(43, 38, 117, 0.2);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.newbranding-root .btn:hover {
+  transform: translateY(-2px);
+  background: var(--hi);
+  color: var(--ink);
+}
+
+.newbranding-root .btn.y {
+  background: var(--hi);
+  color: var(--ink);
+}
+
+.newbranding-root .btn.y:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Hero */
+.newbranding-root .hero {
+  padding: clamp(36px, 5vw, 70px) 0 0;
+  position: relative;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.newbranding-root .hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.newbranding-root .hero h1 {
+  font-size: clamp(40px, 6.4vw, 94px);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin: 16px 0 22px;
+}
+
+.newbranding-root .hero h1 .l2 {
+  display: block;
+}
+
+.newbranding-root .hl {
+  background: linear-gradient(transparent 62%, var(--hi) 62%);
+  color: var(--ink);
+  padding: 0 0.06em;
+}
+
+.newbranding-root .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 24px 0 46px;
+}
+
+.newbranding-root .row p {
+  max-width: 540px;
+  font-size: clamp(17px, 1.9vw, 21px);
+  line-height: 1.45;
+}
+
+/* Mascot */
+.newbranding-root .hero-mascot {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.newbranding-root .pen {
+  position: relative;
+  width: clamp(135px, 15vw, 200px);
+  z-index: 5;
+}
+
+.newbranding-root .pen svg {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 14px 14px rgba(43, 38, 117, 0.18));
+}
+
+.newbranding-root .bub {
+  position: absolute;
+  right: 85%;
+  top: 4%;
+  width: max-content;
+  max-width: 190px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 18px 18px 4px 18px;
+  padding: 8px 12px;
+  font: 600 12px/1.25 'JetBrains Mono', monospace;
+  box-shadow: 0 4px 12px rgba(43, 38, 117, 0.12);
+}
+
+/* Marquee */
+.newbranding-root .mq {
+  background: var(--hi);
+  color: var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 14px 0;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.newbranding-root .mq div {
+  display: inline-block;
+  animation: nb-marq 24s linear infinite;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(20px, 3.2vw, 36px);
+  letter-spacing: -0.01em;
+}
+
+.newbranding-root .mq b {
+  margin: 0 12px;
+}
+
+@keyframes nb-marq {
+  to { transform: translateX(-50%); }
+}
+
+/* Trusted Brands 3-Row Marquee */
+.newbranding-root .bp-logo-marquee-section {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 44px 0;
+  overflow: hidden;
+  width: 100%;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.newbranding-root .bp-marquee-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--hi);
+  text-align: center;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.newbranding-root .bp-marquee-row {
+  overflow: hidden;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.newbranding-root .bp-marquee-row:last-child {
+  margin-bottom: 0;
+}
+
+.newbranding-root .bp-marquee-track {
+  display: flex;
+  gap: 44px;
+  align-items: center;
+  white-space: nowrap;
+  width: max-content;
+  animation: nb-logo-scroll 22s linear infinite;
+}
+
+.newbranding-root .bp-marquee-track.rtl {
+  animation-direction: reverse;
+}
+
+.newbranding-root .bp-marquee-track.slow {
+  animation-duration: 30s;
+}
+
+.newbranding-root .bp-marquee-track.fast {
+  animation-duration: 18s;
+}
+
+.newbranding-root .bp-marquee-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.newbranding-root .bp-marquee-item img {
+  height: 26px;
+  width: auto;
+  opacity: 0.84;
+  filter: brightness(0) invert(1);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.newbranding-root .bp-marquee-item img:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+@keyframes nb-logo-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Sections */
+.newbranding-root section {
+  padding: clamp(54px, 7.5vw, 104px) 0;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.newbranding-root .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.newbranding-root .head h2 {
+  font-size: clamp(34px, 5.2vw, 68px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+/* Horizontal Scrolling Selected Work */
+.newbranding-root .portfolio-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.newbranding-root .work-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.18s;
+}
+
+.newbranding-root .work-nav-btn:hover {
+  background: var(--hi);
+  transform: translateY(-2px);
+}
+
+.newbranding-root .portfolio {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 4px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) rgba(43, 38, 117, 0.14);
+}
+
+.newbranding-root .portfolio::-webkit-scrollbar {
+  height: 7px;
+}
+
+.newbranding-root .portfolio::-webkit-scrollbar-track {
+  background: rgba(43, 38, 117, 0.1);
+  border-radius: 99px;
+}
+
+.newbranding-root .portfolio::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: 99px;
+}
+
+.newbranding-root .portfolio article {
+  flex: 0 0 clamp(270px, 31vw, 390px);
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.newbranding-root .portfolio article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(43, 38, 117, 0.12);
+}
+
+.newbranding-root .portfolio img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--lavender-soft);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.newbranding-root .portfolio h3 {
+  padding: 14px 18px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Manifesto & Story */
+.newbranding-root .man {
+  background: var(--paper);
+}
+
+.newbranding-root .story {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+}
+
+.newbranding-root .stmt {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+  font-size: clamp(36px, 5.5vw, 72px);
+}
+
+.newbranding-root .story p {
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.newbranding-root .man p em {
+  font-style: normal;
+  background: var(--hi);
+  padding: 0 0.14em;
+  border-radius: 4px;
+}
+
+/* Stages & Deliverables */
+.newbranding-root .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 26px;
+}
+
+.newbranding-root .chip {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 9px 18px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: 0.2s;
+  display: inline-block;
+}
+
+.newbranding-root .chip:hover {
+  background: var(--hi);
+}
+
+.newbranding-root .chip.on {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.newbranding-root .stage {
+  border: 1.5px solid var(--ink);
+  border-radius: 26px;
+  padding: clamp(20px, 3.2vw, 40px);
+  background: var(--sb, #fff);
+  margin-top: 18px;
+  scroll-margin-top: 84px;
+}
+
+.newbranding-root .stage .sh {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 28px);
+  align-items: flex-start;
+}
+
+.newbranding-root .stage .num {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.85;
+}
+
+.newbranding-root .stage h3 {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(28px, 4.5vw, 56px);
+  line-height: 0.92;
+}
+
+.newbranding-root .stage .sh p {
+  margin-top: 8px;
+  max-width: 560px;
+  font-size: clamp(16px, 1.7vw, 19px);
+}
+
+.newbranding-root .stage details {
+  margin-top: 20px;
+  border-top: 1.5px solid var(--ink);
+  padding: 16px 0 0;
+}
+
+.newbranding-root .stage details summary {
+  cursor: pointer;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.newbranding-root .stage details summary::after {
+  content: '+';
+  font-size: 24px;
+}
+
+.newbranding-root .stage details[open] summary::after {
+  content: '−';
+}
+
+.newbranding-root .items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.newbranding-root .it {
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+
+.newbranding-root .it h4 {
+  font-weight: 800;
+  font-size: clamp(17px, 1.8vw, 21px);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.newbranding-root .qty {
+  background: var(--hi);
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 2px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.newbranding-root .it p {
+  font-size: 14.5px;
+  line-height: 1.45;
+  margin-top: 8px;
+}
+
+/* Investment & Sprint Pricing */
+.newbranding-root .yel {
+  background: var(--lavender-soft);
+}
+
+.newbranding-root .investment {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  border-top: 1.5px solid var(--ink);
+  padding-top: 32px;
+}
+
+.newbranding-root .investment p {
+  margin: 16px 0;
+}
+
+.newbranding-root .pg2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.newbranding-root .price {
+  border: 1.5px solid var(--ink);
+  border-radius: 26px;
+  padding: clamp(22px, 3.2vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--b, var(--hi));
+}
+
+.newbranding-root .price .big {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800;
+  font-size: clamp(46px, 6.5vw, 88px);
+  line-height: 0.88;
+}
+
+.newbranding-root .price h3 {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 0.94;
+}
+
+.newbranding-root .price ul {
+  display: grid;
+  gap: 7px;
+  list-style: none;
+  font-size: 15.5px;
+}
+
+.newbranding-root .price li {
+  padding-left: 22px;
+  position: relative;
+}
+
+.newbranding-root .price li::before {
+  content: '✺';
+  position: absolute;
+  left: 0;
+}
+
+.newbranding-root .eq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 24px;
+  font-weight: 800;
+}
+
+.newbranding-root .eq span {
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 10px 18px;
+  background: #fff;
+}
+
+.newbranding-root .eq i {
+  font-style: normal;
+  font-size: 22px;
+}
+
+/* Process Cards */
+.newbranding-root .rg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.newbranding-root .rg div {
+  border: 1.5px solid var(--ink);
+  border-radius: 26px;
+  padding: 24px;
+  background: #fff;
+}
+
+.newbranding-root .rg b {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 0.95;
+  color: var(--hot);
+  display: block;
+}
+
+.newbranding-root .rg h3 {
+  font-size: 21px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+/* Strip */
+.newbranding-root .stripw {
+  overflow: hidden;
+  border-block: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.newbranding-root .strip {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  padding: 14px;
+  animation: nb-strip 50s linear infinite;
+}
+
+.newbranding-root .strip span {
+  display: block;
+  height: clamp(150px, 20vw, 240px);
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  border: 1.5px solid var(--ink);
+  overflow: hidden;
+}
+
+.newbranding-root .strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes nb-strip {
+  to { transform: translateX(-50%); }
+}
+
+/* FAQ */
+.newbranding-root .faq {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 40px;
+}
+
+.newbranding-root .faq details {
+  border-top: 1.5px solid var(--ink);
+  padding: 20px 0;
+}
+
+.newbranding-root .faq details:last-of-type {
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.newbranding-root .faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.newbranding-root .faq summary::after {
+  content: '+';
+  color: var(--orange);
+}
+
+.newbranding-root .faq details[open] summary::after {
+  content: '−';
+}
+
+.newbranding-root .faq details p {
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+/* Form */
+.newbranding-root .fm {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+  margin-top: 26px;
+}
+
+.newbranding-root .fm .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.newbranding-root .fm label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.newbranding-root .fi {
+  width: 100%;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 13px 16px;
+  background: #fff;
+  font: inherit;
+  color: var(--ink);
+}
+
+.newbranding-root textarea.fi {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* FAB Stack */
+.newbranding-root .fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.newbranding-root .fab a,
+.newbranding-root .fab button {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(43, 38, 117, 0.25);
+  transition: transform 0.2s;
+  font: 800 22px/1 'Bricolage Grotesque', sans-serif;
+  color: var(--ink);
+}
+
+.newbranding-root .fab .g { background: var(--hi); }
+.newbranding-root .fab .l { background: var(--hot); }
+.newbranding-root .fab .i { background: var(--ink); color: var(--paper); outline: 2px solid var(--paper); }
+
+.newbranding-root .fab a:hover,
+.newbranding-root .fab button:hover {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.newbranding-root .fab [data-l]::after {
+  content: attr(data-l);
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font: 500 11px 'JetBrains Mono', monospace;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+}
+
+.newbranding-root .fab [data-l]:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 820px) {
+  .newbranding-root .links,
+  .newbranding-root .nav-actions .btn {
+    display: none;
+  }
+
+  .newbranding-root .menu-btn {
+    display: block;
+  }
+
+  .newbranding-root .hero-grid,
+  .newbranding-root .story,
+  .newbranding-root .items,
+  .newbranding-root .investment,
+  .newbranding-root .pg2,
+  .newbranding-root .faq,
+  .newbranding-root .fm .two {
+    grid-template-columns: 1fr;
+  }
+
+  .newbranding-root .hero-mascot {
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .newbranding-root .pen {
+    width: 115px;
+  }
+
+  .newbranding-root .bub {
+    left: 100%;
+    right: auto;
+    margin-left: 10px;
+    border-radius: 18px 18px 18px 4px;
+  }
+
+  .newbranding-root .portfolio article {
+    flex: 0 0 82vw;
+  }
+}
