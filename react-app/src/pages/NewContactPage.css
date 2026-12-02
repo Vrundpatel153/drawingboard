@@ -375,34 +375,79 @@
   background: #FCFAEF;
 }
 
-/* Form Section */
+/* Form Section (02 / Your Project Editorial Brief) */
 .newcontact-root .yel {
-  background: var(--lavender);
+  background: #E4DEFC;
   color: var(--deep-indigo);
 }
 
-.newcontact-root .fm {
+.newcontact-root .brief-layout {
   display: grid;
-  gap: 16px;
-  max-width: 760px;
-  margin-top: 30px;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
 }
 
-.newcontact-root .fm .two {
+.newcontact-root .brief-lead {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 440px;
+  margin-bottom: 18px;
+}
+
+.newcontact-root .brief-geo {
+  opacity: 0.78;
+  font-size: 11.5px;
+}
+
+.newcontact-root .brief-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 18px 20px;
+}
+
+.newcontact-root .brief-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.newcontact-root .brief-grid .wide {
+  grid-column: 1 / -1;
+}
+
+.newcontact-root .brief-privacy {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+@media (max-width: 860px) {
+  .newcontact-root .brief-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .newcontact-root .brief-grid {
+    grid-template-columns: 1fr;
+  }
+  .newcontact-root .brief-grid .wide {
+    grid-column: auto;
+  }
 }
 
 .newcontact-root .fi {
   width: 100%;
   border: 1.5px solid var(--ink);
-  border-radius: 18px;
-  padding: 14px 18px;
+  border-radius: 10px;
+  padding: 13px 15px;
   background: var(--paper);
   font: inherit;
   color: var(--ink);
-  font-size: 16px;
+  font-size: 15.5px;
 }
 
 .newcontact-root .fi:focus {

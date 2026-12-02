@@ -12,29 +12,56 @@ export default function NewContactPage() {
   });
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedChip, setSelectedChip] = useState('');
-  const [formData, setFormData] = useState({ name: '', email: '', msg: '' });
+  const [formData, setFormData] = useState({
+    name: '',
+    brand: '',
+    email: '',
+    phone: '',
+    website: '',
+    service: '',
+    budget: '',
+    timeline: 'Flexible',
+    brief: ''
+  });
   const [formStatus, setFormStatus] = useState('');
 
-  const chips = [
-    'Brand identity',
-    'Packaging',
-    'Website',
-    'SaaS & product',
-    'Spatial',
-    'Not sure yet'
-  ];
+  const buildBrief = () => {
+    return [
+      `Name: ${formData.name}`,
+      `Brand / company: ${formData.brand}`,
+      `Email: ${formData.email}`,
+      `Phone / WhatsApp: ${formData.phone || 'N/A'}`,
+      `Website or Instagram: ${formData.website || 'N/A'}`,
+      `What do you need: ${formData.service}`,
+      `Estimated investment: ${formData.budget}`,
+      `Timeline: ${formData.timeline}`,
+      `\nProject Brief:\n${formData.brief}`
+    ].join('\n');
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !/\S+@\S+\.\S+/.test(formData.email)) {
-      setFormStatus('Please add your name and a valid email so we can reply.');
+    if (!formData.name.trim() || !formData.brand.trim() || !/\S+@\S+\.\S+/.test(formData.email) || !formData.service || !formData.budget || !formData.brief.trim()) {
+      setFormStatus('Please fill in all required fields marked with * so we can reply.');
       return;
     }
 
-    const body = `Name: ${formData.name}\nEmail: ${formData.email}\nLooking for: ${selectedChip || 'Not sure yet'}\n\nMessage:\n${formData.msg}`;
-    setFormStatus('Opening your email app with the message ready to send...');
-    window.location.href = `mailto:hello@drawingsboard.com?subject=${encodeURIComponent('New project enquiry')}&body=${encodeURIComponent(body)}`;
+    const body = buildBrief();
+    setFormStatus('Opening your email app with your project brief ready...');
+    window.location.href = `mailto:dandelionpa7@gmail.com?subject=${encodeURIComponent(`New project enquiry — ${formData.brand}`)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleCopyBrief = async () => {
+    if (!formData.name.trim() || !formData.brand.trim() || !/\S+@\S+\.\S+/.test(formData.email) || !formData.service || !formData.budget || !formData.brief.trim()) {
+      setFormStatus('Please fill in all required fields marked with * before copying.');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(buildBrief());
+      setFormStatus('✓ Brief copied to clipboard.');
+    } catch {
+      setFormStatus('Clipboard unavailable. Use Prepare my enquiry instead.');
+    }
   };
 
   const scrollToTop = () => {
@@ -200,64 +227,171 @@ export default function NewContactPage() {
         </div>
       </section>
 
-      {/* Form Section */}
-      <section className="yel" id="write">
-        <div className="wrap">
-          <h2 className="d" style={{ fontSize: 'clamp(34px, 5.2vw, 68px)', lineHeight: 0.96, marginBottom: '24px' }}>
-            Prefer to<br />type it out?
-          </h2>
-          <form className="fm" onSubmit={handleSubmit} noValidate>
-            <div className="two">
+      {/* 02 / Your Project — Editorial Brief Section */}
+      <section className="yel brief-section" id="write">
+        <div className="wrap brief-layout">
+          <div className="brief-intro">
+            <span className="mono" style={{ display: 'block', marginBottom: '12px' }}>02 / YOUR PROJECT</span>
+            <h2 className="d" style={{ fontSize: 'clamp(36px, 5.4vw, 68px)', lineHeight: 0.94, marginBottom: '18px' }}>
+              Tell us what<br />you’re building.
+            </h2>
+            <p className="brief-lead">
+              A few details help us make our first conversation useful. You don’t need to have everything figured out.
+            </p>
+            <p className="mono brief-geo">
+              India-based. Open to working with ambitious brands worldwide.
+            </p>
+          </div>
+
+          <form className="brief-grid" onSubmit={handleSubmit} noValidate>
+            <label>
+              Name *
               <input
                 className="fi"
                 name="name"
-                placeholder="Your name"
-                aria-label="Your name"
+                required
+                autoComplete="name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               />
+            </label>
+
+            <label>
+              Brand / company *
+              <input
+                className="fi"
+                name="brand"
+                required
+                autoComplete="organization"
+                value={formData.brand}
+                onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
+              />
+            </label>
+
+            <label>
+              Email *
               <input
                 className="fi"
                 name="email"
                 type="email"
-                placeholder="Email"
-                aria-label="Email"
+                required
+                autoComplete="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               />
-            </div>
-            <div>
-              <span className="mono">What are you looking for?</span>
-              <div className="chips">
-                {chips.map((chip) => (
-                  <button
-                    key={chip}
-                    type="button"
-                    className={`chip ${selectedChip === chip ? 'on' : ''}`}
-                    onClick={() => setSelectedChip(chip === selectedChip ? '' : chip)}
-                  >
-                    {chip}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <textarea
-              className="fi"
-              name="msg"
-              placeholder="Tell us about the project"
-              value={formData.msg}
-              onChange={(e) => setFormData({ ...formData, msg: e.target.value })}
-            ></textarea>
-            <div>
-              <button className="btn" type="submit">
-                Send message ↗
-              </button>
-            </div>
-            {formStatus && (
-              <p className="mono" style={{ marginTop: '14px', color: '#2B2675' }} role="status">
-                {formStatus}
+            </label>
+
+            <label>
+              Phone / WhatsApp
+              <input
+                className="fi"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              />
+            </label>
+
+            <label className="wide">
+              Website or Instagram
+              <input
+                className="fi"
+                name="website"
+                placeholder="Optional"
+                value={formData.website}
+                onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+              />
+            </label>
+
+            <label>
+              What do you need? *
+              <select
+                className="fi"
+                name="service"
+                required
+                value={formData.service}
+                onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+              >
+                <option value="">Select service</option>
+                <option>Brand identity</option>
+                <option>Packaging design</option>
+                <option>Website design &amp; development</option>
+                <option>SaaS branding &amp; UI/UX</option>
+                <option>App design &amp; development</option>
+                <option>Spatial branding &amp; commercial interiors</option>
+                <option>Performance marketing</option>
+                <option>Multiple services</option>
+              </select>
+            </label>
+
+            <label>
+              Estimated investment *
+              <select
+                className="fi"
+                name="budget"
+                required
+                value={formData.budget}
+                onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+              >
+                <option value="">Select range</option>
+                <option>Under ₹1 lakh</option>
+                <option>₹1–3 lakh</option>
+                <option>₹3–5 lakh</option>
+                <option>₹5–7 lakh</option>
+                <option>₹7–10 lakh</option>
+                <option>₹10 lakh+</option>
+                <option>Monthly marketing engagement</option>
+                <option>Need guidance</option>
+              </select>
+            </label>
+
+            <label className="wide">
+              When are you looking to start?
+              <select
+                className="fi"
+                name="timeline"
+                value={formData.timeline}
+                onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+              >
+                <option>Flexible</option>
+                <option>Immediately</option>
+                <option>Within a month</option>
+                <option>Within 3 months</option>
+              </select>
+            </label>
+
+            <label className="wide">
+              Tell us about your project *
+              <textarea
+                className="fi"
+                name="brief"
+                required
+                placeholder="What are you building? What would success look like?"
+                value={formData.brief}
+                onChange={(e) => setFormData({ ...formData, brief: e.target.value })}
+              />
+            </label>
+
+            <div className="wide">
+              <p className="brief-privacy">
+                Your details will be used to respond to this enquiry.{' '}
+                <Link to="/privacy-policy" style={{ textDecoration: 'underline' }}>Privacy policy</Link>.
               </p>
-            )}
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '14px' }}>
+                <button className="btn" type="submit">
+                  Prepare my enquiry ↗
+                </button>
+                <button className="btn y" type="button" onClick={handleCopyBrief}>
+                  Copy brief
+                </button>
+              </div>
+              {formStatus && (
+                <p className="mono" style={{ marginTop: '14px', color: '#2B2675' }} role="status">
+                  {formStatus}
+                </p>
+              )}
+            </div>
           </form>
         </div>
       </section>
