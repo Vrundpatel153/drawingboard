@@ -4,9 +4,9 @@ import { WHATSAPP_URL } from '../utils/siteConfig';
 
 export default function WhatsAppButton() {
   const location = useLocation();
-  const hasCustomFab = ['/newcontact', '/newhome', '/pricing', '/newbranding', '/newsprint'].some((p) =>
-    location.pathname.startsWith(p)
-  );
+  const hasCustomFab =
+    location.pathname.startsWith('/new') ||
+    location.pathname.startsWith('/pricing');
 
   if (hasCustomFab) {
     return null;

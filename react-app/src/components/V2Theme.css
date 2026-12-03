@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@font-face {
+  font-family: 'Naugh';
+  src: url('/fonts/naugh/naugh.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Unified V2 Shell & Theme Overrides for /new... Pages */
+.v2-shell-root {
+  --deep-indigo: #2B2675;
+  --apple-green: #D1D84E;
+  --lavender: #A99BF7;
+  --lavender-soft: #E4DEFC;
+  --orange: #ED913C;
+  --warm-ivory: #FCFAEF;
+
+  /* Map legacy CSS tokens to strict V2 Palette */
+  --paper: #FCFAEF;
+  --card: #FFFFFF;
+  --ink: #2B2675;
+  --ink-soft: rgba(43, 38, 117, 0.78);
+  --pine: #2B2675;
+  --marker: #ED913C;
+  --paper-line: rgba(43, 38, 117, 0.2);
+
+  background: var(--warm-ivory);
+  color: var(--deep-indigo);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* V2 Global Navbar */
+.v2-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--warm-ivory);
+  border-bottom: 1.5px solid var(--deep-indigo);
+  backdrop-filter: blur(10px);
+}
+
+.v2-nav-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3.5vw, 44px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 62px;
+  gap: 14px;
+}
+
+.v2-logo {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--deep-indigo);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.v2-logo i {
+  font-style: normal;
+  background: var(--apple-green);
+  color: var(--deep-indigo);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.v2-links {
+  display: flex;
+  gap: 22px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.v2-links a {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--deep-indigo);
+  text-decoration: none;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.v2-links a:hover,
+.v2-links a.active {
+  color: var(--orange);
+}
+
+.v2-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.v2-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--deep-indigo);
+  color: var(--warm-ivory);
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 13.5px;
+  border: 1.5px solid var(--deep-indigo);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.v2-nav-btn:hover {
+  background: var(--apple-green);
+  color: var(--deep-indigo);
+}
+
+.v2-menu-btn {
+  display: none;
+  background: transparent;
+  border: 1.5px solid var(--deep-indigo);
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--deep-indigo);
+  cursor: pointer;
+}
+
+.v2-mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--warm-ivory);
+  border-bottom: 1.5px solid var(--deep-indigo);
+  padding: 18px clamp(16px, 3.5vw, 44px);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.v2-mobile-links a {
+  color: var(--deep-indigo);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .v2-links,
+  .v2-nav-btn {
+    display: none;
+  }
+  .v2-menu-btn {
+    display: block;
+  }
+}
+
+/* Hide legacy header, footer, reg marks, and mobile sticky CTA inside wrapped pages */
+.v2-shell-content > div > header:first-of-type,
+.v2-shell-content header.site-header,
+.v2-shell-content .reg,
+.v2-shell-content footer:not(.tdb-footer),
+.v2-shell-content .sticky-cta {
+  display: none !important;
+}
+
+.v2-shell-content h1 {
+  font-family: 'Naugh', 'Big Shoulders Display', 'Bricolage Grotesque', sans-serif !important;
+  color: var(--deep-indigo) !important;
+}
+
+.v2-shell-content .btn-primary {
+  background: var(--deep-indigo) !important;
+  color: var(--warm-ivory) !important;
+  border-color: var(--deep-indigo) !important;
+  border-radius: 99px !important;
+}
+
+.v2-shell-content .btn-primary:hover {
+  background: var(--apple-green) !important;
+  color: var(--deep-indigo) !important;
+}
+
+.v2-shell-content .btn-secondary-cta {
+  border-color: var(--deep-indigo) !important;
+  color: var(--deep-indigo) !important;
+  border-radius: 99px !important;
+}
+
+/* Unified V2 FAB Stack */
+.v2-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.v2-fab a,
+.v2-fab button {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(43, 38, 117, 0.24);
+  transition: transform 0.2s;
+  font: 800 20px/1 'Bricolage Grotesque', sans-serif;
+  text-decoration: none;
+}
+
+.v2-fab .g { background: var(--apple-green); color: var(--deep-indigo); }
+.v2-fab .l { background: var(--lavender); color: var(--deep-indigo); }
+.v2-fab .i { background: var(--deep-indigo); color: var(--warm-ivory); outline: 2px solid var(--warm-ivory); }
+
+.v2-fab a:hover,
+.v2-fab button:hover {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+@media (max-width: 768px) {
+  .v2-fab {
+    right: 10px;
+    bottom: 12px;
+    gap: 8px;
+  }
+  .v2-fab a,
+  .v2-fab button {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+}

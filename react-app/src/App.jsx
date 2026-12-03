@@ -26,6 +26,7 @@ import NewHomePage from './pages/NewHomePage';
 import NewContactPage from './pages/NewContactPage';
 import NewBrandingPage from './pages/NewBrandingPage';
 import NewSprintPage from './pages/NewSprintPage';
+import V2PageShell from './components/V2PageShell';
 import SmoothScroll from './components/SmoothScroll';
 import WhatsAppButton from './components/WhatsAppButton';
 import GlobalCTAInterceptor from './components/GlobalCTAInterceptor';
@@ -131,21 +132,89 @@ export default function App() {
             <Route path="/pricing.html" element={<PricingPage />} />
             <Route path="/investment" element={<PricingPage />} />
 
-            {/* New Homepage V17 route */}
+            {/* ── COMPLETE V2 /new... DESIGN SYSTEM ROUTES (Never redirects to old UI) ── */}
+            <Route path="/new" element={<Navigate to="/newhome" replace />} />
             <Route path="/newhome" element={<NewHomePage />} />
             <Route path="/newhome.html" element={<NewHomePage />} />
             <Route path="/new-home" element={<NewHomePage />} />
 
-            {/* New Contact V17 route */}
+            <Route path="/newstudio" element={<V2PageShell><Studio /></V2PageShell>} />
+            <Route path="/newabout" element={<V2PageShell><Studio /></V2PageShell>} />
+            <Route path="/newstudio/*" element={<V2PageShell><Studio /></V2PageShell>} />
+
+            <Route path="/newwork" element={<V2PageShell><Work /></V2PageShell>} />
+            <Route path="/newworks" element={<V2PageShell><Work /></V2PageShell>} />
+            <Route path="/newwork/:projectId" element={<V2PageShell><WorkDetail /></V2PageShell>} />
+            <Route path="/newworks/:projectId" element={<V2PageShell><WorkDetail /></V2PageShell>} />
+
+            <Route path="/newspatial-work" element={<V2PageShell><SpatialWork /></V2PageShell>} />
+            <Route path="/newspatial-works" element={<V2PageShell><SpatialWork /></V2PageShell>} />
+            <Route path="/newinterior-work" element={<V2PageShell><SpatialWork /></V2PageShell>} />
+            <Route path="/newinterior-works" element={<V2PageShell><SpatialWork /></V2PageShell>} />
+            <Route path="/newspatial-portfolio" element={<V2PageShell><SpatialWork /></V2PageShell>} />
+
+            <Route path="/newservices" element={<V2PageShell><Services /></V2PageShell>} />
+            <Route path="/newservice" element={<V2PageShell><Services /></V2PageShell>} />
+
+            <Route path="/newbranding" element={<NewBrandingPage />} />
+            <Route path="/new-branding" element={<NewBrandingPage />} />
+            <Route path="/newservices/branding" element={<NewBrandingPage />} />
+            <Route path="/newservice/branding" element={<NewBrandingPage />} />
+
+            <Route path="/newsprint" element={<NewSprintPage />} />
+            <Route path="/new-sprint" element={<NewSprintPage />} />
+
+            <Route path="/newpackaging" element={<V2PageShell><PackagingPage /></V2PageShell>} />
+            <Route path="/newpackaging-design" element={<V2PageShell><PackagingPage /></V2PageShell>} />
+            <Route path="/newservices/packaging" element={<V2PageShell><PackagingPage /></V2PageShell>} />
+            <Route path="/newservices/packaging-design" element={<V2PageShell><PackagingPage /></V2PageShell>} />
+
+            <Route path="/newdevelopment" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
+            <Route path="/newweb-development" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
+            <Route path="/newservices/development" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
+            <Route path="/newservices/web-development" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
+
+            <Route path="/newsaas" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
+            <Route path="/newsaas-branding" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
+            <Route path="/newui-ux" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
+            <Route path="/newui-ux-design" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
+            <Route path="/newservices/saas-branding" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
+            <Route path="/newservices/ui-ux" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
+
+            <Route path="/newspatial" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
+            <Route path="/newspatial-branding" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
+            <Route path="/newbrand-environments" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
+            <Route path="/newservices/spatial-branding" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
+            <Route path="/newservices/spatial" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
+
+            <Route path="/newservices/:serviceId" element={<V2PageShell><ServiceDetail /></V2PageShell>} />
+            <Route path="/newservice/:serviceId" element={<V2PageShell><ServiceDetail /></V2PageShell>} />
+
+            <Route path="/newinsights" element={<V2PageShell><Insights /></V2PageShell>} />
+            <Route path="/newblog" element={<V2PageShell><Insights /></V2PageShell>} />
+            <Route path="/newinsights/:blogId" element={<V2PageShell><BlogDetail /></V2PageShell>} />
+            <Route path="/newblog/:blogId" element={<V2PageShell><BlogDetail /></V2PageShell>} />
+
+            <Route path="/newpricing" element={<PricingPage />} />
+            <Route path="/newinvestment" element={<PricingPage />} />
+
             <Route path="/newcontact" element={<NewContactPage />} />
             <Route path="/newcontact.html" element={<NewContactPage />} />
             <Route path="/new-contact" element={<NewContactPage />} />
 
-            {/* New Brand Identity & Sprint V2 routes */}
-            <Route path="/newbranding" element={<NewBrandingPage />} />
-            <Route path="/new-branding" element={<NewBrandingPage />} />
-            <Route path="/newsprint" element={<NewSprintPage />} />
-            <Route path="/new-sprint" element={<NewSprintPage />} />
+            <Route path="/newquote" element={<V2PageShell><BrandReadiness /></V2PageShell>} />
+            <Route path="/newbrand-readiness" element={<V2PageShell><BrandReadiness /></V2PageShell>} />
+            <Route path="/newget-quote" element={<V2PageShell><BrandReadiness /></V2PageShell>} />
+
+            <Route path="/newthank-you" element={<V2PageShell><ThankYou /></V2PageShell>} />
+            <Route path="/newprivacy" element={<V2PageShell><PrivacyPolicy /></V2PageShell>} />
+            <Route path="/newprivacy-policy" element={<V2PageShell><PrivacyPolicy /></V2PageShell>} />
+            <Route path="/newterms" element={<V2PageShell><TermsOfService /></V2PageShell>} />
+            <Route path="/newterms-of-service" element={<V2PageShell><TermsOfService /></V2PageShell>} />
+            <Route path="/newterms-and-conditions" element={<V2PageShell><TermsOfService /></V2PageShell>} />
+            <Route path="/newlegal/:legalId" element={<V2PageShell><LegalDetail /></V2PageShell>} />
+
+            <Route path="/new/*" element={<Navigate to="/newhome" replace />} />
 
             {/* Brand Readiness & Instant Quote routes */}
             <Route path="/brand-readiness" element={<BrandReadiness />} />

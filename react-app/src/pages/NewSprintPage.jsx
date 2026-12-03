@@ -193,14 +193,14 @@ export default function NewSprintPage() {
             <i>TDB</i>The Drawing Board
           </Link>
           <div className="links mono">
-            <Link to="/work">Work</Link>
+            <Link to="/newwork">Work</Link>
             <Link to="/newbranding">Brand Identity</Link>
             <Link to="/newsprint" className="active">Sprint</Link>
-            <Link to="/pricing">Pricing</Link>
+            <Link to="/newpricing">Pricing</Link>
             <Link to="/newcontact">Contact</Link>
           </div>
           <div className="nav-actions">
-            <Link className="btn" to="/brand-readiness">
+            <Link className="btn" to="/newquote">
               Let’s talk ↗
             </Link>
             <button
@@ -218,7 +218,7 @@ export default function NewSprintPage() {
             <Link to="/newhome" onClick={() => setMenuOpen(false)}>Home V2</Link>
             <Link to="/newbranding" onClick={() => setMenuOpen(false)}>Brand Identity</Link>
             <Link to="/newsprint" onClick={() => setMenuOpen(false)}>Brand Sprint</Link>
-            <Link to="/pricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
+            <Link to="/newpricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
             <Link to="/newcontact" onClick={() => setMenuOpen(false)}>Contact</Link>
           </div>
         )}
@@ -418,7 +418,7 @@ export default function NewSprintPage() {
         <div className="wrap">
           <div className="head">
             <h2 className="d">Brands we’ve<br />built</h2>
-            <Link className="btn y" to="/work">All projects ↗</Link>
+            <Link className="btn y" to="/newwork">All projects ↗</Link>
           </div>
         </div>
         <div className="stripw">
@@ -476,7 +476,7 @@ export default function NewSprintPage() {
       {/* FAB */}
       <div className="fab">
         <button type="button" className="g" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} data-l="Scroll to top" aria-label="Scroll to top">↑</button>
-        <Link className="l" to="/brand-readiness" data-l="Get a quote" aria-label="Get a quote">↗</Link>
+        <Link className="l" to="/newquote" data-l="Get a quote" aria-label="Get a quote">↗</Link>
         <a className="i" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-l="Chat on WhatsApp" aria-label="Chat on WhatsApp">↗</a>
       </div>
 

@@ -1,8 +1,12 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import './EditorialFooter.css';
 
 export default function EditorialFooter() {
+  const location = useLocation();
+  const isV2 = location.pathname.startsWith('/new') || location.pathname.startsWith('/pricing');
+  const to = (oldPath, newPath) => (isV2 ? newPath : oldPath);
+
   return (
     <footer className="tdb-footer" aria-label="Studio information and website directory">
       <div className="wrap">
@@ -13,7 +17,7 @@ export default function EditorialFooter() {
           </div>
           <div>
             <p>Launching a brand, entering a new market or ready to rethink what already exists? Start with a conversation.</p>
-            <Link className="footer-cta" to="/contact">
+            <Link className="footer-cta" to={to('/contact', '/newcontact')}>
               Discuss your project <span aria-hidden="true">↗</span>
             </Link>
           </div>
@@ -23,17 +27,17 @@ export default function EditorialFooter() {
           <div className="footer-about">
             <h3>The Drawing Board.</h3>
             <p>Independent, founder-led branding and design studio based in India. We build brand identities, packaging, digital products and commercial brand experiences for ambitious businesses.</p>
-            <Link to="/contact">Contact the studio ↗</Link>
+            <Link to={to('/contact', '/newcontact')}>Contact the studio ↗</Link>
           </div>
 
           <nav aria-label="Design services">
             <h3>Our expertise</h3>
             <ul>
-              <li><Link to="/services">Brand strategy &amp; identity</Link></li>
-              <li><Link to="/services">Packaging design &amp; development</Link></li>
-              <li><Link to="/services">Website design &amp; development</Link></li>
-              <li><Link to="/services">SaaS branding &amp; UI/UX</Link></li>
-              <li><Link to="/services">Spatial branding &amp; commercial interiors</Link></li>
+              <li><Link to={to('/branding', '/newbranding')}>Brand strategy &amp; identity</Link></li>
+              <li><Link to={to('/packaging', '/newpackaging')}>Packaging design &amp; development</Link></li>
+              <li><Link to={to('/web-development', '/newdevelopment')}>Website design &amp; development</Link></li>
+              <li><Link to={to('/saas-branding', '/newsaas')}>SaaS branding &amp; UI/UX</Link></li>
+              <li><Link to={to('/spatial-branding', '/newspatial')}>Spatial branding &amp; commercial interiors</Link></li>
             </ul>
           </nav>
 
@@ -53,11 +57,11 @@ export default function EditorialFooter() {
           <nav aria-label="Explore the studio">
             <h3>Explore</h3>
             <ul>
-              <li><Link to="/work">Selected work</Link></li>
-              <li><Link to="/studio">About the studio</Link></li>
-              <li><Link to="/pricing">Services &amp; pricing</Link></li>
-              <li><Link to="/brand-readiness">Brand Readiness</Link></li>
-              <li><Link to="/contact">Contact us</Link></li>
+              <li><Link to={to('/work', '/newwork')}>Selected work</Link></li>
+              <li><Link to={to('/studio', '/newstudio')}>About the studio</Link></li>
+              <li><Link to={to('/pricing', '/newpricing')}>Services &amp; pricing</Link></li>
+              <li><Link to={to('/brand-readiness', '/newquote')}>Brand Readiness</Link></li>
+              <li><Link to={to('/contact', '/newcontact')}>Contact us</Link></li>
             </ul>
           </nav>
         </div>

@@ -96,17 +96,17 @@ export default function NewContactPage() {
       {/* Navigation */}
       <nav>
         <div className="wrap">
-          <Link to="/" className="logo">
+          <Link to="/newhome" className="logo">
             <i>TDB</i>The Drawing Board
           </Link>
           <div className="links mono">
-            <Link to="/work">Work</Link>
-            <Link to="/services">Services</Link>
-            <Link to="/pricing">Pricing</Link>
-            <Link to="/brand-readiness">Brand Readiness</Link>
+            <Link to="/newwork">Work</Link>
+            <Link to="/newservices">Services</Link>
+            <Link to="/newpricing">Pricing</Link>
+            <Link to="/newquote">Brand Readiness</Link>
           </div>
           <div className="nav-actions">
-            <Link className="btn" to="/brand-readiness">
+            <Link className="btn" to="/newquote">
               Let’s talk ↗
             </Link>
             <button
@@ -120,11 +120,11 @@ export default function NewContactPage() {
         </div>
         {menuOpen && (
           <div className="mobile-links mono">
-            <Link to="/work" onClick={() => setMenuOpen(false)}>Work</Link>
-            <Link to="/services" onClick={() => setMenuOpen(false)}>Services</Link>
-            <Link to="/pricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
-            <Link to="/brand-readiness" onClick={() => setMenuOpen(false)}>Brand Readiness</Link>
-            <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
+            <Link to="/newwork" onClick={() => setMenuOpen(false)}>Work</Link>
+            <Link to="/newservices" onClick={() => setMenuOpen(false)}>Services</Link>
+            <Link to="/newpricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
+            <Link to="/newquote" onClick={() => setMenuOpen(false)}>Brand Readiness</Link>
+            <Link to="/newcontact" onClick={() => setMenuOpen(false)}>Contact</Link>
           </div>
         )}
       </nav>
@@ -141,7 +141,7 @@ export default function NewContactPage() {
               <div className="row">
                 <p>Tell us what you’re building. A senior designer reads every message and replies personally.</p>
                 <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                  <Link className="btn" to="/brand-readiness">
+                  <Link className="btn" to="/newquote">
                     Send a brief ↗
                   </Link>
                   <a
@@ -197,7 +197,7 @@ export default function NewContactPage() {
             <Link
               className="c s4"
               style={{ '--b': '#A99BF7', '--t': '#2B2675' }}
-              to="/brand-readiness"
+              to="/newquote"
             >
               <span className="mono"><span>Option 02</span><span>→</span></span>
               <div>
@@ -376,7 +376,7 @@ export default function NewContactPage() {
             <div className="wide">
               <p className="brief-privacy">
                 Your details will be used to respond to this enquiry.{' '}
-                <Link to="/privacy-policy" style={{ textDecoration: 'underline' }}>Privacy policy</Link>.
+                <Link to="/newprivacy" style={{ textDecoration: 'underline' }}>Privacy policy</Link>.
               </p>
               <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '14px' }}>
                 <button className="btn" type="submit">
@@ -486,7 +486,7 @@ export default function NewContactPage() {
         <button className="g" onClick={scrollToTop} data-l="Scroll to top" aria-label="Scroll to top">
           ↑
         </button>
-        <Link className="l" to="/brand-readiness" data-l="Get a quote" aria-label="Get a quote">
+        <Link className="l" to="/newquote" data-l="Get a quote" aria-label="Get a quote">
           ↗
         </Link>
         <a

@@ -178,7 +178,7 @@ const SERVICES_LIST = [
     num: '02',
     name: 'Packaging design and development',
     desc: 'Packaging architecture, design systems, production-ready artwork and tactile material direction.',
-    link: '/packaging',
+    link: '/newpackaging',
     cta: 'Explore Packaging design ↗',
     bg: '#D1D84E',
     textColor: '#2B2675',
@@ -188,7 +188,7 @@ const SERVICES_LIST = [
     num: '03',
     name: 'Web & digital experiences',
     desc: 'Brand-led websites and digital experiences, engineered with custom React, Framer, or Headless Shopify builds.',
-    link: '/web-development',
+    link: '/newdevelopment',
     cta: 'Explore Web development ↗',
     bg: '#2B2675',
     textColor: '#FCFAEF',
@@ -198,7 +198,7 @@ const SERVICES_LIST = [
     num: '04',
     name: 'SaaS branding & product design',
     desc: 'A connected identity, product UI/UX and scalable digital design system built for software teams.',
-    link: '/saas-branding',
+    link: '/newsaas',
     cta: 'Explore SaaS & product ↗',
     bg: '#A99BF7',
     textColor: '#FCFAEF',
@@ -208,7 +208,7 @@ const SERVICES_LIST = [
     num: '05',
     name: 'Spatial branding & interiors',
     desc: 'Commercial hospitality and retail experiences, including interior design and execution coordination.',
-    link: '/spatial-branding',
+    link: '/newspatial',
     cta: 'Explore Spatial & interiors ↗',
     bg: '#D1D84E',
     textColor: '#2B2675',
@@ -365,18 +365,18 @@ export default function NewHomePage() {
       {/* Header & Navigation */}
       <nav>
         <div className="wrap">
-          <Link to="/" className="logo">
+          <Link to="/newhome" className="logo">
             <i>TDB</i>The Drawing Board
           </Link>
           <div className="links mono">
-            <Link to="/work">Work</Link>
-            <Link to="/services">Services</Link>
-            <Link to="/pricing">Pricing</Link>
-            <Link to="/studio">Studio</Link>
-            <Link to="/brand-readiness">Brand Readiness</Link>
+            <Link to="/newwork">Work</Link>
+            <Link to="/newservices">Services</Link>
+            <Link to="/newpricing">Pricing</Link>
+            <Link to="/newstudio">Studio</Link>
+            <Link to="/newquote">Brand Readiness</Link>
           </div>
           <div className="nav-actions">
-            <Link to="/brand-readiness" className="btn">
+            <Link to="/newquote" className="btn">
               Let’s talk ↗
             </Link>
             <button
@@ -391,12 +391,12 @@ export default function NewHomePage() {
         </div>
         {menuOpen && (
           <div className="mobile-links mono">
-            <Link to="/work" onClick={() => setMenuOpen(false)}>Work</Link>
-            <Link to="/services" onClick={() => setMenuOpen(false)}>Services</Link>
-            <Link to="/pricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
-            <Link to="/studio" onClick={() => setMenuOpen(false)}>Studio</Link>
-            <Link to="/brand-readiness" onClick={() => setMenuOpen(false)}>Brand Readiness</Link>
-            <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
+            <Link to="/newwork" onClick={() => setMenuOpen(false)}>Work</Link>
+            <Link to="/newservices" onClick={() => setMenuOpen(false)}>Services</Link>
+            <Link to="/newpricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
+            <Link to="/newstudio" onClick={() => setMenuOpen(false)}>Studio</Link>
+            <Link to="/newquote" onClick={() => setMenuOpen(false)}>Brand Readiness</Link>
+            <Link to="/newcontact" onClick={() => setMenuOpen(false)}>Contact</Link>
           </div>
         )}
       </nav>
@@ -440,10 +440,10 @@ export default function NewHomePage() {
               Identity, packaging and web from one senior team, one system, one transparent investment.
             </p>
             <div className="hero-ctas">
-              <Link className="btn" to="/brand-readiness">
+              <Link className="btn" to="/newquote">
                 Get a quote ↗
               </Link>
-              <Link className="btn y" to="/pricing">
+              <Link className="btn y" to="/newpricing">
                 Explore our pricing ↓
               </Link>
               <a className="btn outline" href="#work">
@@ -537,7 +537,7 @@ export default function NewHomePage() {
               >
                 →
               </button>
-              <Link className="btn y" to="/work">
+              <Link className="btn y" to="/newwork">
                 All projects ↗
               </Link>
             </div>
@@ -560,7 +560,7 @@ export default function NewHomePage() {
                 </div>
                 <div className="c-info">
                   <div className="c-head">
-                    <Link to={`/work/${c.slug}`}>
+                    <Link to={`/newwork/${c.slug}`}>
                       <h3>{c.title}</h3>
                     </Link>
                     <button
@@ -683,7 +683,7 @@ export default function NewHomePage() {
             <p>
               Built specifically for founders launching ambitious brands, or scaling businesses ready to establish an unassailable category position.
             </p>
-            <Link to="/brand-readiness" className="btn y">
+            <Link to="/newquote" className="btn y">
               Meet us through your project ↗
             </Link>
           </div>
@@ -864,7 +864,7 @@ export default function NewHomePage() {
                 Read Full Case Study ↗
               </Link>
               <Link
-                to="/brand-readiness"
+                to="/newquote"
                 className="btn y"
                 onClick={() => setActiveModalCase(null)}
               >

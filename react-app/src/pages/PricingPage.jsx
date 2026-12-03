@@ -249,11 +249,11 @@ export default function PricingPage() {
             <i>TDB</i>The Drawing Board
           </Link>
           <div className="links mono">
-            <Link to="/work">Work</Link>
-            <Link to="/services">Services</Link>
-            <Link to="/pricing">Pricing</Link>
-            <Link to="/studio">Studio</Link>
-            <Link to="/brand-readiness">Brand Readiness</Link>
+            <Link to="/newwork">Work</Link>
+            <Link to="/newservices">Services</Link>
+            <Link to="/newpricing">Pricing</Link>
+            <Link to="/newstudio">Studio</Link>
+            <Link to="/newquote">Brand Readiness</Link>
             <Link to="/newcontact">Contact</Link>
           </div>
           <div className="nav-actions">
@@ -273,7 +273,7 @@ export default function PricingPage() {
                 USD $
               </button>
             </div>
-            <Link className="btn" to="/brand-readiness">
+            <Link className="btn" to="/newquote">
               Let’s talk ↗
             </Link>
             <button
@@ -288,11 +288,11 @@ export default function PricingPage() {
         </div>
         {menuOpen && (
           <div className="mobile-links mono">
-            <Link to="/work" onClick={() => setMenuOpen(false)}>Work</Link>
-            <Link to="/services" onClick={() => setMenuOpen(false)}>Services</Link>
-            <Link to="/pricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
-            <Link to="/studio" onClick={() => setMenuOpen(false)}>Studio</Link>
-            <Link to="/brand-readiness" onClick={() => setMenuOpen(false)}>Brand Readiness</Link>
+            <Link to="/newwork" onClick={() => setMenuOpen(false)}>Work</Link>
+            <Link to="/newservices" onClick={() => setMenuOpen(false)}>Services</Link>
+            <Link to="/newpricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
+            <Link to="/newstudio" onClick={() => setMenuOpen(false)}>Studio</Link>
+            <Link to="/newquote" onClick={() => setMenuOpen(false)}>Brand Readiness</Link>
             <Link to="/newcontact" onClick={() => setMenuOpen(false)}>Contact</Link>
           </div>
         )}
