@@ -473,13 +473,6 @@ export default function NewSprintPage() {
         </div>
       </section>
 
-      {/* FAB */}
-      <div className="fab">
-        <button type="button" className="g" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} data-l="Scroll to top" aria-label="Scroll to top">↑</button>
-        <Link className="l" to="/newquote" data-l="Get a quote" aria-label="Get a quote">↗</Link>
-        <a className="i" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-l="Chat on WhatsApp" aria-label="Chat on WhatsApp">↗</a>
-      </div>
-
       <EditorialFooter />
     </div>
   );

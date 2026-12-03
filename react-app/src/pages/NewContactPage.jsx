@@ -481,26 +481,6 @@ export default function NewContactPage() {
         </div>
       </section>
 
-      {/* Floating Action Buttons */}
-      <div className="fab">
-        <button className="g" onClick={scrollToTop} data-l="Scroll to top" aria-label="Scroll to top">
-          ↑
-        </button>
-        <Link className="l" to="/newquote" data-l="Get a quote" aria-label="Get a quote">
-          ↗
-        </Link>
-        <a
-          className="i"
-          href="https://wa.me/919428859768?text=Hello%20The%20Drawing%20Board%2C%20I%20am%20interested%20in%20discussing%20a%20project!"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-l="Chat on WhatsApp"
-          aria-label="Chat on WhatsApp"
-        >
-          ↗
-        </a>
-      </div>
-
       {/* Editorial Global Footer */}
       <EditorialFooter />
     </div>

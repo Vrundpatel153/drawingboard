@@ -82,7 +82,6 @@
   z-index: 60;
   background: var(--paper);
   border-bottom: 1.5px solid var(--ink);
-  backdrop-filter: blur(10px);
 }
 
 .newhome-root > nav .wrap {
@@ -412,6 +411,8 @@
   white-space: nowrap;
   width: max-content;
   animation: nh-logo-scroll 22s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .newhome-root .nh-marquee-track.rtl {
@@ -532,6 +533,8 @@
   width: max-content;
   padding: 18px 0;
   animation: nh-strip 45s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .newhome-root .strip img {

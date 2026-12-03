@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import EditorialFooter from './EditorialFooter';
-import { WHATSAPP_URL } from '../utils/siteConfig';
 import './V2Theme.css';
 
 const ROUTE_MAP = {
@@ -153,32 +152,6 @@ export default function V2PageShell({ children }) {
       <main className="v2-shell-content">
         {children}
       </main>
-
-      {/* V2 Floating Action Stack */}
-      <div className="v2-fab">
-        <button
-          type="button"
-          className="g"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="Scroll to top"
-          title="Scroll to top"
-        >
-          ↑
-        </button>
-        <Link className="l" to="/newquote" aria-label="Get a quote" title="Get a quote">
-          ↗
-        </Link>
-        <a
-          className="i"
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          title="Chat on WhatsApp"
-        >
-          ↗
-        </a>
-      </div>
 
       {/* Unified V2 Footer */}
       <EditorialFooter />

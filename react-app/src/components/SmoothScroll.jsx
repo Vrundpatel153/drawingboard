@@ -21,7 +21,17 @@ export default function SmoothScroll({ children }) {
   const lenisRef = useRef(null);
 
   useEffect(() => {
-    // Singleton Lenis instance: prevents recreation / destroy lag on route change
+    const isV2Route = location.pathname.startsWith('/new') || location.pathname.startsWith('/pricing');
+
+    if (isV2Route) {
+      if (globalLenis) {
+        globalLenis.stop();
+      }
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    // Singleton Lenis instance for legacy routes: prevents recreation / destroy lag on route change
     if (!globalLenis) {
       const lenis = new Lenis({
         duration: 1.1,
@@ -45,6 +55,8 @@ export default function SmoothScroll({ children }) {
 
       gsap.ticker.add(tickerCallback);
       gsap.ticker.lagSmoothing(0);
+    } else {
+      globalLenis.start();
     }
 
     lenisRef.current = globalLenis;

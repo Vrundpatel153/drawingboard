@@ -74,7 +74,6 @@
   z-index: 40;
   background: var(--paper);
   border-bottom: 1.5px solid var(--ink);
-  backdrop-filter: blur(10px);
 }
 
 .newbranding-root > nav .wrap {
@@ -336,6 +335,8 @@
   white-space: nowrap;
   width: max-content;
   animation: nb-logo-scroll 22s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .newbranding-root .bp-marquee-track.rtl {

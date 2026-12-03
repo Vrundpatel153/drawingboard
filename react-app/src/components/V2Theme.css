@@ -41,7 +41,6 @@
   z-index: 60;
   background: var(--warm-ivory);
   border-bottom: 1.5px solid var(--deep-indigo);
-  backdrop-filter: blur(10px);
 }
 
 .v2-nav-wrap {
@@ -170,9 +169,12 @@
   }
 }
 
-/* Hide legacy header, footer, reg marks, and mobile sticky CTA inside wrapped pages */
-.v2-shell-content > div > header:first-of-type,
-.v2-shell-content header.site-header,
+/* Hide legacy header, mobile drawer, footer, reg marks, and mobile sticky CTA inside wrapped pages */
+.v2-shell-content > header,
+.v2-shell-content header:has(.nav),
+.v2-shell-content header:has(.logo-mark),
+.v2-shell-content #mobile-nav,
+.v2-shell-content .mobile-nav,
 .v2-shell-content .reg,
 .v2-shell-content footer:not(.tdb-footer),
 .v2-shell-content .sticky-cta {

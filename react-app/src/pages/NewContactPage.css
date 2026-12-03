@@ -76,7 +76,6 @@
   z-index: 40;
   background: var(--paper);
   border-bottom: 1.5px solid var(--ink);
-  backdrop-filter: blur(10px);
 }
 
 .newcontact-root > nav .wrap {
