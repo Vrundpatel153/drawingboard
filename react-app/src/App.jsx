@@ -26,6 +26,7 @@ import NewHomePage from './pages/NewHomePage';
 import NewContactPage from './pages/NewContactPage';
 import NewBrandingPage from './pages/NewBrandingPage';
 import NewSprintPage from './pages/NewSprintPage';
+import NewSaaSBrandingPage from './pages/NewSaaSBrandingPage';
 import V2PageShell from './components/V2PageShell';
 import SmoothScroll from './components/SmoothScroll';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -174,12 +175,14 @@ export default function App() {
             <Route path="/newservices/development" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
             <Route path="/newservices/web-development" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
 
-            <Route path="/newsaas" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
-            <Route path="/newsaas-branding" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
-            <Route path="/newui-ux" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
-            <Route path="/newui-ux-design" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
-            <Route path="/newservices/saas-branding" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
-            <Route path="/newservices/ui-ux" element={<V2PageShell><SaaSBrandingPage /></V2PageShell>} />
+            <Route path="/newsaasbranding" element={<NewSaaSBrandingPage />} />
+            <Route path="/new-saas-branding" element={<NewSaaSBrandingPage />} />
+            <Route path="/newsaas" element={<NewSaaSBrandingPage />} />
+            <Route path="/newsaas-branding" element={<NewSaaSBrandingPage />} />
+            <Route path="/newui-ux" element={<NewSaaSBrandingPage />} />
+            <Route path="/newui-ux-design" element={<NewSaaSBrandingPage />} />
+            <Route path="/newservices/saas-branding" element={<NewSaaSBrandingPage />} />
+            <Route path="/newservices/ui-ux" element={<NewSaaSBrandingPage />} />
 
             <Route path="/newspatial" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
             <Route path="/newspatial-branding" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
