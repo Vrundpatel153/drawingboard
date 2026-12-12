@@ -4,7 +4,7 @@ import './EditorialFooter.css';
 
 export default function EditorialFooter() {
   const location = useLocation();
-  const isV2 = location.pathname.startsWith('/new') || location.pathname.startsWith('/pricing');
+  const isV2 = location.pathname.startsWith('/new') || location.pathname.startsWith('/pricing') || location.pathname.startsWith('/v2');
   const to = (oldPath, newPath) => (isV2 ? newPath : oldPath);
 
   return (

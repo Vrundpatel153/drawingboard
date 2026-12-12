@@ -21,7 +21,7 @@ export default function SmoothScroll({ children }) {
   const lenisRef = useRef(null);
 
   useEffect(() => {
-    const isV2Route = location.pathname.startsWith('/new') || location.pathname.startsWith('/pricing');
+    const isV2Route = location.pathname.startsWith('/new') || location.pathname.startsWith('/pricing') || location.pathname.startsWith('/v2');
 
     if (isV2Route) {
       if (globalLenis) {

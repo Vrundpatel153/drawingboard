@@ -6,7 +6,8 @@ export default function WhatsAppButton() {
   const location = useLocation();
   const hasCustomFab =
     location.pathname.startsWith('/new') ||
-    location.pathname.startsWith('/pricing');
+    location.pathname.startsWith('/pricing') ||
+    location.pathname.startsWith('/v2');
 
   if (hasCustomFab) {
     return null;

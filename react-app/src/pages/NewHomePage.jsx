@@ -393,6 +393,7 @@ export default function NewHomePage() {
           <div className="mobile-links mono">
             <Link to="/newwork" onClick={() => setMenuOpen(false)}>Work</Link>
             <Link to="/newservices" onClick={() => setMenuOpen(false)}>Services</Link>
+            <Link to="/v2venture-partnership" onClick={() => setMenuOpen(false)}>Venture</Link>
             <Link to="/newpricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
             <Link to="/newstudio" onClick={() => setMenuOpen(false)}>Studio</Link>
             <Link to="/newquote" onClick={() => setMenuOpen(false)}>Brand Readiness</Link>

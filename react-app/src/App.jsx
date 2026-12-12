@@ -27,6 +27,8 @@ import NewContactPage from './pages/NewContactPage';
 import NewBrandingPage from './pages/NewBrandingPage';
 import NewSprintPage from './pages/NewSprintPage';
 import NewSaaSBrandingPage from './pages/NewSaaSBrandingPage';
+import VenturePartnershipPage from './pages/VenturePartnershipPage';
+import V2VenturePartnershipPage from './pages/V2VenturePartnershipPage';
 import V2PageShell from './components/V2PageShell';
 import SmoothScroll from './components/SmoothScroll';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -200,6 +202,12 @@ export default function App() {
 
             <Route path="/newpricing" element={<PricingPage />} />
             <Route path="/newinvestment" element={<PricingPage />} />
+
+            {/* Venture Partnership routes (Main theme + V2 theme) */}
+            <Route path="/venture-partnership" element={<VenturePartnershipPage />} />
+            <Route path="/venture-partnerships" element={<VenturePartnershipPage />} />
+            <Route path="/v2venture-partnership" element={<V2VenturePartnershipPage />} />
+            <Route path="/newventure-partnership" element={<V2VenturePartnershipPage />} />
 
             <Route path="/newcontact" element={<NewContactPage />} />
             <Route path="/newcontact.html" element={<NewContactPage />} />

@@ -44,6 +44,8 @@ const ROUTE_MAP = {
   '/pricing': '/newpricing',
   '/investment': '/newpricing',
   '/contact': '/newcontact',
+  '/venture-partnership': '/v2venture-partnership',
+  '/venture-partnerships': '/v2venture-partnership',
   '/brand-readiness': '/newquote',
   '/get-quote': '/newquote',
   '/quote': '/newquote',
@@ -56,7 +58,7 @@ const ROUTE_MAP = {
 };
 
 export function mapToNewRoute(pathname) {
-  if (!pathname || pathname.startsWith('/new') || pathname.startsWith('#') || pathname.startsWith('http') || pathname.startsWith('mailto:') || pathname.startsWith('tel:')) {
+  if (!pathname || pathname.startsWith('/new') || pathname.startsWith('/v2') || pathname.startsWith('#') || pathname.startsWith('http') || pathname.startsWith('mailto:') || pathname.startsWith('tel:')) {
     return pathname;
   }
   const [cleanPath, hash] = pathname.split('#');
@@ -90,7 +92,7 @@ export default function V2PageShell({ children }) {
     if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('#')) {
       return;
     }
-    if (href.startsWith('/') && !href.startsWith('/new')) {
+    if (href.startsWith('/') && !href.startsWith('/new') && !href.startsWith('/v2')) {
       const target = mapToNewRoute(href);
       if (target && target !== href) {
         e.preventDefault();
@@ -114,6 +116,7 @@ export default function V2PageShell({ children }) {
             <Link to="/newwork" className={isActive('/newwork') ? 'active' : ''}>Work</Link>
             <Link to="/newservices" className={isActive('/newservices') ? 'active' : ''}>Services</Link>
             <Link to="/newbranding" className={isActive('/newbranding') ? 'active' : ''}>Identity</Link>
+            <Link to="/v2venture-partnership" className={isActive('/v2venture-partnership') ? 'active' : ''}>Venture</Link>
             <Link to="/newpricing" className={isActive('/newpricing') ? 'active' : ''}>Pricing</Link>
             <Link to="/newstudio" className={isActive('/newstudio') ? 'active' : ''}>Studio</Link>
             <Link to="/newcontact" className={isActive('/newcontact') ? 'active' : ''}>Contact</Link>
@@ -139,6 +142,7 @@ export default function V2PageShell({ children }) {
             <Link to="/newservices" onClick={() => setMenuOpen(false)}>Services</Link>
             <Link to="/newbranding" onClick={() => setMenuOpen(false)}>Brand Identity</Link>
             <Link to="/newsprint" onClick={() => setMenuOpen(false)}>Brand Sprint</Link>
+            <Link to="/v2venture-partnership" onClick={() => setMenuOpen(false)}>Venture</Link>
             <Link to="/newpricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
             <Link to="/newstudio" onClick={() => setMenuOpen(false)}>Studio</Link>
             <Link to="/newinsights" onClick={() => setMenuOpen(false)}>Insights</Link>
