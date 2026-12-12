@@ -283,7 +283,7 @@ export default function V2VenturePartnershipPage() {
       </nav>
 
       {/* Hero */}
-      <header className="vp-hero">
+      <section className="vp-hero">
         <div className="wrap">
           <div className="vp-kicker mono">
             Venture partnerships · Design partner for funds &amp; accelerators
@@ -329,7 +329,7 @@ export default function V2VenturePartnershipPage() {
             ))}
           </div>
         </div>
-      </header>
+      </section>
 
       {/* Marquee */}
       <div className="mq" aria-hidden="true">

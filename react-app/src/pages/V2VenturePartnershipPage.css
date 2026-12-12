@@ -50,8 +50,7 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(252, 250, 239, 0.94);
-  backdrop-filter: blur(12px);
+  background: var(--bg);
   border-bottom: 1.5px solid var(--ink);
 }
 
@@ -194,6 +193,10 @@
 
 /* Hero */
 .v2vp-root .vp-hero {
+  position: relative !important;
+  top: auto !important;
+  z-index: 1 !important;
+  background: var(--bg);
   padding: 64px 0 72px;
   border-bottom: 1.5px solid var(--ink);
 }
