@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import V2Navbar from './V2Navbar';
 import EditorialFooter from './EditorialFooter';
 import './V2Theme.css';
 
@@ -80,8 +81,6 @@ export function mapToNewRoute(pathname) {
 }
 
 export default function V2PageShell({ children }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const location = useLocation();
   const navigate = useNavigate();
 
   // Keep all internal navigation inside /new... V2 routes without touching legacy components
@@ -102,55 +101,10 @@ export default function V2PageShell({ children }) {
     }
   };
 
-  const isActive = (prefix) => location.pathname.startsWith(prefix);
-
   return (
     <div className="v2-shell-root" onClickCapture={handleInternalLinkCapture}>
       {/* Unified V2 Navigation */}
-      <nav className="v2-nav" aria-label="V2 Navigation">
-        <div className="v2-nav-wrap">
-          <Link to="/newhome" className="v2-logo">
-            <i>TDB</i>The Drawing Board
-          </Link>
-          <div className="v2-links">
-            <Link to="/newwork" className={isActive('/newwork') ? 'active' : ''}>Work</Link>
-            <Link to="/newservices" className={isActive('/newservices') ? 'active' : ''}>Services</Link>
-            <Link to="/newbranding" className={isActive('/newbranding') ? 'active' : ''}>Identity</Link>
-            <Link to="/v2venture-partnership" className={isActive('/v2venture-partnership') ? 'active' : ''}>Venture</Link>
-            <Link to="/newpricing" className={isActive('/newpricing') ? 'active' : ''}>Pricing</Link>
-            <Link to="/newstudio" className={isActive('/newstudio') ? 'active' : ''}>Studio</Link>
-            <Link to="/newcontact" className={isActive('/newcontact') ? 'active' : ''}>Contact</Link>
-          </div>
-          <div className="v2-nav-actions">
-            <Link className="v2-nav-btn" to="/newquote">
-              Let’s talk ↗
-            </Link>
-            <button
-              type="button"
-              className="v2-menu-btn"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? 'Close −' : 'Menu +'}
-            </button>
-          </div>
-        </div>
-        {menuOpen && (
-          <div className="v2-mobile-links">
-            <Link to="/newhome" onClick={() => setMenuOpen(false)}>Home</Link>
-            <Link to="/newwork" onClick={() => setMenuOpen(false)}>Work</Link>
-            <Link to="/newservices" onClick={() => setMenuOpen(false)}>Services</Link>
-            <Link to="/newbranding" onClick={() => setMenuOpen(false)}>Brand Identity</Link>
-            <Link to="/newsprint" onClick={() => setMenuOpen(false)}>Brand Sprint</Link>
-            <Link to="/v2venture-partnership" onClick={() => setMenuOpen(false)}>Venture</Link>
-            <Link to="/newpricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
-            <Link to="/newstudio" onClick={() => setMenuOpen(false)}>Studio</Link>
-            <Link to="/newinsights" onClick={() => setMenuOpen(false)}>Insights</Link>
-            <Link to="/newcontact" onClick={() => setMenuOpen(false)}>Contact</Link>
-            <Link to="/newquote" onClick={() => setMenuOpen(false)}>Get Quote ↗</Link>
-          </div>
-        )}
-      </nav>
+      <V2Navbar />
 
       {/* Wrapped Page Content */}
       <main className="v2-shell-content">

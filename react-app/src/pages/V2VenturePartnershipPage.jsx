@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
+import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import { CONTACT_EMAIL, WHATSAPP_URL } from '../utils/siteConfig';
 import './V2VenturePartnershipPage.css';
@@ -241,46 +242,7 @@ export default function V2VenturePartnershipPage() {
   return (
     <div className="v2vp-root">
       {/* Consistent V2 Navbar */}
-      <nav aria-label="V2 Navigation">
-        <div className="wrap">
-          <Link to="/newhome" className="logo">
-            <i>TDB</i>The Drawing Board
-          </Link>
-          <div className="links mono">
-            <Link to="/newwork">Work</Link>
-            <Link to="/newbranding">Brand Identity</Link>
-            <Link to="/newpricing">Pricing</Link>
-            <Link to="/v2venture-partnership" className="active">Venture</Link>
-            <Link to="/newcontact">Contact</Link>
-          </div>
-          <div className="nav-actions">
-            <Link className="btn" to="/newquote">
-              Let’s talk ↗
-            </Link>
-            <button
-              type="button"
-              className="menu-btn"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-              aria-expanded={menuOpen}
-            >
-              {menuOpen ? 'Close −' : 'Menu +'}
-            </button>
-          </div>
-        </div>
-        {menuOpen && (
-          <div className="mobile-links mono">
-            <Link to="/newhome" onClick={() => setMenuOpen(false)}>Home V2</Link>
-            <Link to="/newwork" onClick={() => setMenuOpen(false)}>Work</Link>
-            <Link to="/newservices" onClick={() => setMenuOpen(false)}>Services</Link>
-            <Link to="/newbranding" onClick={() => setMenuOpen(false)}>Brand Identity</Link>
-            <Link to="/newsaas" onClick={() => setMenuOpen(false)}>SaaS &amp; UI/UX</Link>
-            <Link to="/v2venture-partnership" onClick={() => setMenuOpen(false)}>Venture</Link>
-            <Link to="/newpricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
-            <Link to="/newcontact" onClick={() => setMenuOpen(false)}>Contact</Link>
-          </div>
-        )}
-      </nav>
+      <V2Navbar />
 
       {/* Hero */}
       <section className="vp-hero">
