@@ -202,8 +202,8 @@
 
 .newcontact-root .hero-grid {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: 1fr;
+  gap: 20px;
   align-items: center;
 }
 

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import { WHATSAPP_NUMBER } from '../utils/siteConfig';
+import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import './PricingPage.css';
 
@@ -241,23 +242,24 @@ export default function PricingPage() {
 
   return (
     <div className="pricing-page-root">
-      {/* Sticky Header */}
-      {/* Navigation */}
-      <nav aria-label="Primary" role="navigation" className="top-nav">
-        <div className="wrap">
-          <Link to="/newhome" className="logo">
-            <i>TDB</i>The Drawing Board
-          </Link>
-          <div className="links mono">
-            <Link to="/newwork">Work</Link>
-            <Link to="/newservices">Services</Link>
-            <Link to="/newpricing">Pricing</Link>
-            <Link to="/newstudio">Studio</Link>
-            <Link to="/newquote">Brand Readiness</Link>
-            <Link to="/newcontact">Contact</Link>
-          </div>
-          <div className="nav-actions">
-            <div className="currency-toggle" role="group" aria-label="Currency selector">
+      {/* Global V2 Navigation */}
+      <V2Navbar />
+      <div className="progress" style={{ width: `${scrollProgress}%` }}></div>
+
+      <main>
+        {/* Hero Section */}
+        <section className="hero">
+          <div className="wrap">
+            <h1>
+              <span>GOOD</span>
+              <span>DESIGN.</span>
+              <b className="tag a">No guesswork.</b>
+              <span>CLEAR</span>
+              <b className="tag b">Good thinking included.</b>
+              <span>INVESTMENT.</span>
+            </h1>
+            <p className="hero-subtext">Know what goes in. Know what comes out.</p>
+            <div className="currency-toggle" role="group" aria-label="Currency selector" style={{ margin: '18px auto 0', display: 'inline-flex' }}>
               <button
                 type="button"
                 className={currency === 'INR' ? 'active' : ''}
@@ -273,45 +275,6 @@ export default function PricingPage() {
                 USD $
               </button>
             </div>
-            <Link className="btn" to="/newquote">
-              Let’s talk ↗
-            </Link>
-            <button
-              className="menu-btn"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-              aria-expanded={menuOpen}
-            >
-              {menuOpen ? 'Close −' : 'Menu +'}
-            </button>
-          </div>
-        </div>
-        {menuOpen && (
-          <div className="mobile-links mono">
-            <Link to="/newwork" onClick={() => setMenuOpen(false)}>Work</Link>
-            <Link to="/newservices" onClick={() => setMenuOpen(false)}>Services</Link>
-            <Link to="/newpricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
-            <Link to="/newstudio" onClick={() => setMenuOpen(false)}>Studio</Link>
-            <Link to="/newquote" onClick={() => setMenuOpen(false)}>Brand Readiness</Link>
-            <Link to="/newcontact" onClick={() => setMenuOpen(false)}>Contact</Link>
-          </div>
-        )}
-        <div className="progress" style={{ width: `${scrollProgress}%` }}></div>
-      </nav>
-
-      <main>
-        {/* Hero Section */}
-        <section className="hero">
-          <div className="wrap">
-            <h1>
-              <span>GOOD</span>
-              <span>DESIGN.</span>
-              <b className="tag a">No guesswork.</b>
-              <span>CLEAR</span>
-              <b className="tag b">Good thinking included.</b>
-              <span>INVESTMENT.</span>
-            </h1>
-            <p className="hero-subtext">Know what goes in. Know what comes out.</p>
 
             <svg aria-hidden="true" className="art" viewBox="-20 -20 520 300" style={{ overflow: 'visible' }}>
               <g fill="none" stroke="#A99BF7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.5">

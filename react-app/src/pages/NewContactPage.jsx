@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
+import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import './NewContactPage.css';
 
@@ -70,64 +71,8 @@ export default function NewContactPage() {
 
   return (
     <div className="newcontact-root">
-      {/* Cat Mascot SVG definition */}
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-        <symbol id="newcontact-penn" viewBox="0 0 250 340">
-          <path d="M168 305Q226 306 220 252Q217 226 234 212" fill="none" stroke="#2B2675" strokeWidth="16" strokeLinecap="round" />
-          <path d="M120 130C62 140 50 240 55 290Q58 316 90 316H150Q182 316 185 290C190 240 178 140 120 130Z" fill="#2B2675" />
-          <ellipse cx="120" cy="232" rx="22" ry="42" fill="#FCFAEF" />
-          <ellipse cx="97" cy="312" rx="19" ry="9" fill="#FCFAEF" />
-          <ellipse cx="143" cy="312" rx="19" ry="9" fill="#FCFAEF" />
-          <path d="M76 84L70 32L110 62ZM164 84L170 32L130 62Z" fill="#2B2675" />
-          <path d="M81 75L78 46L99 62ZM159 75L162 46L141 62Z" fill="#A99BF7" />
-          <ellipse cx="120" cy="102" rx="53" ry="44" fill="#2B2675" />
-          <circle cx="100" cy="102" r="11" fill="#D1D84E" />
-          <circle cx="140" cy="102" r="11" fill="#D1D84E" />
-          <ellipse cx="100" cy="106" rx="3" ry="6" fill="#2B2675" />
-          <ellipse cx="140" cy="106" rx="3" ry="6" fill="#2B2675" />
-          <path d="M88 102A12 12 0 0 1 112 102ZM128 102A12 12 0 0 1 152 102Z" fill="#2B2675" />
-          <path d="M114 118H126L120 125Z" fill="#FCFAEF" />
-          <path d="M120 125Q114 133 107 128M120 125Q126 133 133 128M90 120L58 113M90 126L56 130M150 120L182 113M150 126L184 130" fill="none" stroke="#FCFAEF" strokeWidth="2" strokeLinecap="round" />
-          <path d="M120 150L94 138V162ZM120 150L146 138V162Z" fill="#A99BF7" />
-          <circle cx="120" cy="150" r="7" fill="#A99BF7" stroke="#2B2675" strokeWidth="2" />
-        </symbol>
-      </svg>
-
-      {/* Navigation */}
-      <nav>
-        <div className="wrap">
-          <Link to="/newhome" className="logo">
-            <i>TDB</i>The Drawing Board
-          </Link>
-          <div className="links mono">
-            <Link to="/newwork">Work</Link>
-            <Link to="/newservices">Services</Link>
-            <Link to="/newpricing">Pricing</Link>
-            <Link to="/newquote">Brand Readiness</Link>
-          </div>
-          <div className="nav-actions">
-            <Link className="btn" to="/newquote">
-              Let’s talk ↗
-            </Link>
-            <button
-              className="menu-btn"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? 'Close −' : 'Menu +'}
-            </button>
-          </div>
-        </div>
-        {menuOpen && (
-          <div className="mobile-links mono">
-            <Link to="/newwork" onClick={() => setMenuOpen(false)}>Work</Link>
-            <Link to="/newservices" onClick={() => setMenuOpen(false)}>Services</Link>
-            <Link to="/newpricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
-            <Link to="/newquote" onClick={() => setMenuOpen(false)}>Brand Readiness</Link>
-            <Link to="/newcontact" onClick={() => setMenuOpen(false)}>Contact</Link>
-          </div>
-        )}
-      </nav>
+      {/* Global V2 Navigation */}
+      <V2Navbar />
 
       {/* Hero Header */}
       <header className="hero">
@@ -153,12 +98,6 @@ export default function NewContactPage() {
                     Discuss on WhatsApp ↗
                   </a>
                 </div>
-              </div>
-            </div>
-            <div className="hero-mascot" aria-hidden="true">
-              <div className="pen">
-                <span className="bub">Kern. Ring ring. I’ll pick up.</span>
-                <svg viewBox="0 0 250 340"><use href="#newcontact-penn" /></svg>
               </div>
             </div>
           </div>
