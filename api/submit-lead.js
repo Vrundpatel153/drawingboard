@@ -346,48 +346,41 @@ export default async function handler(req, res) {
 
     const html = buildHtmlEmail(payload, clientMeta);
 
-    // 3. ASYNCHRONOUS BACKGROUND PIPELINE
+    // 3. AWAIT DELIVERY PIPELINE
     // Primary Email: Resend from hello@drawingsboard.com -> dandelionpa7@gmail.com + CC client
     // Primary Backup: Google Sheet Webhook row logging
     // Failsafe: FormSubmit (invoked only if Resend fails)
-    const backgroundTasks = (async () => {
-      const [resendResult, sheetResult] = await Promise.allSettled([
-        sendViaResend(subject, html, clientEmail),
-        backupToGoogleSheet(sheetData)
-      ]);
+    const [resendResult, sheetResult] = await Promise.allSettled([
+      sendViaResend(subject, html, clientEmail),
+      backupToGoogleSheet(sheetData)
+    ]);
 
-      const resendSuccess = resendResult.status === 'fulfilled' && resendResult.value?.ok;
-      console.log('[PIPELINE_STATUS]:', {
-        resend: resendResult.status === 'fulfilled' ? resendResult.value : resendResult.reason,
-        sheet: sheetResult.status === 'fulfilled' ? sheetResult.value : sheetResult.reason
-      });
+    const resendStatus = resendResult.status === 'fulfilled' ? resendResult.value : { ok: false, error: resendResult.reason?.message || 'Resend failed' };
+    const sheetStatus = sheetResult.status === 'fulfilled' ? sheetResult.value : { ok: false, error: sheetResult.reason?.message || 'Sheet failed' };
 
-      // Emergency fallback: only trigger FormSubmit if Resend fails
-      if (!resendSuccess) {
-        console.warn('[RESEND_UNAVAILABLE_INVOKING_FORMSUBMIT_FALLBACK]');
-        await sendViaFormSubmit(clientMeta, clientEmail);
-      }
-    })();
-
-    // Use Vercel's waitUntil to guarantee background tasks finish even after response is sent
-    if (typeof waitUntil === 'function') {
-      try {
-        waitUntil(backgroundTasks);
-      } catch (_) {
-        backgroundTasks.catch(e => console.warn('[DISPATCH_WARN]:', e));
-      }
-    } else {
-      backgroundTasks.catch(e => console.warn('[DISPATCH_WARN]:', e));
+    let formSubmitStatus = { skipped: true };
+    if (!resendStatus?.ok) {
+      console.warn('[RESEND_UNAVAILABLE_INVOKING_FORMSUBMIT_FALLBACK]', resendStatus);
+      formSubmitStatus = await sendViaFormSubmit(clientMeta, clientEmail);
     }
+
+    console.log('[PIPELINE_STATUS]:', {
+      resend: resendStatus,
+      sheet: sheetStatus,
+      formsubmit: formSubmitStatus
+    });
 
     // Permanent JSON backup in serverless execution logs
     console.log('[STUDIO_LEAD_DISPATCHED]:', JSON.stringify(sheetData));
 
-    // 4. IMMEDIATE SUB-SECOND RESPONSE (<200ms)
-    // The user sees "Thank you" without waiting 3.5 seconds!
     res.status(200).json({
-      success: true,
-      message: 'Enquiry received successfully'
+      success: Boolean(resendStatus?.ok || formSubmitStatus?.ok || sheetStatus?.ok),
+      message: 'Enquiry processed',
+      delivery: {
+        resend: Boolean(resendStatus?.ok),
+        sheet: Boolean(sheetStatus?.ok),
+        formsubmit: Boolean(formSubmitStatus?.ok)
+      }
     });
 
   } catch (err) {
