@@ -27,6 +27,10 @@ import NewContactPage from './pages/NewContactPage';
 import NewBrandingPage from './pages/NewBrandingPage';
 import NewSprintPage from './pages/NewSprintPage';
 import NewSaaSBrandingPage from './pages/NewSaaSBrandingPage';
+import NewQuotePage from './pages/NewQuotePage';
+import NewServicesPage from './pages/NewServicesPage';
+import NewStudioPage from './pages/NewStudioPage';
+import NewPackagingPage from './pages/NewPackagingPage';
 import VenturePartnershipPage from './pages/VenturePartnershipPage';
 import V2VenturePartnershipPage from './pages/V2VenturePartnershipPage';
 import V2PageShell from './components/V2PageShell';
@@ -141,9 +145,9 @@ export default function App() {
             <Route path="/newhome.html" element={<NewHomePage />} />
             <Route path="/new-home" element={<NewHomePage />} />
 
-            <Route path="/newstudio" element={<V2PageShell><Studio /></V2PageShell>} />
-            <Route path="/newabout" element={<V2PageShell><Studio /></V2PageShell>} />
-            <Route path="/newstudio/*" element={<V2PageShell><Studio /></V2PageShell>} />
+            <Route path="/newstudio" element={<NewStudioPage />} />
+            <Route path="/newabout" element={<NewStudioPage />} />
+            <Route path="/newstudio/*" element={<NewStudioPage />} />
 
             <Route path="/newwork" element={<V2PageShell><Work /></V2PageShell>} />
             <Route path="/newworks" element={<V2PageShell><Work /></V2PageShell>} />
@@ -156,8 +160,8 @@ export default function App() {
             <Route path="/newinterior-works" element={<V2PageShell><SpatialWork /></V2PageShell>} />
             <Route path="/newspatial-portfolio" element={<V2PageShell><SpatialWork /></V2PageShell>} />
 
-            <Route path="/newservices" element={<V2PageShell><Services /></V2PageShell>} />
-            <Route path="/newservice" element={<V2PageShell><Services /></V2PageShell>} />
+            <Route path="/newservices" element={<NewServicesPage />} />
+            <Route path="/newservice" element={<NewServicesPage />} />
 
             <Route path="/newbranding" element={<NewBrandingPage />} />
             <Route path="/new-branding" element={<NewBrandingPage />} />
@@ -167,10 +171,10 @@ export default function App() {
             <Route path="/newsprint" element={<NewSprintPage />} />
             <Route path="/new-sprint" element={<NewSprintPage />} />
 
-            <Route path="/newpackaging" element={<V2PageShell><PackagingPage /></V2PageShell>} />
-            <Route path="/newpackaging-design" element={<V2PageShell><PackagingPage /></V2PageShell>} />
-            <Route path="/newservices/packaging" element={<V2PageShell><PackagingPage /></V2PageShell>} />
-            <Route path="/newservices/packaging-design" element={<V2PageShell><PackagingPage /></V2PageShell>} />
+            <Route path="/newpackaging" element={<NewPackagingPage />} />
+            <Route path="/newpackaging-design" element={<NewPackagingPage />} />
+            <Route path="/newservices/packaging" element={<NewPackagingPage />} />
+            <Route path="/newservices/packaging-design" element={<NewPackagingPage />} />
 
             <Route path="/newdevelopment" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
             <Route path="/newweb-development" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
@@ -213,9 +217,9 @@ export default function App() {
             <Route path="/newcontact.html" element={<NewContactPage />} />
             <Route path="/new-contact" element={<NewContactPage />} />
 
-            <Route path="/newquote" element={<V2PageShell><BrandReadiness /></V2PageShell>} />
-            <Route path="/newbrand-readiness" element={<V2PageShell><BrandReadiness /></V2PageShell>} />
-            <Route path="/newget-quote" element={<V2PageShell><BrandReadiness /></V2PageShell>} />
+            <Route path="/newquote" element={<NewQuotePage />} />
+            <Route path="/newbrand-readiness" element={<NewQuotePage />} />
+            <Route path="/newget-quote" element={<NewQuotePage />} />
 
             <Route path="/newthank-you" element={<V2PageShell><ThankYou /></V2PageShell>} />
             <Route path="/newprivacy" element={<V2PageShell><PrivacyPolicy /></V2PageShell>} />

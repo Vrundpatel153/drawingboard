@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+.fv2-scope {
+  --fv2-cream: #F4F2E9;
+  --fv2-indigo: #32157A;
+  --fv2-indigo-72: rgba(50, 21, 122, 0.72);
+  --fv2-indigo-60: rgba(50, 21, 122, 0.6);
+  --fv2-indigo-15: rgba(50, 21, 122, 0.15);
+  --fv2-green: #CCDF28;
+  --fv2-lavender: #B091FD;
+  --fv2-lavender-soft: #E4DEFC;
+  --fv2-white: #FFFFFF;
+  --fv2-red: #FF0000;
+
+  background-color: var(--fv2-cream);
+  color: var(--fv2-indigo);
+  font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+.fv2-scope *,
+.fv2-scope *::before,
+.fv2-scope *::after {
+  box-sizing: border-box;
+}
+
+/* Override legacy global index.css bare <section> padding: 80px/40px 0 */
+.fv2-scope section {
+  padding: 0;
+}
+
+/* Override any legacy global tag-level typography selectors inside scoped /new* routes */
+.fv2-scope h1,
+.fv2-scope h2,
+.fv2-scope h3,
+.fv2-scope h4,
+.fv2-scope h5,
+.fv2-scope h6,
+.fv2-scope p,
+.fv2-scope li,
+.fv2-scope label,
+.fv2-scope input,
+.fv2-scope select,
+.fv2-scope textarea,
+.fv2-scope button {
+  font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+}
+
+.fv2-scope .fv2-mono {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.fv2-scope .nbr-hero-h1,
+.fv2-scope .nbr-selected-h2,
+.fv2-scope .nsvc-card-title,
+.fv2-scope .nbr-price-big,
+.fv2-scope .nbr-tier-price {
+  font-family: 'Big Shoulders Display', sans-serif;
+}
+
+.fv2-scope .newquote-submit-btn {
+  font-family: 'Inter', sans-serif;
+}
+
+.fv2-container {
+  width: 100%;
+  max-width: 1220px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 900px) {
+  .fv2-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+.fv2-mono {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.fv2-display-condensed {
+  font-family: 'Big Shoulders Display', sans-serif;
+}
+
+.fv2-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Reusable Figma pill buttons */
+.fv2-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--fv2-indigo);
+  color: var(--fv2-white);
+  border: 1.25px solid var(--fv2-indigo);
+  border-radius: 999px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.fv2-btn-primary:hover {
+  transform: translateY(-1px);
+  background: #250e61;
+}
+
+.fv2-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--fv2-indigo);
+  border: 1.25px solid var(--fv2-indigo);
+  border-radius: 999px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.fv2-btn-outline:hover {
+  background: rgba(50, 21, 122, 0.06);
+  transform: translateY(-1px);
+}
+
+.fv2-btn-lime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--fv2-green);
+  color: var(--fv2-indigo);
+  border: 1.25px solid var(--fv2-indigo);
+  border-radius: 999px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.16s ease;
+}
+
+.fv2-btn-lime:hover {
+  transform: translateY(-1px);
+}
+
+/* Figma inline highlight spans matching rectangular highlights behind headline words */
+.fv2-mark-green {
+  background: var(--fv2-green);
+  color: var(--fv2-indigo);
+  padding: 0 6px 2px;
+  display: inline-block;
+  line-height: 1.02;
+}
+
+.fv2-mark-lavender {
+  background: var(--fv2-lavender);
+  color: var(--fv2-indigo);
+  padding: 0 6px 2px;
+  display: inline-block;
+  line-height: 1.02;
+}
+
+/* Shared currency toggle pill */
+.fv2-currency-toggle {
+  display: inline-flex;
+  align-items: center;
+  border: 1.25px solid var(--fv2-indigo);
+  border-radius: 999px;
+  padding: 3px;
+  background: var(--fv2-cream);
+  gap: 2px;
+}
+
+.fv2-currency-btn {
+  border: none;
+  background: transparent;
+  color: var(--fv2-indigo);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fv2-currency-btn.is-active {
+  background: var(--fv2-indigo);
+  color: var(--fv2-white);
+}

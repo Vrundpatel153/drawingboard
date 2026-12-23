@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
-import { CONTACT_EMAIL, WHATSAPP_URL } from '../utils/siteConfig';
+import { CoreIdentityIcon, AdditionalAppsIcon } from '../components/FigmaV2Illustrations';
+import '../styles/figmaV2Shared.css';
 import './NewBrandingPage.css';
 
 const ROW1_LOGOS = [
@@ -16,7 +17,7 @@ const ROW1_LOGOS = [
   'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473012/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000002324.png',
   'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473012/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000003522.png',
   'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473013/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000003523.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473014/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000004603.png'
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473014/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000004603.png',
 ];
 
 const ROW2_LOGOS = [
@@ -29,7 +30,7 @@ const ROW2_LOGOS = [
   'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473017/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_24_2.png',
   'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473017/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_25_2.png',
   'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473018/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_26_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473019/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_30_1.png'
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473019/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_30_1.png',
 ];
 
 const ROW3_LOGOS = [
@@ -42,7 +43,7 @@ const ROW3_LOGOS = [
   'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473021/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5141_3.png',
   'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473022/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5145.png',
   'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473022/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5148.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473023/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_6_9.png'
+  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473023/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_6_9.png',
 ];
 
 const SELECTED_WORK = [
@@ -53,404 +54,737 @@ const SELECTED_WORK = [
   { title: 'Gusto Pottery', img: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471270/drawingsboard/01-case-studies/gusto-pottery/gusto_01.png', slug: 'gusto-pottery' },
   { title: 'High Life Residences', img: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471469/drawingsboard/01-case-studies/high-life-residences/high_life_04.jpg', slug: 'high-life-residences' },
   { title: 'Ajumma Kitchen', img: 'https://framerusercontent.com/images/lDJGRw6ojn1T4R3Kty0DiGRtA.jpg', slug: 'ajumma-kitchen-modern-asian-bistro' },
-  { title: 'Orient Developers', img: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472304/drawingsboard/01-case-studies/orient-developers/orient_page_04.jpg', slug: 'orient-developers' }
+  { title: 'Orient Developers', img: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472304/drawingsboard/01-case-studies/orient-developers/orient_page_04.jpg', slug: 'orient-developers' },
 ];
 
 const STAGES = [
   {
-    id: 'st01',
+    id: 'think',
     num: '01',
     title: 'Think',
     sub: 'Understand the business before anything is drawn.',
-    bg: '#D1D84E',
+    variant: 'is-green',
     items: [
-      { name: 'Brand discovery', what: 'A structured deep-dive into your business, goals, customers and ambitions.', get: 'Clear direction for every decision that follows.' },
-      { name: 'Competitive analysis', what: 'A review of the brands you compete with: how they look, sound and position themselves.', get: 'A clear view of where your brand can stand apart.' },
-      { name: 'Brand positioning', what: 'The space you want to own in your customers’ minds, and why you’re different.', get: 'A positioning statement the whole brand is built on.' },
-      { name: 'Ideal buyer persona', what: 'A detailed profile of the customer you most want to win.', get: 'Who they are, what they want and what makes them choose you.' },
-      { name: 'Brand persona', what: 'Your brand’s personality, described as if it were a person.', get: 'Character traits that shape how the brand looks, speaks and behaves.' },
-      { name: 'Brand story', what: 'Why your brand exists and what it stands for.', get: 'A written story you can use on your website, in decks and at launch.' }
-    ]
+      { name: 'Brand Discovery', what: 'A structured deep-dive into your business, goals, customers and ambitions.', get: 'Clear direction for every decision that follows.' },
+      { name: 'Competitive Analysis', what: 'A review of the brands you compete with: how they look, sound and position themselves.', get: 'A clear view of where your brand can stand apart.' },
+      { name: 'Brand Positioning', what: 'The space you want to own in your customer’s minds, and why you’re different.', get: 'A positioning statement the whole brand is built on.' },
+      { name: 'Ideal Buyer Persona', what: 'A detailed profile of the customer you most want to win.', get: 'Who they are, what they want and what makes them choose you.' },
+      { name: 'Brand Persona', what: 'Your brand’s personality, described as if it were a person.', get: 'Character traits that shape how the brand looks, speaks and behaves.' },
+      { name: 'Brand Story', what: 'Why your brand exists and what it stands for.', get: 'A written story you can use on your website, in decks and at launch.' },
+    ],
   },
   {
-    id: 'st02',
+    id: 'name-say',
     num: '02',
-    title: 'Name & say',
+    title: 'Name & Say',
     sub: 'Find the words people will remember and repeat.',
-    bg: '#A99BF7',
+    variant: 'is-indigo',
     items: [
-      { name: 'Brand names', what: 'Name ideas for a new brand.', get: 'A curated shortlist of naming options, where naming is in scope.' },
+      { name: 'Brand Names', what: 'Name ideas for a new brand.', get: 'A curated shortlist of naming options, where naming is in scope.' },
       { name: 'Taglines', what: 'Short lines that sum up your brand’s promise.', get: 'Tagline options aligned with positioning.' },
-      { name: 'Brand messaging', what: 'The key messages you use to explain your brand to customers.', get: 'Clear messaging for headlines, introductions and pitches.' },
-      { name: 'Brand voice & tone', what: 'How your brand sounds, and how that shifts from one situation to another.', get: 'Guidance so every post, email and page sounds like you.' }
-    ]
+      { name: 'Brand Messaging', what: 'The key messages you use to explain your brand to customers.', get: 'Clear messaging for headlines, introductions and pitches.' },
+      { name: 'Brand Voice & Tone', what: 'How your brand sounds, and how that shifts from one situation to another.', get: 'Guidance so every post, email and page sounds like you.' },
+    ],
   },
   {
-    id: 'st03',
+    id: 'look-feel',
     num: '03',
-    title: 'Look & feel',
+    title: 'Look & Feel',
     sub: 'Decide how the brand looks, then design it.',
-    bg: '#FFFFFF',
+    variant: 'is-white',
     items: [
-      { name: 'Look & feel', what: 'The overall visual direction of your brand: mood, style and imagery.', get: 'A clear visual direction, agreed before design begins.' },
+      { name: 'Look & Feel', what: 'The overall visual direction of your brand: mood, style and imagery.', get: 'A clear visual direction, agreed before design begins.' },
       { name: 'Moodboards', what: 'Collages of colour, style and imagery that show a possible direction.', get: 'Creative directions to evaluate against the strategy.' },
-      { name: 'Logo designs', what: 'Original logo designs created for your brand.', get: 'Identity concepts developed against the agreed direction.' },
-      { name: 'Brand colours + fonts', what: 'Your colour palette and the typefaces your brand uses.', get: 'A defined palette and font set, with guidance on how to use them.' }
-    ]
+      { name: 'Logo Designs', what: 'Original logo designs created for your brand.', get: 'Identity concepts developed against the agreed direction.' },
+      { name: 'Brand Colours + Fonts', what: 'Your colour palette and the typefaces your brand uses.', get: 'A defined palette and font set, with guidance on how to use them.' },
+    ],
   },
   {
-    id: 'st04',
+    id: 'apply',
     num: '04',
     title: 'Apply',
     sub: 'See the brand working in the real world.',
-    bg: '#E4DEFC',
+    variant: 'is-lavender',
     items: [
-      { name: 'Website header mockup', what: 'Your brand applied to the top section of a website.', get: 'A designed header showing your logo, navigation and first impression.' },
-      { name: 'Social media mockup', what: 'Your brand applied to social media profiles and posts.', get: 'A realistic view of how your brand appears in the feed.' },
-      { name: 'Stationery mockup', what: 'Your brand applied to everyday stationery.', get: 'A realistic view of your brand on printed business items.' },
-      { name: 'Marketing ad mockup', what: 'Your brand applied to an advertisement.', get: 'A view of how your brand looks in marketing.' },
-      { name: 'Presentation mockups', what: 'Your brand applied to presentation slides.', get: 'Presentation mockups showing your brand in slide format.' },
-      { name: 'Packaging mockups', what: 'Your brand applied to packaging, shown as realistic mockups.', get: 'Packaging mockups to demonstrate the identity in context.' }
-    ]
+      { name: 'Website Header Mockup', what: 'Your brand applied to the top section of a website.', get: 'A designed header showing your logo, navigation and first impression.' },
+      { name: 'Social Media Mockup', what: 'Your brand applied to social media profiles and posts.', get: 'A realistic view of how your brand appears in the feed.' },
+      { name: 'Stationery Mockup', what: 'Your brand applied to everyday stationery.', get: 'A realistic view of your brand on printed business items.' },
+      { name: 'Marketing Ad Mockup', what: 'Your brand applied to an advertisement.', get: 'A view of how your brand looks in marketing.' },
+      { name: 'Presentation Mockups', what: 'Your brand applied to presentation slides.', get: 'Presentation mockups showing your brand in slide format.' },
+      { name: 'Packaging Mockups', what: 'Your brand applied to packaging, shown as realistic mockups.', get: 'Packaging mockups to demonstrate the identity in context.' },
+    ],
   },
   {
-    id: 'st05',
+    id: 'finish',
     num: '05',
     title: 'Finish',
     sub: 'Pull everything into one document your team can use.',
-    bg: '#D1D84E',
+    variant: 'is-green',
     items: [
-      { name: 'Comprehensive brand guidelines', what: 'The complete rulebook for using your brand.', get: 'Everything above gathered in one guide, so your team and suppliers always use the brand correctly.' }
-    ]
-  }
+      { name: 'Comprehensive Brand Guidelines', what: 'The complete rulebook for using your brand.', get: 'Everything above gathered in one guide, so your team and suppliers always use the brand correctly.' },
+    ],
+  },
 ];
 
-function detectInitialCurrency() {
-  try {
-    const saved = localStorage.getItem('tdb_currency');
-    if (saved === 'inr' || saved === 'usd') return saved;
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    const lang = navigator.language || '';
-    if (tz.includes('Kolkata') || tz.includes('Calcutta') || lang.endsWith('-IN')) {
-      return 'inr';
-    }
-    return 'usd';
-  } catch {
-    return 'inr';
-  }
-}
+const IDENTITY_ELEMENTS = [
+  {
+    img: '/figma-v2/brand_maki.jpg',
+    title: 'Logo architecture',
+    desc: 'Primary logo, secondary marks and monograms.',
+  },
+  {
+    img: '/figma-v2/brand_typography.jpg',
+    title: 'Typography',
+    desc: 'Font families, hierarchy and type applications.',
+  },
+  {
+    img: '/figma-v2/brand_colour.jpg',
+    title: 'Colour system',
+    desc: 'Primary, secondary and supporting palettes.',
+  },
+  {
+    img: '/figma-v2/brand_visual.jpg',
+    title: 'Visual language',
+    desc: 'Patterns, graphics, icons and image direction.',
+  },
+];
+
+const INITIAL_TOUCHPOINTS = ['Stationery', 'Marketing', 'Retail'];
+const ALL_TOUCHPOINTS = ['Stationery', 'Packaging', 'Marketing', 'Digital', 'Retail'];
+
+const PROCESS_TL = [
+  {
+    title: 'Discover & define',
+    desc: 'Understand your business, audience, market and positioning.',
+    variant: 'is-white',
+  },
+  {
+    title: 'Conceptualise & create',
+    desc: 'Develop the creative direction, logo architecture and visual identity.',
+    variant: 'is-lavender',
+  },
+  {
+    title: 'Build & refine',
+    desc: 'Extend the identity across agreed applications and refine the system.',
+    variant: 'is-green',
+  },
+  {
+    title: 'Document & deliver',
+    desc: 'Prepare brand guidelines, final assets and editable source files.',
+    variant: 'is-dark',
+  },
+];
+
+const BRAND_FAQS = [
+  {
+    q: 'What’s included in the price?',
+    a: 'Every engagement covers strategy (discovery, positioning, buyer & brand persona, brand story), verbal identity, complete visual identity system, real-world mockups, editable source files, and brand guidelines.',
+  },
+  {
+    q: 'What’s the difference between the two packages?',
+    a: 'Brand-to-shelf (₹3,50,000 / $3,650) covers the complete brand strategy, naming/messaging, identity architecture, and mockups. Brand-to-market (₹4,65,000 / $4,850) adds a custom website designed and developed directly on your new brand system.',
+  },
+  {
+    q: 'How long does it take?',
+    a: 'Brand-to-shelf sprints take 4–6 weeks with structured weekly milestones. Brand-to-market engagements including custom website development take 6–8 weeks.',
+  },
+  {
+    q: 'How many logo options do i get?',
+    a: 'After aligning on moodboards and strategic positioning, we develop and present up to 3 distinct logo & identity directions with rationales and real-world applications.',
+  },
+  {
+    q: 'Can i add the website later?',
+    a: 'Yes — you can start with Brand-to-shelf now and add your custom website later as a clean phase 2 engagement once your visual identity is locked.',
+  },
+  {
+    q: 'Are prices in rupees and dollars?',
+    a: 'Yes. We display both ₹ INR (domestic billing) and $ USD (international billing) transparently so you can switch with one click.',
+  },
+];
 
 export default function NewBrandingPage() {
   useSEO({
     title: 'Brand Strategy & Identity Studio | The Drawing Board',
-    description: 'Founder-led brand strategy and identity studio in India for consumer brands, hospitality and ambitious businesses. Strategic branding engagements from ₹4,75,000.',
-    canonical: 'https://drawingsboard.com/newbranding'
+    description:
+      'Chosen. Not Compared. Strategic brand identities for ambitious founders — from ₹4,75,000.',
+    canonical: 'https://drawingsboard.com/newbranding',
   });
 
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [currency, setCurrency] = useState(detectInitialCurrency);
-  const [formState, setFormState] = useState({ name: '', email: '', company: '', category: '', budget: '', brief: '' });
-  const [statusMsg, setStatusMsg] = useState('');
-  const portfolioRef = useRef(null);
+  const [currency, setCurrency] = useState('INR');
+  const [openStageId, setOpenStageId] = useState(null);
+  const [activeTouchpoints, setActiveTouchpoints] = useState(INITIAL_TOUCHPOINTS);
+  const [openFaq, setOpenFaq] = useState(null);
+  const [sprintModalOpen, setSprintModalOpen] = useState(false);
+  const workRailRef = useRef(null);
 
-  const handleCurrencyChange = (next) => {
-    setCurrency(next);
-    try {
-      localStorage.setItem('tdb_currency', next);
-    } catch {
-      // ignore
-    }
+  const scrollWork = (dir) => {
+    if (!workRailRef.current) return;
+    workRailRef.current.scrollBy({ left: dir * 340, behavior: 'smooth' });
   };
 
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (!formState.name.trim() || !formState.email.trim()) {
-      setStatusMsg('Please add your name and a valid email so we can reply.');
-      return;
-    }
-    const body = Object.entries(formState).map(([k, v]) => `${k}: ${v}`).join('\n');
-    setStatusMsg('Opening your email app with the enquiry ready...');
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Brand Identity Enquiry — ${formState.company || formState.name}`)}&body=${encodeURIComponent(body)}`;
+  const toggleTouchpoint = (tp) => {
+    setActiveTouchpoints((prev) =>
+      prev.includes(tp) ? prev.filter((item) => item !== tp) : [...prev, tp]
+    );
   };
 
   return (
-    <div className="newbranding-root">
-      {/* Consistent V2 Navbar */}
+    <div className="fv2-scope">
       <V2Navbar />
-
-      {/* Hero */}
-      <header className="hero">
-        <div className="wrap">
-          <p className="mono">Independent branding studio / Brand strategy &amp; identity</p>
-          <h1 className="d">
-            Chosen.<span className="l2">Not <span className="hl">compared.</span></span>
+      <main className="newbranding-page">
+        {/* Hero */}
+        <section className="fv2-container">
+          <div className="fv2-mono nbr-eyebrow">
+            INDEPENDENT BRANDING STUDIO / BRAND STRATEGY &amp; IDENTITY
+          </div>
+          <h1 className="nbr-hero-h1">
+            CHOSEN.
+            <br />
+            NOT <span className="fv2-mark-green">COMPARED.</span>
           </h1>
-          <div className="row">
-            <p>
-              We build distinctive brands for ambitious founders. From positioning and verbal identity to a complete visual system, we make every design decision accountable to your business ambition.
-            </p>
+          <p className="nbr-hero-copy">
+            We build distinctive brands for ambitious founders. From positioning and verbal identity to a complete visual system, we make every design decision accountable to your business ambition.
+          </p>
+          <div className="fv2-mono nbr-hero-from">
+            BRAND IDENTITY ENGAGEMENTS FROM
+            <br />
+            {currency === 'USD' ? '$4,960' : '₹4,75,000'}
+          </div>
+          <div className="nbr-hero-ctas">
+            <Link to="/newquote?service=brand-identity" className="fv2-btn-lime">
+              Discuss your project <span aria-hidden="true">↗</span>
+            </Link>
+            <a href="#brand-selected-work" className="fv2-btn-primary">
+              See our work <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+
+        {/* Green Marquee Strip */}
+        <div className="nbr-marquee-band" aria-hidden="true">
+          <div className="nbr-marquee-track">
+            {[0, 1, 2, 3].map((k) => (
+              <div key={k} className="nbr-marquee-item">
+                <span>DISTINCTIVE IDENTITY</span>
+                <span>☀</span>
+                <span>BUILT FOR THE REAL WORLD</span>
+                <span>☀</span>
+                <span>STRATEGY TO EXECUTION</span>
+                <span>☀</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Trusted Brands Dark Indigo Block */}
+        <section className="nbr-trusted-band" aria-label="Trusted by ambitious brands global">
+          <div className="fv2-container">
+            <div className="fv2-mono nbr-trusted-heading">
+              TRUSTED BY AMBITIOUS BRANDS GLOBAL
+            </div>
+          </div>
+
+          {[ROW1_LOGOS, ROW2_LOGOS, ROW3_LOGOS].map((row, idx) => (
+            <div key={idx} className="nbr-logo-marquee">
+              <div className={`nbr-logo-row ${idx === 1 ? 'is-reverse' : ''}`}>
+                {[...row, ...row].map((src, i) => (
+                  <img
+                    key={`${idx}-${i}`}
+                    src={src}
+                    alt="Client brand logo"
+                    className="nbr-logo-img"
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+
+        {/* Selected Work Carousel */}
+        <section id="brand-selected-work" className="fv2-container nbr-section">
+          <h2 className="nbr-selected-h2">SELECTED WORK.</h2>
+          <div className="nbr-work-controls">
+            <button
+              type="button"
+              className="nbr-circle-arrow"
+              onClick={() => scrollWork(-1)}
+              aria-label="Scroll selected work left"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className="nbr-circle-arrow"
+              onClick={() => scrollWork(1)}
+              aria-label="Scroll selected work right"
+            >
+              →
+            </button>
+            <Link to="/newwork" className="fv2-btn-primary nbr-work-explore">
+              Explore case studies <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+
+          <div ref={workRailRef} className="nbr-work-rail">
+            {SELECTED_WORK.map((work) => (
+              <Link key={work.title} to={`/newwork/${work.slug}`} className="nbr-work-card">
+                <img src={work.img} alt={work.title} />
+                <div className="nbr-work-card-title">{work.title}</div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Make your Brand Matter + Dabbo */}
+        <section className="fv2-container nbr-section">
+          <div className="nbr-split-2col">
             <div>
-              <p className="mono" style={{ marginBottom: '14px' }}>
-                Brand identity engagements from {currency === 'inr' ? '₹4,75,000' : '$4,960'}
+              <div className="fv2-mono nbr-eyebrow">BRAND IDENTITY</div>
+              <h2 className="nbr-h2">
+                Make your Brand
+                <br />
+                <span className="nbr-matter-partial">Matter.</span>
+              </h2>
+              <p className="nbr-lead">
+                We build thoughtful brand identifies that turn business ideas into distinctive, recognisable and consistent brand experiences.
               </p>
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                <a className="btn y" href="#enquire">Discuss your project ↗</a>
-                <a className="btn" href="#work">See our work ↗</a>
-              </div>
+            </div>
+            <div className="nbr-photo-card">
+              <img
+                src="/figma-v2/brand_dabbo.jpg"
+                alt="Dabbo custom matchbook and packaging application"
+              />
             </div>
           </div>
-        </div>
-      </header>
+        </section>
 
-      {/* Marquee */}
-      <div className="mq" aria-hidden="true">
-        <div>
-          Strategy first <b>✺</b> Distinctive identity <b>✺</b> Built for the real world <b>✺</b> Strategy first <b>✺</b> Distinctive identity <b>✺</b> Built for the real world <b>✺</b>
-        </div>
-      </div>
+        {/* What We Build Together + 5 Folder Tabs */}
+        <section className="fv2-container nbr-section">
+          <div className="fv2-mono nbr-eyebrow">OUR SERVICES</div>
+          <h2 className="nbr-h2">What we<br />Build Together.</h2>
+          <p className="nbr-lead">
+            Five connected stages, one coherent brand system. Explore the scope below. Exact outputs and review milestones are agreed in your proposal.
+          </p>
 
-      {/* Trusted By Ambitious Brands Global (3-Row Marquee from Existing Site) */}
-      <section className="bp-logo-marquee-section" aria-label="Trusted by ambitious brands globally">
-        <div className="bp-marquee-title">TRUSTED BY AMBITIOUS BRANDS GLOBAL</div>
-        <div className="bp-marquee-row">
-          <div className="bp-marquee-track fast">
-            {ROW1_LOGOS.concat(ROW1_LOGOS).map((logo, i) => (
-              <div key={i} className="bp-marquee-item">
-                <img src={logo} alt={`Trusted brand ${i + 1}`} loading="lazy" />
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="bp-marquee-row">
-          <div className="bp-marquee-track rtl">
-            {ROW2_LOGOS.concat(ROW2_LOGOS).map((logo, i) => (
-              <div key={i} className="bp-marquee-item">
-                <img src={logo} alt={`Trusted brand ${i + 1}`} loading="lazy" />
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="bp-marquee-row">
-          <div className="bp-marquee-track slow">
-            {ROW3_LOGOS.concat(ROW3_LOGOS).map((logo, i) => (
-              <div key={i} className="bp-marquee-item">
-                <img src={logo} alt={`Trusted brand ${i + 1}`} loading="lazy" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+          <div className="nbr-stages-stack">
+            {STAGES.map((stage) => {
+              const isOpen = openStageId === stage.id;
+              return (
+                <article key={stage.id} className={`nbr-stage-card ${stage.variant}`}>
+                  <button
+                    type="button"
+                    className="nbr-stage-tab"
+                    onClick={() => setOpenStageId(isOpen ? null : stage.id)}
+                    aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${stage.title}`}
+                    aria-expanded={isOpen}
+                  >
+                    {isOpen ? '−' : '+'}
+                  </button>
 
-      {/* Selected Work — Horizontal Scrolling */}
-      <section id="work">
-        <div className="wrap">
-          <div className="head">
-            <h2 className="d">Selected work.</h2>
-            <div className="portfolio-controls">
-              <button
-                type="button"
-                className="work-nav-btn"
-                aria-label="Scroll left"
-                onClick={() => portfolioRef.current?.scrollBy({ left: -380, behavior: 'smooth' })}
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                className="work-nav-btn"
-                aria-label="Scroll right"
-                onClick={() => portfolioRef.current?.scrollBy({ left: 380, behavior: 'smooth' })}
-              >
-                →
-              </button>
-              <Link className="btn" to="/newwork">Explore case studies ↗</Link>
-            </div>
-          </div>
+                  <button
+                    type="button"
+                    className="nbr-stage-header-btn"
+                    onClick={() => setOpenStageId(isOpen ? null : stage.id)}
+                    aria-expanded={isOpen}
+                  >
+                    <h3 className="nbr-stage-title">
+                      {stage.num} &nbsp;{stage.title}
+                    </h3>
+                    <p className="nbr-stage-sub">{stage.sub}</p>
+                  </button>
 
-          <div className="portfolio" ref={portfolioRef}>
-            {SELECTED_WORK.map((item, idx) => (
-              <article key={idx}>
-                <Link to={`/newwork/${item.slug}`}>
-                  <img loading="lazy" src={item.img} alt={`${item.title} — selected studio portfolio`} />
-                  <h3>{item.title}</h3>
-                </Link>
+                  {isOpen && (
+                    <div className="nbr-stage-items">
+                      {stage.items.map((item) => (
+                        <div key={item.name} className="nbr-stage-inner-card">
+                          <h4>{item.name}</h4>
+                          <div className="fv2-mono nbr-stage-lbl">WHAT IT IS</div>
+                          <p className="nbr-stage-text">{item.what}</p>
+                          <div className="fv2-mono nbr-stage-lbl">WHAT YOU GET</div>
+                          <p className="nbr-stage-text">{item.get}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Identity System 2x2 Grid */}
+        <section className="fv2-container nbr-section">
+          <div className="fv2-mono nbr-eyebrow">THE IDENTITY SYSTEM</div>
+          <h2 className="nbr-h2">Every element<br />has a purpose.</h2>
+          <p className="nbr-lead">
+            A brand is more than a logo. It is a visual system built to work together.
+          </p>
+
+          <div className="nbr-elements-grid">
+            {IDENTITY_ELEMENTS.map((el) => (
+              <article key={el.title} className="nbr-element-card">
+                <div className="nbr-element-img-wrap">
+                  <img src={el.img} alt={el.title} />
+                </div>
+                <div className="nbr-element-body">
+                  <h3>{el.title}</h3>
+                  <p>{el.desc}</p>
+                </div>
               </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Manifesto */}
-      <section className="man">
-        <div className="wrap story">
-          <h2 className="stmt">Design is a business decision.</h2>
-          <div>
-            <p>
-              When your category is crowded, looking good is not enough. Your brand needs a clear reason to exist, a recognisable point of view and a system that can grow with the business.
-            </p>
-            <p>
-              We connect commercial context with creative direction, so your team can launch, communicate and expand with consistency.
-            </p>
-          </div>
-        </div>
-      </section>
+        {/* Beyond The Logo + Real World Poster + Touchpoints */}
+        <section className="fv2-container nbr-section">
+          <div className="nbr-split-2col">
+            <div>
+              <div className="fv2-mono nbr-eyebrow">BEYOND THE LOGO</div>
+              <h2 className="nbr-h2">
+                Made to live
+                <br />
+                in the <span className="fv2-mark-green">real world.</span>
+              </h2>
+              <p className="nbr-lead">
+                We carry your identity into the places where people meet, use and remember your brand.
+              </p>
 
-      {/* What we build together */}
-      <section id="inbox">
-        <div className="wrap">
-          <div className="head">
-            <h2 className="d">What we<br />build together.</h2>
-            <Link className="btn y" to="/newsprint">View Sprint Packages ↗</Link>
+              <div className="nbr-photo-card" style={{ marginBottom: 18 }}>
+                <img
+                  src="/figma-v2/brand_real_world.jpg"
+                  alt="GET YOUR GREEN ON framed poster display"
+                />
+              </div>
+            </div>
+
+            <div>
+              <h2 className="nbr-h2">
+                One identity.
+                <br />
+                Many touchpoints.
+              </h2>
+              <p className="nbr-lead">
+                From physical packaging to digital experiences, every application follows the same recognisable brand language.
+              </p>
+
+              <div className="nbr-touchpoints-wrap">
+                {ALL_TOUCHPOINTS.map((tp) => {
+                  const active = activeTouchpoints.includes(tp);
+                  return (
+                    <button
+                      key={tp}
+                      type="button"
+                      className={`nbr-touchpoint-pill ${active ? 'is-active' : ''}`}
+                      onClick={() => toggleTouchpoint(tp)}
+                      aria-pressed={active}
+                    >
+                      {tp}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-          <p className="note">
-            Five connected stages, one coherent brand system. Explore the scope below. Exact outputs and review milestones are agreed in your proposal.
+        </section>
+
+        {/* Project Scope */}
+        <section className="fv2-container nbr-section">
+          <div className="fv2-mono nbr-eyebrow">PROJECT SCOPE</div>
+          <h2 className="nbr-h2">Clear scope.<br />No surprises.</h2>
+          <p className="nbr-lead">
+            Know what sits inside the core identity and what can be added as your project grows.
           </p>
-          <div className="chips">
-            {STAGES.map((st) => (
-              <a key={st.id} className="chip" href={`#${st.id}`}>{st.num} {st.title}</a>
-            ))}
-          </div>
 
-          {STAGES.map((st) => (
-            <div key={st.id} className="stage" id={st.id} style={{ '--sb': st.bg }}>
-              <div className="sh">
-                <span className="num">{st.num}</span>
-                <div>
-                  <h3>{st.title}</h3>
-                  <p>{st.sub}</p>
+          <div className="nbr-scope-grid">
+            <div>
+              <h3 className="nbr-scope-title">Core identity</h3>
+              <div className="nbr-scope-row">
+                <CoreIdentityIcon className="nbr-scope-icon" />
+                <div className="nbr-scope-bullets">
+                  <ul>
+                    <li>Branding discovery and strategy</li>
+                    <li>One agreed logo identity system</li>
+                    <li>Typography and colour palette</li>
+                    <li>Visual language and key assets</li>
+                    <li>Brand guideline document</li>
+                    <li>Editable source files</li>
+                  </ul>
                 </div>
               </div>
-              <details open={st.id === 'st01'}>
-                <summary>Explore deliverables</summary>
-                <div className="items">
-                  {st.items.map((it) => (
-                    <div key={it.name} className="it">
-                      <h4><span>{it.name}</span></h4>
-                      <p><span className="mono">What it is</span><br />{it.what}</p>
-                      <p><span className="mono">What you get</span><br />{it.get}</p>
-                    </div>
-                  ))}
-                </div>
-              </details>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* Investment */}
-      <section className="yel" id="pricing">
-        <div className="wrap">
-          <div className="head">
-            <h2 className="d">Invest in<br />distinction.</h2>
-            <div className="currency-switch" role="group" aria-label="Select currency">
-              <button
-                type="button"
-                className={currency === 'inr' ? 'on' : ''}
-                onClick={() => handleCurrencyChange('inr')}
-              >
-                ₹ INR
-              </button>
-              <button
-                type="button"
-                className={currency === 'usd' ? 'on' : ''}
-                onClick={() => handleCurrencyChange('usd')}
-              >
-                $ USD
-              </button>
+            <div>
+              <h3 className="nbr-scope-title">Additional applications</h3>
+              <div className="nbr-scope-row">
+                <AdditionalAppsIcon className="nbr-scope-icon" />
+                <div className="nbr-scope-bullets">
+                  <ul>
+                    <li>Packaging design</li>
+                    <li>Social media templates</li>
+                    <li>Stationery and marketing collaterals</li>
+                    <li>Website design and development</li>
+                    <li>Photography and art direction</li>
+                    <li>Retail and environmental branding</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
-          <div className="investment">
+        </section>
+
+        {/* Invest in Distinction */}
+        <section className="fv2-container nbr-section">
+          <div className="nbr-invest-layout">
             <div>
-              <p className="mono">Brand strategy &amp; identity</p>
-              <h3 className="stmt">{currency === 'inr' ? '₹4.75–7 lakh' : '$4,960–$7,300'}</h3>
-              <p className="mono" style={{ opacity: 0.78, marginTop: '4px' }}>
-                {currency === 'inr' ? '≈ $4,960–$7,300 USD' : '≈ ₹4.75–7 lakh INR'}
-              </p>
-              <p>
+              <div className="fv2-mono nbr-eyebrow">BRAND STRATEGY &amp; IDENTITY</div>
+              <div className="nbr-invest-head">
+                <h2 className="nbr-h2" style={{ marginBottom: 0 }}>
+                  Invest in
+                  <br />
+                  Distinction.
+                </h2>
+
+                <div className="fv2-currency-toggle" role="group" aria-label="Investment currency toggle">
+                  <button
+                    type="button"
+                    className={`fv2-currency-btn ${currency === 'USD' ? 'is-active' : ''}`}
+                    onClick={() => setCurrency('USD')}
+                    aria-pressed={currency === 'USD'}
+                  >
+                    $ USD
+                  </button>
+                  <button
+                    type="button"
+                    className={`fv2-currency-btn ${currency === 'INR' ? 'is-active' : ''}`}
+                    onClick={() => setCurrency('INR')}
+                    aria-pressed={currency === 'INR'}
+                  >
+                    ₹ INR
+                  </button>
+                </div>
+              </div>
+
+              <div className="nbr-price-banner">
+                <div className="nbr-price-big">
+                  {currency === 'USD' ? '$ 4,960 – 7,300' : '₹ 4.75 – 7 LAKH'}
+                </div>
+                <div className="nbr-price-eq">
+                  {currency === 'USD' ? '= ₹ 4.75 - ₹ 7 lakh' : '= $ 4,960 - $ 7,300 USD'}
+                </div>
+              </div>
+
+              <p className="nbr-lead" style={{ marginTop: 16 }}>
                 Indicative investment for a complete branding engagement. Final fees depend on research depth, naming requirements, brand architecture and the complexity of the identity system.
               </p>
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                <a className="btn y" href="#enquire">Request a tailored proposal ↗</a>
-                <Link className="btn" to="/newsprint">See Sprint Breakdown ↗</Link>
+
+              <div className="nbr-invest-actions">
+                <Link to="/newquote?service=brand-identity" className="fv2-btn-primary">
+                  Request a tailored proposal <span aria-hidden="true">↗</span>
+                </Link>
+                <button
+                  type="button"
+                  className="fv2-btn-outline"
+                  onClick={() => setSprintModalOpen(true)}
+                >
+                  See Sprint Breakdown <span aria-hidden="true">↗</span>
+                </button>
               </div>
             </div>
-            <div>
-              <h3>One strategic engagement. Not a menu of logos.</h3>
-              <p>Discovery and positioning · Verbal identity · Visual identity system · Brand applications · Guidelines and handover.</p>
-              <p>Packaging production artwork, website development and spatial design are separately scoped. Application mockups demonstrate the identity, not production-ready packaging.</p>
+
+            <div className="nbr-not-menu-row">
+              <h3>One strategic engagement.<br />Not a menu of logos.</h3>
+              <ul className="nbr-not-menu-list">
+                <li>Discovery &amp; positioning</li>
+                <li>Verbal identity</li>
+                <li>Visual identity system</li>
+                <li>Brand applications</li>
+                <li>Guidelines and handover</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Process Timeline */}
+        <section className="fv2-container nbr-section">
+          <div className="fv2-mono nbr-eyebrow">OUR PROCESS</div>
+          <h2 className="nbr-h2">
+            From First<br />Thought to<br />Final Identity.
+          </h2>
+          <p className="nbr-lead">
+            A clear, collaborative process keeps your project moving and every decision connected.
+          </p>
+
+          <div className="nbr-timeline">
+            {PROCESS_TL.map((step) => (
+              <div key={step.title} className="nbr-tl-item">
+                <span className="nbr-tl-dot" aria-hidden="true" />
+                <article className={`nbr-tl-card ${step.variant}`}>
+                  <h3>{step.title}</h3>
+                  <p>{step.desc}</p>
+                </article>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQs */}
+        <section className="fv2-container nbr-section">
+          <div className="fv2-mono nbr-eyebrow">GOOD TO KNOW</div>
+          <h2 className="nbr-h2">Questions, answered.</h2>
+          <p className="nbr-lead">
+            A few things clients often want to know before starting a branding project.
+          </p>
+
+          <div className="nbr-faq-list">
+            {BRAND_FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q} className="nbr-faq-item">
+                  <button
+                    type="button"
+                    className="nbr-faq-btn"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                  >
+                    <span>{item.q}</span>
+                    <span aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                  </button>
+                  {isOpen && <p className="nbr-faq-a">{item.a}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </main>
+
+      {/* Sprint Breakdown Modal (`sprint breakdown.png`) */}
+      {sprintModalOpen && (
+        <div
+          className="nbr-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="nbr-sprint-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSprintModalOpen(false);
+          }}
+        >
+          <div className="nbr-modal-sheet">
+            <div className="nbr-modal-top">
+              <div>
+                <h2 id="nbr-sprint-title" className="nbr-modal-title">
+                  Pick your Sprint
+                </h2>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div className="fv2-currency-toggle" role="group" aria-label="Sprint currency toggle">
+                  <button
+                    type="button"
+                    className={`fv2-currency-btn ${currency === 'USD' ? 'is-active' : ''}`}
+                    onClick={() => setCurrency('USD')}
+                    aria-pressed={currency === 'USD'}
+                  >
+                    $ USD
+                  </button>
+                  <button
+                    type="button"
+                    className={`fv2-currency-btn ${currency === 'INR' ? 'is-active' : ''}`}
+                    onClick={() => setCurrency('INR')}
+                    aria-pressed={currency === 'INR'}
+                  >
+                    ₹ INR
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  className="nbr-modal-close"
+                  onClick={() => setSprintModalOpen(false)}
+                  aria-label="Close Sprint Breakdown"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+
+            <div className="nbr-sprint-tiers">
+              <article className="nbr-sprint-tier is-green">
+                <div className="fv2-mono nbr-tier-meta">
+                  <span>BRAND-TO-SHELF</span>
+                  <span>(4 - 6 WEEKS)</span>
+                </div>
+                <h3 className="nbr-tier-title">Invest in Distinction.</h3>
+                <div className="nbr-tier-price">
+                  {currency === 'USD' ? '$ 3,650' : '₹ 3,50,000'}
+                </div>
+                <div className="nbr-price-eq">
+                  {currency === 'USD' ? '= ₹ 3,50,000 INR' : '= $ 3,650 USD'}
+                </div>
+                <ul className="nbr-tier-list">
+                  <li>Discovery, competitive analysis, positioning, story and personas.</li>
+                  <li>Names ×9, taglines ×3, messaging, voice &amp; tone</li>
+                  <li>Logo designs ×3, colours and fonts</li>
+                  <li>Packaging mockups ×3</li>
+                  <li>Moodboards ×3 and every mockup listed above</li>
+                  <li>Comprehensive brand guidelines</li>
+                </ul>
+                <Link
+                  to="/newquote?service=brand-identity"
+                  className="fv2-btn-primary"
+                  style={{ height: 38, padding: '0 22px', fontSize: 13.5 }}
+                >
+                  Enquire <span aria-hidden="true">↗</span>
+                </Link>
+              </article>
+
+              <article className="nbr-sprint-tier is-lavender">
+                <div className="fv2-mono nbr-tier-meta">
+                  <span>BRAND-TO-MARKET</span>
+                  <span>(6 - 8 WEEKS)</span>
+                </div>
+                <h3 className="nbr-tier-title">Everthing + Website</h3>
+                <div className="nbr-tier-price">
+                  {currency === 'USD' ? '$ 4,850' : '₹ 4,65,000'}
+                </div>
+                <div className="nbr-price-eq">
+                  {currency === 'USD' ? '= ₹ 4,65,000 INR' : '= $ 4,850 USD'}
+                </div>
+                <ul className="nbr-tier-list">
+                  <li>Everything in Brand-to-shelf</li>
+                  <li>Website designed and developed on your brand system</li>
+                  <li>Website header mockup carried into the live site</li>
+                  <li>One team from logo to launch</li>
+                </ul>
+                <Link
+                  to="/newquote?service=brand-identity"
+                  className="fv2-btn-primary"
+                  style={{ height: 38, padding: '0 22px', fontSize: 13.5 }}
+                >
+                  Enquire <span aria-hidden="true">↗</span>
+                </Link>
+              </article>
+            </div>
+
+            <div className="nbr-equation-row">
+              <div className="nbr-eq-pill">
+                Brand-to-shelf
+                <br />
+                {currency === 'USD' ? '$ 3,650' : '₹ 3,50,000'}
+              </div>
+              <span className="nbr-eq-op">+</span>
+              <div className="nbr-eq-pill">
+                Website
+                <br />
+                {currency === 'USD' ? '$ 1,200' : '₹ 1,15,000'}
+              </div>
+              <span className="nbr-eq-op">=</span>
+              <div className="nbr-eq-pill">
+                Brand-to-market
+                <br />
+                {currency === 'USD' ? '$ 4,850' : '₹ 4,65,000'}
+              </div>
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Process */}
-      <section>
-        <div className="wrap">
-          <div className="head">
-            <h2 className="d">From hello to<br />guidelines</h2>
-          </div>
-          <div className="rg">
-            <div><b>01</b><h3>Discover</h3><p>Understand the business, category and audience.</p></div>
-            <div><b>02</b><h3>Define</h3><p>Agree positioning and creative direction before design.</p></div>
-            <div><b>03</b><h3>Design</h3><p>Develop and refine a coherent identity system.</p></div>
-            <div><b>04</b><h3>Deliver</h3><p>Handover agreed assets and guidelines.</p></div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="yel" style={{ background: '#FCFAEF' }}>
-        <div className="wrap faq">
-          <h2 className="d" style={{ fontSize: 'clamp(36px, 5vw, 68px)' }}>Questions<br />founders ask.</h2>
-          <div>
-            <details><summary>What does branding include?</summary><p>Strategy, verbal and visual identity, agreed applications and guidelines. The exact scope is documented in your proposal.</p></details>
-            <details><summary>How long does it take?</summary><p>We establish a timeline after discovery, based on scope and feedback milestones.</p></details>
-            <details><summary>Is packaging or website included?</summary><p>Identity application mockups may be included. Production packaging and website design and development are separately scoped.</p></details>
-            <details><summary>Do you work with international brands?</summary><p>Yes, we work remotely with founders in India and internationally. International fees are quoted separately.</p></details>
-          </div>
-        </div>
-      </section>
-
-      {/* Enquire */}
-      <section className="yel" id="enquire">
-        <div className="wrap">
-          <h2 className="stmt">Tell us what<br />you’re building.</h2>
-          <p style={{ marginTop: '12px', maxWidth: '580px' }}>Share your ambition, category and investment range. We can then discuss whether the studio is the right fit.</p>
-          <form className="fm" onSubmit={handleFormSubmit}>
-            <div className="two">
-              <label>Your name<input className="fi" required value={formState.name} onChange={(e) => setFormState({ ...formState, name: e.target.value })} /></label>
-              <label>Email<input className="fi" type="email" required value={formState.email} onChange={(e) => setFormState({ ...formState, email: e.target.value })} /></label>
-            </div>
-            <label>Brand / company<input className="fi" required value={formState.company} onChange={(e) => setFormState({ ...formState, company: e.target.value })} /></label>
-            <div className="two">
-              <label>Category
-                <select className="fi" required value={formState.category} onChange={(e) => setFormState({ ...formState, category: e.target.value })}>
-                  <option value="">Select category</option>
-                  <option>Food &amp; beverage</option>
-                  <option>Beauty &amp; wellness</option>
-                  <option>Hospitality &amp; retail</option>
-                  <option>Consumer products</option>
-                  <option>Technology / SaaS</option>
-                  <option>Other</option>
-                </select>
-              </label>
-              <label>Branding investment
-                <select className="fi" required value={formState.budget} onChange={(e) => setFormState({ ...formState, budget: e.target.value })}>
-                  <option value="">Select range</option>
-                  <option>Below ₹4.75 lakh</option>
-                  <option>₹4.75–5.5 lakh</option>
-                  <option>₹5.5–7 lakh</option>
-                  <option>Above ₹7 lakh</option>
-                  <option>International / discuss</option>
-                </select>
-              </label>
-            </div>
-            <label>What are you building?<textarea className="fi" required value={formState.brief} onChange={(e) => setFormState({ ...formState, brief: e.target.value })} /></label>
-            <div><button className="btn" type="submit">Continue to email ↗</button></div>
-            {statusMsg && <p className="mono" role="status">{statusMsg}</p>}
-          </form>
-        </div>
-      </section>
+      )}
 
       <EditorialFooter />
     </div>

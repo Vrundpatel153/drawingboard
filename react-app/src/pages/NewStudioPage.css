@@ -1,0 +1,521 @@
+.newstudio-page {
+  padding-top: 38px;
+  padding-bottom: 52px;
+}
+
+.nstd-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fv2-indigo);
+  margin-bottom: 8px;
+}
+
+.nstd-h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--fv2-indigo);
+  margin: 0 0 12px;
+}
+
+.nstd-h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 27px;
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  color: var(--fv2-indigo);
+  margin: 0 0 10px;
+  max-width: 268px;
+}
+
+.nstd-lead {
+  font-size: 13.8px;
+  line-height: 1.46;
+  color: var(--fv2-indigo);
+  margin: 0 0 16px;
+}
+
+.nstd-hero-cta {
+  width: 268px;
+  height: 40px;
+  font-size: 14px;
+  margin: 26px auto 0;
+  display: flex;
+}
+
+.nstd-section {
+  margin-top: 56px;
+}
+
+/* Social proof + Avatar stack */
+.nstd-avatars-wrap {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  margin: 6px 0 10px;
+  padding-top: 14px;
+}
+
+.nstd-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--fv2-cream);
+  margin-left: -12px;
+  background: var(--fv2-white);
+}
+
+.nstd-avatar:first-child {
+  margin-left: 0;
+}
+
+.nstd-avatar-badge {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--fv2-indigo);
+  color: var(--fv2-white);
+  border: 2px solid var(--fv2-cream);
+  margin-left: -12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.nstd-badge-rays {
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  width: 28px;
+  height: 22px;
+  pointer-events: none;
+}
+
+.nstd-stars {
+  color: var(--fv2-indigo);
+  font-size: 17px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.nstd-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 16px;
+  margin: 32px 0;
+  text-align: center;
+}
+
+.nstd-metric-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.05;
+  color: var(--fv2-indigo);
+  margin-bottom: 4px;
+}
+
+.nstd-metric-lbl {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--fv2-indigo);
+  max-width: 125px;
+  margin: 0 auto;
+}
+
+.nstd-shoot-photo-wrap {
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.nstd-shoot-photo {
+  width: 100%;
+  height: 197px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Vision & Mission cards */
+.nstd-vm-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.nstd-vm-card {
+  border: 1.25px solid var(--fv2-indigo);
+  border-radius: 18px;
+  min-height: 213px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nstd-vm-card.is-green { background: var(--fv2-green); }
+.nstd-vm-card.is-lavender { background: #C5AEF7; }
+
+.nstd-vm-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--fv2-indigo);
+  margin: 0 0 10px;
+}
+
+.nstd-vm-body {
+  font-size: 13px;
+  line-height: 1.44;
+  color: var(--fv2-indigo);
+  margin: 0;
+}
+
+/* Process steps */
+.nstd-process-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  margin-top: 34px;
+}
+
+.nstd-process-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.nstd-proc-header {
+  display: grid;
+  grid-template-columns: 82px 1fr 82px;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.nstd-proc-header.icon-right .nstd-proc-icon-slot {
+  grid-column: 3;
+}
+
+.nstd-proc-header.icon-left .nstd-proc-icon-slot {
+  grid-column: 1;
+}
+
+.nstd-proc-text-slot {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.nstd-proc-icon {
+  width: 92px;
+  height: auto;
+  display: block;
+}
+
+.nstd-proc-num {
+  font-size: 12px;
+  color: var(--fv2-indigo);
+  margin-bottom: 4px;
+}
+
+.nstd-proc-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--fv2-indigo);
+  margin: 0;
+}
+
+.nstd-proc-desc {
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--fv2-indigo);
+  max-width: 245px;
+  margin: 0;
+}
+
+/* Team interactive spotlight */
+.nstd-team-spotlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.nstd-team-hero-img {
+  width: 168px;
+  height: 168px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 6px;
+  border: 1.25px solid var(--fv2-indigo);
+  flex-shrink: 0;
+  background: var(--fv2-white);
+}
+
+.nstd-team-info {
+  padding-top: 8px;
+}
+
+.nstd-team-name {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--fv2-indigo);
+  margin: 0 0 4px;
+}
+
+.nstd-team-role {
+  font-size: 14px;
+  color: var(--fv2-indigo-72);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.nstd-team-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 2px 6px;
+  scrollbar-width: none;
+}
+
+.nstd-team-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.nstd-thumb-btn {
+  flex: 0 0 84px;
+  height: 84px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1.25px solid var(--fv2-indigo);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--fv2-white);
+  transition: opacity 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.nstd-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.nstd-thumb-btn.is-active {
+  opacity: 0.48;
+  box-shadow: 0 0 0 2px var(--fv2-indigo);
+}
+
+.nstd-team-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.nstd-team-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--fv2-lavender-soft);
+  border: none;
+  color: var(--fv2-indigo);
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nstd-team-arrow:hover {
+  background: var(--fv2-lavender);
+}
+
+/* Selected Client Roster Pill Constellation */
+.nstd-roster-stage {
+  position: relative;
+  margin-top: 28px;
+  width: 100%;
+  max-width: 365px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 640px;
+}
+
+.nstd-roster-pill {
+  position: absolute;
+  border: 1.4px solid var(--fv2-indigo);
+  border-radius: 16px;
+  padding: 17px 30px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.04;
+  text-align: center;
+  color: var(--fv2-indigo);
+  background: var(--fv2-white);
+  user-select: none;
+  white-space: pre-line;
+  transition: transform 0.2s ease;
+}
+
+.nstd-roster-pill:hover {
+  z-index: 25 !important;
+  scale: 1.03;
+}
+
+.nstd-roster-pill.is-green { background: var(--fv2-green); }
+.nstd-roster-pill.is-lavender { background: #C5AEF7; }
+.nstd-roster-pill.is-dark { background: var(--fv2-indigo); color: var(--fv2-white); }
+.nstd-roster-pill.is-cream { background: var(--fv2-cream); }
+
+.nstd-pill-soul { top: 6px; left: 8px; transform: rotate(-10deg); z-index: 4; padding: 18px 36px; }
+.nstd-pill-after8 { top: 54px; right: 2px; transform: rotate(-6deg); z-index: 5; padding: 18px 32px; }
+.nstd-pill-lumen { top: 108px; left: 0px; transform: rotate(9deg); z-index: 6; padding: 18px 28px; }
+.nstd-pill-alder { top: 168px; right: 2px; transform: rotate(-6deg); z-index: 5; padding: 16px 28px; }
+.nstd-pill-krona { top: 232px; left: 10px; transform: rotate(9deg); z-index: 7; padding: 16px 32px; }
+.nstd-pill-good { top: 280px; right: 2px; transform: rotate(7deg); z-index: 8; padding: 16px 36px; }
+.nstd-pill-nectar { top: 362px; left: 10px; transform: rotate(0deg); z-index: 4; padding: 16px 36px; }
+.nstd-pill-oras { top: 424px; right: 2px; transform: rotate(-14deg); z-index: 7; padding: 18px 34px; }
+
+.nstd-picco-orbit {
+  position: absolute;
+  top: 515px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 18px 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nstd-picco-orbit .nstd-roster-pill {
+  position: relative;
+  padding: 14px 28px;
+  white-space: nowrap;
+}
+
+.nstd-orbit-svg {
+  position: absolute;
+  inset: -6px -18px;
+  width: calc(100% + 36px);
+  height: calc(100% + 12px);
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .newstudio-page {
+    padding-top: 48px;
+    padding-bottom: 96px;
+  }
+
+  .nstd-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .nstd-h1 {
+    font-size: 52px;
+  }
+
+  .nstd-h2 {
+    font-size: 40px;
+    max-width: none;
+  }
+
+  .nstd-hero-cta {
+    width: auto;
+    margin: 18px 0 0;
+    display: inline-flex;
+    padding: 0 28px;
+  }
+
+  .nstd-metrics-grid {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 28px 0;
+    border-top: 1px solid rgba(50, 21, 122, 0.16);
+    border-bottom: 1px solid rgba(50, 21, 122, 0.16);
+  }
+
+  .nstd-metric-num {
+    font-size: 38px;
+  }
+
+  .nstd-shoot-photo {
+    height: 440px;
+    border-radius: 14px;
+  }
+
+  .nstd-vm-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .nstd-process-list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+
+  .nstd-proc-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nstd-team-spotlight {
+    align-items: center;
+    gap: 28px;
+  }
+
+  .nstd-team-hero-img {
+    width: 240px;
+    height: 240px;
+    border-radius: 12px;
+  }
+
+  .nstd-roster-stage {
+    max-width: 100%;
+    height: auto;
+    min-height: 220px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px 24px;
+    padding-bottom: 24px;
+  }
+
+  .nstd-roster-pill {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    white-space: nowrap;
+  }
+
+  .nstd-picco-orbit {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+  }
+}
