@@ -6,7 +6,7 @@ import {
   MagnifyingGlassIcon,
   ChessKnightIcon,
   LaptopCursorIcon,
-  RocketIcon,
+  StudioRocketIcon,
 } from '../components/FigmaV2Illustrations';
 import '../styles/figmaV2Shared.css';
 import './NewStudioPage.css';
@@ -68,6 +68,7 @@ const PROCESS_STEPS = [
     desc: 'We uncover your business goals, target audience insights, and market challenges through deep research and strategic exploration.',
     Icon: MagnifyingGlassIcon,
     align: 'icon-left',
+    iconWidth: 81,
   },
   {
     num: '02',
@@ -75,6 +76,7 @@ const PROCESS_STEPS = [
     desc: 'We develop a clear positioning strategy, visual architecture, and creative direction precisely aligned with your brand vision.',
     Icon: ChessKnightIcon,
     align: 'icon-right',
+    iconWidth: 68,
   },
   {
     num: '03',
@@ -82,13 +84,15 @@ const PROCESS_STEPS = [
     desc: 'We craft thoughtful visual identities, tactile packaging, and bring them to life with clean, high-performance web engineering.',
     Icon: LaptopCursorIcon,
     align: 'icon-left',
+    iconWidth: 92,
   },
   {
     num: '04',
     title: 'Deliver & Support',
     desc: 'We launch your project smoothly across all touchpoints and provide ongoing strategic support for long-term growth.',
-    Icon: RocketIcon,
+    Icon: StudioRocketIcon,
     align: 'icon-right',
+    iconWidth: 90,
   },
 ];
 
@@ -237,7 +241,7 @@ export default function NewStudioPage() {
                   <article key={step.num} className="nstd-process-item">
                     <div className={`nstd-proc-header ${step.align}`}>
                       <div className="nstd-proc-icon-slot">
-                        <IconComp className="nstd-proc-icon" />
+                        <IconComp className="nstd-proc-icon" style={{ width: step.iconWidth }} />
                       </div>
                       <div className="nstd-proc-text-slot">
                         <div className="fv2-mono nstd-proc-num">{step.num}</div>

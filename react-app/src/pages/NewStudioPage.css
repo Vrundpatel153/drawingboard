@@ -198,7 +198,7 @@
 
 .nstd-proc-header {
   display: grid;
-  grid-template-columns: 82px 1fr 82px;
+  grid-template-columns: 92px 1fr 92px;
   align-items: center;
   gap: 4px;
   width: 100%;
@@ -207,10 +207,12 @@
 
 .nstd-proc-header.icon-right .nstd-proc-icon-slot {
   grid-column: 3;
+  justify-self: end;
 }
 
 .nstd-proc-header.icon-left .nstd-proc-icon-slot {
   grid-column: 1;
+  justify-self: start;
 }
 
 .nstd-proc-text-slot {
@@ -219,7 +221,7 @@
 }
 
 .nstd-proc-icon {
-  width: 92px;
+  width: 82px;
   height: auto;
   display: block;
 }

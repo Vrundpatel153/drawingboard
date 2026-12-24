@@ -20,51 +20,27 @@ const SPECS_ITEMS = [
   {
     name: 'Brand Identity & Strategy',
     prices: { INR: 'From ₹3,50,000', USD: 'From $3,650', GBP: 'From £2,850' },
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
-      </svg>
-    ),
+    iconSrc: '/figma-v2/icons/spec_brand.png',
   },
   {
     name: 'SaaS Branding & UI/UX',
     prices: { INR: 'From ₹4,75,000', USD: 'From $4,960', GBP: 'From £3,700' },
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
-      </svg>
-    ),
+    iconSrc: '/figma-v2/icons/spec_saas.png',
   },
   {
     name: 'High-Code Website & App Development',
     prices: { INR: 'From ₹1,43,145', USD: 'From $1,500', GBP: 'From £1,120' },
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <rect x="3" y="5" width="18" height="12" rx="2" />
-        <path d="M2 19h20" />
-      </svg>
-    ),
+    iconSrc: '/figma-v2/icons/spec_web.png',
   },
   {
     name: 'Structural Packaging & Print',
     prices: { INR: 'From ₹3,25,000', USD: 'From $3,400', GBP: 'From £2,520' },
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
-        <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
-      </svg>
-    ),
+    iconSrc: '/figma-v2/icons/spec_pkg.png',
   },
   {
     name: 'Statial Branding & Brand Environments',
     prices: { INR: 'From ₹5,45,000', USD: 'From $6,500', GBP: 'From £4,850' },
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M12 21s-6-5.7-6-11a6 6 0 1 1 12 0c0 5.3-6 11-6 11z" />
-        <circle cx="12" cy="10" r="2.2" />
-      </svg>
-    ),
+    iconSrc: '/figma-v2/icons/spec_spatial.png',
   },
 ];
 
@@ -241,7 +217,7 @@ export default function NewServicesPage() {
                 {SPECS_ITEMS.map((item) => (
                   <div key={item.name} className="nsvc-spec-row">
                     <div className="nsvc-spec-left">
-                      <span className="nsvc-spec-icon" aria-hidden="true">{item.icon}</span>
+                      <img src={item.iconSrc} alt="" aria-hidden="true" className="nsvc-spec-icon" style={{ background: 'transparent', objectFit: 'contain' }} />
                       <span className="nsvc-spec-name">{item.name}</span>
                     </div>
                     <span className="nsvc-spec-price">{item.prices[currency]}</span>

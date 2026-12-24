@@ -456,7 +456,7 @@
 }
 
 .nsvc-sprint-icon {
-  width: 64px;
+  width: 70px;
   height: auto;
   flex-shrink: 0;
 }
@@ -475,7 +475,7 @@
 }
 
 .nsvc-promise-icon {
-  width: 82px;
+  width: 80px;
   height: auto;
   margin-bottom: 10px;
 }
@@ -490,12 +490,13 @@
 .nsvc-handshake-row {
   display: flex;
   justify-content: flex-end;
-  margin-top: 4px;
+  margin-top: -6px;
 }
 
 .nsvc-handshake-icon {
-  width: 118px;
+  width: 150px;
   height: auto;
+  margin-right: 4px;
 }
 
 /* More Services 3 cards */
@@ -548,7 +549,7 @@
 }
 
 .nsvc-more-icon {
-  width: 72px;
+  width: 76px;
   height: auto;
   flex-shrink: 0;
 }

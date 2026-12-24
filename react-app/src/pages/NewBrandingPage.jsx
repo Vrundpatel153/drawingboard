@@ -233,7 +233,8 @@ export default function NewBrandingPage() {
       <V2Navbar />
       <main className="newbranding-page">
         {/* Hero */}
-        <section className="fv2-container">
+        <div className="fv2-container">
+        <section>
           <div className="fv2-mono nbr-eyebrow">
             INDEPENDENT BRANDING STUDIO / BRAND STRATEGY &amp; IDENTITY
           </div>
@@ -259,6 +260,7 @@ export default function NewBrandingPage() {
             </a>
           </div>
         </section>
+        </div>
 
         {/* Green Marquee Strip */}
         <div className="nbr-marquee-band" aria-hidden="true">
@@ -301,7 +303,8 @@ export default function NewBrandingPage() {
         </section>
 
         {/* Selected Work Carousel */}
-        <section id="brand-selected-work" className="fv2-container nbr-section">
+        <div className="fv2-container">
+        <section id="brand-selected-work" className="nbr-section">
           <h2 className="nbr-selected-h2">SELECTED WORK.</h2>
           <div className="nbr-work-controls">
             <button
@@ -336,7 +339,7 @@ export default function NewBrandingPage() {
         </section>
 
         {/* Make your Brand Matter + Dabbo */}
-        <section className="fv2-container nbr-section">
+        <section className="nbr-section">
           <div className="nbr-split-2col">
             <div>
               <div className="fv2-mono nbr-eyebrow">BRAND IDENTITY</div>
@@ -359,7 +362,7 @@ export default function NewBrandingPage() {
         </section>
 
         {/* What We Build Together + 5 Folder Tabs */}
-        <section className="fv2-container nbr-section">
+        <section className="nbr-section">
           <div className="fv2-mono nbr-eyebrow">OUR SERVICES</div>
           <h2 className="nbr-h2">What we<br />Build Together.</h2>
           <p className="nbr-lead">
@@ -413,7 +416,7 @@ export default function NewBrandingPage() {
         </section>
 
         {/* Identity System 2x2 Grid */}
-        <section className="fv2-container nbr-section">
+        <section className="nbr-section">
           <div className="fv2-mono nbr-eyebrow">THE IDENTITY SYSTEM</div>
           <h2 className="nbr-h2">Every element<br />has a purpose.</h2>
           <p className="nbr-lead">
@@ -436,7 +439,7 @@ export default function NewBrandingPage() {
         </section>
 
         {/* Beyond The Logo + Real World Poster + Touchpoints */}
-        <section className="fv2-container nbr-section">
+        <section className="nbr-section">
           <div className="nbr-split-2col">
             <div>
               <div className="fv2-mono nbr-eyebrow">BEYOND THE LOGO</div>
@@ -488,7 +491,7 @@ export default function NewBrandingPage() {
         </section>
 
         {/* Project Scope */}
-        <section className="fv2-container nbr-section">
+        <section className="nbr-section">
           <div className="fv2-mono nbr-eyebrow">PROJECT SCOPE</div>
           <h2 className="nbr-h2">Clear scope.<br />No surprises.</h2>
           <p className="nbr-lead">
@@ -533,7 +536,7 @@ export default function NewBrandingPage() {
         </section>
 
         {/* Invest in Distinction */}
-        <section className="fv2-container nbr-section">
+        <section className="nbr-section">
           <div className="nbr-invest-layout">
             <div>
               <div className="fv2-mono nbr-eyebrow">BRAND STRATEGY &amp; IDENTITY</div>
@@ -605,7 +608,7 @@ export default function NewBrandingPage() {
         </section>
 
         {/* Process Timeline */}
-        <section className="fv2-container nbr-section">
+        <section className="nbr-section">
           <div className="fv2-mono nbr-eyebrow">OUR PROCESS</div>
           <h2 className="nbr-h2">
             From First<br />Thought to<br />Final Identity.
@@ -628,7 +631,7 @@ export default function NewBrandingPage() {
         </section>
 
         {/* FAQs */}
-        <section className="fv2-container nbr-section">
+        <section className="nbr-section">
           <div className="fv2-mono nbr-eyebrow">GOOD TO KNOW</div>
           <h2 className="nbr-h2">Questions, answered.</h2>
           <p className="nbr-lead">
@@ -655,6 +658,7 @@ export default function NewBrandingPage() {
             })}
           </div>
         </section>
+        </div>
       </main>
 
       {/* Sprint Breakdown Modal (`sprint breakdown.png`) */}
