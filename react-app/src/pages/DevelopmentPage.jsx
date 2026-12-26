@@ -3635,6 +3635,26 @@ export default function DevelopmentPage() {
                           timeline: modalData.timeline,
                           service: 'Development Brief'
                         });
+                        fetch('/api/submit-lead', {
+                          method: 'POST',
+                          keepalive: true,
+                          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                          body: JSON.stringify({
+                            _subject: `Development Brief: ${modalData.company || modalData.name || 'Client'}`,
+                            _replyto: (modalData.email || '').trim(),
+                            'Client Name': (modalData.name || '').trim() || 'Not provided',
+                            'Brand Name or Website': (modalData.company || modalData.website || '').trim() || 'Not provided',
+                            'Email Address': (modalData.email || '').trim(),
+                            'Phone Number': (modalData.phone || '').trim() || 'Not provided',
+                            'Website': (modalData.website || '').trim() || 'Not provided',
+                            'Services Requested': modalData.build || 'Development Brief',
+                            'Current Challenge': modalData.problem || 'Not specified',
+                            'Project Stage': modalData.stage || 'Not specified',
+                            'Approximate Budget': modalData.budget || 'Not specified',
+                            'Target Timeline': modalData.timeline || 'Not specified',
+                            'Source Page': '/development',
+                          }),
+                        }).catch(() => {});
                       }
                       setModalStepIdx((prev) => Math.min(6, prev + 1));
                     }}

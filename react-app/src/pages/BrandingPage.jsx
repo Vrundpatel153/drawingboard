@@ -225,6 +225,8 @@ export default function BrandingPage() {
           _replyto: leadFormData.email,
           "Work Email": leadFormData.email,
           "Brand Name": leadFormData.brand,
+          "Website or Instagram": leadFormData.web || 'Not provided',
+          "Current Stage": leadFormData.stage || 'Not specified',
           "Source Page": "Branding Page Brand Audit"
         })
       }).catch(err => console.warn('Lead dispatch error:', err));
