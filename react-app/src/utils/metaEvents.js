@@ -11,9 +11,6 @@
 
 export const META_PIXEL_ID = '1036567462623519';
 
-export const META_ACCESS_TOKEN =
-  'EAALE1ZCZAR41gBSFO1iULox28Ags02vVI4XPCkYr6cNdNEfe8W7pwag58ZBxSgyFfwkjdOfn1uwdm3vwxU5ytlxZBA4UccgdiBN97H5uwgM7T70SZBuylQE6ZAuMjxraVwF0hEItET1iht7KTurTMuw001PacNgchJp1jlotxL9DGO9tBt3nDx4ILodIxZCTwZDZD';
-
 /**
  * Cookie read helper
  */
@@ -260,19 +257,14 @@ async function sendConversionsApiEvent({
       ...(testEventCode && { test_event_code: testEventCode })
     };
 
-    const endpoint = `https://graph.facebook.com/v19.0/${META_PIXEL_ID}/events?access_token=${encodeURIComponent(
-      META_ACCESS_TOKEN
-    )}`;
-
-    // Dispatch direct server-to-server Conversions API call
-    const res = await fetch(endpoint, {
+    // Dispatch via server-side Conversions API proxy (token kept secret on Vercel)
+    const res = await fetch('/api/meta-capi', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(payload),
-      keepalive: true,
-      mode: 'cors'
+      keepalive: true
     });
 
     if (res.ok) {

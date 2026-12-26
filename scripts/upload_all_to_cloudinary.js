@@ -2,10 +2,17 @@ const cloudinary = require('cloudinary').v2;
 const fs = require('fs');
 const path = require('path');
 
+const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+const apiKey = process.env.CLOUDINARY_API_KEY;
+const apiSecret = process.env.CLOUDINARY_API_SECRET;
+if (!cloudName || !apiKey || !apiSecret) {
+  throw new Error('Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in environment variables.');
+}
+
 cloudinary.config({
-  cloud_name: 'f4xvzpqg',
-  api_key: '871482397121656',
-  api_secret: 'yS_-6Ruh6Vjb4RNhTW1FTl9Ac2E'
+  cloud_name: cloudName,
+  api_key: apiKey,
+  api_secret: apiSecret
 });
 
 const MANIFEST_PATH = path.resolve('./cdn_manifest.json');

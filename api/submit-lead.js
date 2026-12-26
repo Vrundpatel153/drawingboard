@@ -14,14 +14,73 @@
 
 import { waitUntil } from '@vercel/functions';
 
-const PRIMARY_STUDIO_INBOX = 'dandelionpa7@gmail.com';
-const BACKUP_ALERT_INBOX = 'vrundvrundvrund15@gmail.com';
-const RESEND_FROM = process.env.RESEND_FROM_EMAIL || 'The Drawing Board Studio <hello@drawingsboard.com>';
-const GOOGLE_SHEET_WEBHOOK_URL = process.env.GOOGLE_SHEET_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbzY_hG_Nk46adEnP155Z82TYjxL0ZxzDKF20JLFLlG4wIm7Jvc-Cvr-1oF-kbeRhUOK/exec';
+const PRIMARY_STUDIO_INBOX = (process.env.PRIMARY_STUDIO_INBOX || 'dandelionpa7@gmail.com').trim();
+const BACKUP_ALERT_INBOX = (process.env.BACKUP_ALERT_INBOX || 'vrundvrundvrund15@gmail.com').trim();
+const RESEND_FROM = (process.env.RESEND_FROM_EMAIL || 'The Drawing Board Studio <hello@drawingsboard.com>').trim();
+
+const IP_BUCKETS = new Map();
+const EMAIL_BUCKETS = new Map();
+const MAX_BODY_BYTES = 32 * 1024; // 32 KB
+
+function getClientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) return fwd.split(',')[0].trim();
+  return req.headers['x-real-ip'] || req.socket?.remoteAddress || 'unknown';
+}
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  try {
+    const h = new URL(origin).hostname.toLowerCase();
+    return (
+      h === 'drawingsboard.com' ||
+      h === 'www.drawingsboard.com' ||
+      h.endsWith('.vercel.app') ||
+      h === 'localhost' ||
+      h === '127.0.0.1'
+    );
+  } catch {
+    return false;
+  }
+}
+
+function pruneMap(map, maxAgeMs, now) {
+  if (map.size <= 1000) return;
+  for (const [k, list] of map) {
+    if (!list.length || now - list[list.length - 1] > maxAgeMs) map.delete(k);
+  }
+}
+
+function checkSlidingLimit(map, key, limits, now) {
+  if (!key) return { ok: true };
+  const maxWin = Math.max(...limits.map((l) => l.windowMs));
+  const existing = (map.get(key) || []).filter((ts) => now - ts < maxWin);
+  for (const { windowMs, max } of limits) {
+    const count = existing.filter((ts) => now - ts < windowMs).length;
+    if (count >= max) {
+      map.set(key, existing);
+      return { ok: false, retryAfter: Math.ceil(windowMs / 1000) };
+    }
+  }
+  existing.push(now);
+  map.set(key, existing);
+  pruneMap(map, maxWin, now);
+  return { ok: true };
+}
+
+function capStr(val, maxLen = 1000) {
+  if (val === undefined || val === null) return '';
+  return String(val).trim().slice(0, maxLen);
+}
+
+function stripHeaderBreaks(val) {
+  return String(val || '').replace(/[\r\n]+/g, ' ').trim();
+}
 
 function isValidEmail(val) {
   if (!val || typeof val !== 'string') return false;
   const trimmed = val.trim();
+  if (trimmed.length > 254 || /[\r\n]/.test(trimmed)) return false;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return false;
   return !trimmed.toLowerCase().endsWith('@example.com');
 }
@@ -219,19 +278,28 @@ async function sendViaFormSubmit(clientMeta, clientEmail) {
  * Backup Logging to Google Sheet Webhook
  */
 async function backupToGoogleSheet(leadData) {
-  if (!GOOGLE_SHEET_WEBHOOK_URL) return { skipped: true };
+  const webhookUrl = (process.env.GOOGLE_SHEET_WEBHOOK_URL || '').trim();
+  if (!webhookUrl) return { skipped: true, ok: false, error: 'Missing GOOGLE_SHEET_WEBHOOK_URL' };
+  const sheetSecret = (process.env.GOOGLE_SHEET_WEBHOOK_SECRET || '').trim();
+  const outboundPayload = sheetSecret ? { ...leadData, secret: sheetSecret } : leadData;
   try {
-    const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+    const res = await fetch(webhookUrl, {
       method: 'POST',
       redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(leadData)
+      body: JSON.stringify(outboundPayload),
+      signal: AbortSignal.timeout(6000)
     });
     const text = await res.text();
-    return { ok: res.ok, status: res.status, text };
+    let parsed = null;
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {}
+    const ok = Boolean(res.ok && parsed && parsed.ok === true);
+    return { ok, status: res.status, data: parsed || text.slice(0, 300) };
   } catch (err) {
     console.warn('[GOOGLE_SHEET_WEBHOOK_ERR]:', err.message);
-    return { error: err.message };
+    return { ok: false, error: err.message };
   }
 }
 
@@ -289,16 +357,25 @@ async function sendViaResend(subject, html, clientEmail) {
 }
 
 export default async function handler(req, res) {
-  // CORS configuration
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
+  // Strict Origin CORS & security headers
+  const origin = req.headers.origin;
+  if (origin && isAllowedOrigin(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');
   res.setHeader(
     'Access-Control-Allow-Headers',
     'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
   );
+  res.setHeader('X-Content-Type-Options', 'nosniff');
 
   if (req.method === 'OPTIONS') {
+    if (origin && !isAllowedOrigin(origin)) {
+      res.status(403).json({ error: 'Forbidden origin' });
+      return;
+    }
     res.status(200).end();
     return;
   }
@@ -308,8 +385,44 @@ export default async function handler(req, res) {
     return;
   }
 
+  if (origin && !isAllowedOrigin(origin)) {
+    res.status(403).json({ error: 'Forbidden origin' });
+    return;
+  }
+
+  const contentLength = Number(req.headers['content-length'] || 0);
+  if (contentLength > MAX_BODY_BYTES) {
+    res.status(413).json({ error: 'Payload too large' });
+    return;
+  }
+
+  const now = Date.now();
+  const ip = getClientIp(req);
+  const ipLimit = checkSlidingLimit(
+    IP_BUCKETS,
+    ip,
+    [
+      { windowMs: 60_000, max: 5 },
+      { windowMs: 15 * 60_000, max: 15 }
+    ],
+    now
+  );
+  if (!ipLimit.ok) {
+    res.setHeader('Retry-After', String(ipLimit.retryAfter));
+    res.status(429).json({ error: 'Too many submissions. Please wait a moment and try again.' });
+    return;
+  }
+
   try {
+    if (typeof req.body === 'string' && req.body.length > MAX_BODY_BYTES) {
+      res.status(413).json({ error: 'Payload too large' });
+      return;
+    }
     const payload = parseBody(req);
+    if (JSON.stringify(payload).length > MAX_BODY_BYTES) {
+      res.status(413).json({ error: 'Payload too large' });
+      return;
+    }
 
     // 1. Bot Honeypot Check
     if (payload._honey || payload.bot_field) {
@@ -318,18 +431,42 @@ export default async function handler(req, res) {
       return;
     }
 
-    // 2. Extract Lead Metadata
-    const clientName = payload['Client Name'] || payload.name || payload['name'] || 'New Client';
-    const clientEmail = (payload['Email Address'] || payload['Work Email'] || payload['Client Email'] || payload.email || payload._replyto || '').trim();
-    const whatsapp = payload['WhatsApp Number'] || payload.whatsapp || '';
-    const phone = payload['Phone Number'] || payload.phone || payload['WhatsApp / Phone'] || '';
-    const company = payload['Brand Name or Website'] || payload['Brand Name'] || payload['Company / Brand'] || payload.companyName || payload.brand || '';
-    const services = payload['Services Requested'] || payload['Service Needed'] || (Array.isArray(payload.services) ? payload.services.join(', ') : payload.services) || '';
-    const budget = payload['Approximate Budget'] || payload['Allocated Budget'] || payload.budget || '';
-    const timeline = payload['Target Timeline'] || payload['Project Start Timeline'] || payload.timeline || '';
-    const message = payload['Project Overview'] || payload['Message / Brief'] || payload.message || payload.projectDescription || '';
-    const sourcePage = payload['Source Page'] || payload.source || 'Website Form';
-    const subject = payload._subject || `⚡ New Project Enquiry: ${company || 'Brand'} — ${clientName}`;
+    // 2. Extract Lead Metadata (length-capped & header-injection safe)
+    const clientName = capStr(payload['Client Name'] || payload.name || payload['name'] || 'New Client', 160);
+    const clientEmail = stripHeaderBreaks(
+      payload['Email Address'] || payload['Work Email'] || payload['Client Email'] || payload.email || payload._replyto || ''
+    ).slice(0, 254);
+
+    if (clientEmail && !isValidEmail(clientEmail)) {
+      res.status(400).json({ error: 'Please provide a valid email address.' });
+      return;
+    }
+
+    if (clientEmail) {
+      const emailLimit = checkSlidingLimit(
+        EMAIL_BUCKETS,
+        clientEmail.toLowerCase(),
+        [{ windowMs: 5 * 60_000, max: 3 }],
+        now
+      );
+      if (!emailLimit.ok) {
+        res.setHeader('Retry-After', String(emailLimit.retryAfter));
+        res.status(429).json({ error: 'Too many enquiries for this email. Please try again shortly.' });
+        return;
+      }
+    }
+
+    const whatsapp = capStr(payload['WhatsApp Number'] || payload.whatsapp || '', 60);
+    const phone = capStr(payload['Phone Number'] || payload.phone || payload['WhatsApp / Phone'] || '', 60);
+    const company = capStr(payload['Brand Name or Website'] || payload['Brand Name'] || payload['Company / Brand'] || payload.companyName || payload.brand || '', 200);
+    const services = capStr(payload['Services Requested'] || payload['Service Needed'] || (Array.isArray(payload.services) ? payload.services.join(', ') : payload.services) || '', 500);
+    const budget = capStr(payload['Approximate Budget'] || payload['Allocated Budget'] || payload.budget || '', 120);
+    const timeline = capStr(payload['Target Timeline'] || payload['Project Start Timeline'] || payload.timeline || '', 120);
+    const message = capStr(payload['Project Overview'] || payload['Message / Brief'] || payload.message || payload.projectDescription || '', 5000);
+    const sourcePage = capStr(payload['Source Page'] || payload.source || 'Website Form', 160);
+    const subject = stripHeaderBreaks(
+      capStr(payload._subject || `⚡ New Project Enquiry: ${company || 'Brand'} — ${clientName}`, 200)
+    );
 
     const clientMeta = {
       subject,
@@ -378,7 +515,7 @@ export default async function handler(req, res) {
       sendViaResend(subject, html, clientEmail),
       Promise.race([
         sheetPromise,
-        new Promise((resolve) => setTimeout(() => resolve({ pending: true }), 1200))
+        new Promise((resolve) => setTimeout(() => resolve({ pending: true }), 3500))
       ])
     ]);
 
