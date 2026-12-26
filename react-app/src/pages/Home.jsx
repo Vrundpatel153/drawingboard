@@ -215,6 +215,7 @@ export default function Home() {
     try {
       fetch("/api/submit-lead", {
         method: "POST",
+        keepalive: true,
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'

@@ -53,7 +53,7 @@ function buildHtmlEmail(payload, clientMeta) {
     'Client Name', 'Email Address', 'Work Email', 'Client Email', 'name', 'email',
     'Phone Number', 'phone', 'WhatsApp Number', 'whatsapp', 'WhatsApp / Phone',
     'Brand Name or Website', 'Brand Name', 'Company / Brand', 'companyName',
-    'Services Requested', 'services', 'Approximate Budget', 'Allocated Budget', 'budget',
+    'Services Requested', 'Service Needed', 'services', 'Approximate Budget', 'Allocated Budget', 'budget',
     'Target Timeline', 'Project Start Timeline', 'timeline', 'Project Overview', 'Message / Brief', 'message',
     'Source Page'
   ]);
@@ -324,7 +324,7 @@ export default async function handler(req, res) {
     const whatsapp = payload['WhatsApp Number'] || payload.whatsapp || '';
     const phone = payload['Phone Number'] || payload.phone || payload['WhatsApp / Phone'] || '';
     const company = payload['Brand Name or Website'] || payload['Brand Name'] || payload['Company / Brand'] || payload.companyName || payload.brand || '';
-    const services = payload['Services Requested'] || (Array.isArray(payload.services) ? payload.services.join(', ') : payload.services) || '';
+    const services = payload['Services Requested'] || payload['Service Needed'] || (Array.isArray(payload.services) ? payload.services.join(', ') : payload.services) || '';
     const budget = payload['Approximate Budget'] || payload['Allocated Budget'] || payload.budget || '';
     const timeline = payload['Target Timeline'] || payload['Project Start Timeline'] || payload.timeline || '';
     const message = payload['Project Overview'] || payload['Message / Brief'] || payload.message || payload.projectDescription || '';
