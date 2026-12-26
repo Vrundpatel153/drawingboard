@@ -16,8 +16,15 @@ import { waitUntil } from '@vercel/functions';
 
 const PRIMARY_STUDIO_INBOX = 'dandelionpa7@gmail.com';
 const BACKUP_ALERT_INBOX = 'vrundvrundvrund15@gmail.com';
-const RESEND_API_KEY = process.env.RESEND_API_KEY;
+const RESEND_FROM = process.env.RESEND_FROM_EMAIL || 'The Drawing Board Studio <hello@drawingsboard.com>';
 const GOOGLE_SHEET_WEBHOOK_URL = process.env.GOOGLE_SHEET_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbzY_hG_Nk46adEnP155Z82TYjxL0ZxzDKF20JLFLlG4wIm7Jvc-Cvr-1oF-kbeRhUOK/exec';
+
+function isValidEmail(val) {
+  if (!val || typeof val !== 'string') return false;
+  const trimmed = val.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return false;
+  return !trimmed.toLowerCase().endsWith('@example.com');
+}
 
 function parseBody(req) {
   if (!req.body) return {};
@@ -236,31 +243,41 @@ async function backupToGoogleSheet(leadData) {
  * - Reply-To: Client's email address
  */
 async function sendViaResend(subject, html, clientEmail) {
-  if (!RESEND_API_KEY) return { skipped: true, error: 'No RESEND_API_KEY' };
+  const apiKey = (process.env.RESEND_API_KEY || '').trim();
+  if (!apiKey) return { skipped: true, ok: false, error: 'Missing RESEND_API_KEY environment variable' };
+
+  const cleanClientEmail = (clientEmail || '').trim();
+  const hasValidClientEmail = isValidEmail(cleanClientEmail);
+
   try {
     const payload = {
-      from: 'The Drawing Board Studio <hello@drawingsboard.com>',
+      from: RESEND_FROM,
       to: [PRIMARY_STUDIO_INBOX],
-      reply_to: (clientEmail && clientEmail.includes('@')) ? clientEmail : PRIMARY_STUDIO_INBOX,
-      subject: subject,
-      html: html
+      reply_to: hasValidClientEmail ? cleanClientEmail : PRIMARY_STUDIO_INBOX,
+      subject,
+      html
     };
 
-    if (clientEmail && clientEmail.includes('@') && !clientEmail.includes('example.com')) {
-      payload.cc = [clientEmail];
+    if (hasValidClientEmail && cleanClientEmail.toLowerCase() !== PRIMARY_STUDIO_INBOX.toLowerCase()) {
+      payload.cc = [cleanClientEmail];
     }
 
-    if (BACKUP_ALERT_INBOX && BACKUP_ALERT_INBOX !== PRIMARY_STUDIO_INBOX) {
+    if (
+      BACKUP_ALERT_INBOX &&
+      BACKUP_ALERT_INBOX.toLowerCase() !== PRIMARY_STUDIO_INBOX.toLowerCase() &&
+      BACKUP_ALERT_INBOX.toLowerCase() !== cleanClientEmail.toLowerCase()
+    ) {
       payload.bcc = [BACKUP_ALERT_INBOX];
     }
 
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${RESEND_API_KEY}`,
+        'Authorization': `Bearer ${apiKey}`,
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(8000)
     });
 
     const data = await res.json();
@@ -346,17 +363,31 @@ export default async function handler(req, res) {
 
     const html = buildHtmlEmail(payload, clientMeta);
 
-    // 3. AWAIT DELIVERY PIPELINE
+    // 3. HIGH-SPEED DISPATCH PIPELINE
     // Primary Email: Resend from hello@drawingsboard.com -> dandelionpa7@gmail.com + CC client
-    // Primary Backup: Google Sheet Webhook row logging
+    // Primary Backup: Google Sheet Webhook (started in parallel + kept alive via waitUntil so it never slows down Resend)
     // Failsafe: FormSubmit (invoked only if Resend fails)
-    const [resendResult, sheetResult] = await Promise.allSettled([
+    const sheetPromise = backupToGoogleSheet(sheetData);
+    if (typeof waitUntil === 'function') {
+      try {
+        waitUntil(sheetPromise.catch((e) => console.warn('[SHEET_WAITUNTIL_ERR]:', e)));
+      } catch (_) {}
+    }
+
+    const [resendResult, sheetRaceResult] = await Promise.allSettled([
       sendViaResend(subject, html, clientEmail),
-      backupToGoogleSheet(sheetData)
+      Promise.race([
+        sheetPromise,
+        new Promise((resolve) => setTimeout(() => resolve({ pending: true }), 1200))
+      ])
     ]);
 
-    const resendStatus = resendResult.status === 'fulfilled' ? resendResult.value : { ok: false, error: resendResult.reason?.message || 'Resend failed' };
-    const sheetStatus = sheetResult.status === 'fulfilled' ? sheetResult.value : { ok: false, error: sheetResult.reason?.message || 'Sheet failed' };
+    const resendStatus = resendResult.status === 'fulfilled'
+      ? resendResult.value
+      : { ok: false, error: resendResult.reason?.message || 'Resend failed' };
+    const sheetStatus = sheetRaceResult.status === 'fulfilled'
+      ? sheetRaceResult.value
+      : { ok: false, error: sheetRaceResult.reason?.message || 'Sheet failed' };
 
     let formSubmitStatus = { skipped: true };
     if (!resendStatus?.ok) {
@@ -378,7 +409,9 @@ export default async function handler(req, res) {
       message: 'Enquiry processed',
       delivery: {
         resend: Boolean(resendStatus?.ok),
-        sheet: Boolean(sheetStatus?.ok),
+        resendId: resendStatus?.data?.id || null,
+        resendError: resendStatus?.ok ? null : (resendStatus?.data?.message || resendStatus?.error || null),
+        sheet: Boolean(sheetStatus?.ok || sheetStatus?.pending),
         formsubmit: Boolean(formSubmitStatus?.ok)
       }
     });

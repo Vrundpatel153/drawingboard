@@ -181,6 +181,7 @@ export default function NewQuotePage() {
     try {
       await fetch('/api/submit-lead', {
         method: 'POST',
+        keepalive: true,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           _subject: `New Project Quote Enquiry: ${brandOrWebsite || 'Brand'} — ${fullName}`,

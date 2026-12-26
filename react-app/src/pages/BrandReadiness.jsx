@@ -540,6 +540,7 @@ export default function BrandReadiness() {
       try {
         await fetch('/api/submit-lead', {
           method: 'POST',
+          keepalive: true,
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json'

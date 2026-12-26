@@ -164,10 +164,13 @@ export default function Contact() {
     ].join('\n');
   };
 
-  const dispatchFormSubmitLead = (channel) => {
+  const dispatchFormSubmitLead = async (channel) => {
     try {
-      fetch('/api/submit-lead', {
+      const controller = new AbortController();
+      const t = setTimeout(() => controller.abort(), 3500);
+      await fetch('/api/submit-lead', {
         method: 'POST',
+        keepalive: true,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
@@ -175,30 +178,30 @@ export default function Contact() {
         body: JSON.stringify({
           _subject: `New Project Inquiry: ${form.name} — ${form.brand}`,
           _template: 'table',
-          _replyto: form.email,
-          'Client Name': form.name,
-          'Company / Brand': form.brand,
-          'Client Email': form.email,
-          'Phone / WhatsApp': form.phone || 'N/A',
-          'Website / Instagram': form.website || 'N/A',
+          _replyto: form.email.trim(),
+          'Client Name': form.name.trim(),
+          'Company / Brand': form.brand.trim(),
+          'Client Email': form.email.trim(),
+          'Phone / WhatsApp': form.phone.trim() || 'N/A',
+          'Website / Instagram': form.website.trim() || 'N/A',
           'Service Needed': form.service,
           'Allocated Budget': form.budget,
           'Project Start Timeline': form.timeline,
-          'Message / Brief': form.brief,
+          'Message / Brief': form.brief.trim(),
           'Preferred Channel': channel,
           'Source Page': '/contact'
-        })
-      }).catch((err) => console.warn('Background pipeline dispatch error:', err));
+        }),
+        signal: controller.signal
+      });
+      clearTimeout(t);
     } catch (e) {
-      // non-blocking
+      console.warn('Background pipeline dispatch notice:', e);
     }
   };
 
-  const handleSendWhatsApp = () => {
+  const handleSendWhatsApp = async () => {
     const msg = buildBriefText('whatsapp');
     const waUrl = `https://wa.me/919428859768?text=${encodeURIComponent(msg)}`;
-
-    dispatchFormSubmitLead('WhatsApp');
 
     if (!leadTrackedRef.current) {
       leadTrackedRef.current = true;
@@ -215,18 +218,13 @@ export default function Contact() {
       });
     }
 
-    setShowChannelModal(false);
     window.open(waUrl, '_blank', 'noopener,noreferrer');
+    await dispatchFormSubmitLead('WhatsApp');
+    setShowChannelModal(false);
     navigate('/thank-you');
   };
 
-  const handleSendMail = () => {
-    const body = buildBriefText('mail');
-    const subject = `Project Inquiry: ${form.name} — ${form.brand}`;
-    const mailUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    dispatchFormSubmitLead('Email');
-
+  const handleSendMail = async () => {
     if (!leadTrackedRef.current) {
       leadTrackedRef.current = true;
       trackMetaFormSubmission({
@@ -242,12 +240,9 @@ export default function Contact() {
       });
     }
 
+    await dispatchFormSubmitLead('Email');
     setShowChannelModal(false);
-    window.location.href = mailUrl;
-
-    setTimeout(() => {
-      navigate('/thank-you');
-    }, 250);
+    navigate('/thank-you');
   };
 
   const handleCopyBrief = async () => {

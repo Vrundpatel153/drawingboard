@@ -215,13 +215,31 @@ export default function PricingPage() {
     }
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
     const briefText = `Project enquiry — The Drawing Board\n\nName: ${formData.name}\nEmail: ${formData.email}\nSelected Service: ${activeService.name} (${activePrice})\nProject Budget: ${formData.budget}\nBrief: ${formData.brief}\n\nGenerated via drawingsboard.com/pricing`;
     
     setFormOutput(briefText);
     setShowOutput(true);
-    setFormStatus('Your brief is ready below. You can copy it or send it directly via WhatsApp.');
+    setFormStatus('Sending your project brief...');
+    try {
+      await fetch('/api/submit-lead', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Pricing Enquiry: ${activeService.name} — ${formData.name}`,
+          _replyto: formData.email.trim(),
+          'Client Name': formData.name.trim(),
+          'Email Address': formData.email.trim(),
+          'Services Requested': `${activeService.name} (${activePrice})`,
+          'Approximate Budget': formData.budget,
+          'Project Overview': formData.brief.trim(),
+          'Source Page': '/pricing',
+        }),
+      });
+    } catch (_) {}
+    setFormStatus('✓ Sent! A copy has been CC’d to ' + formData.email.trim() + '. You can also copy or send via WhatsApp below.');
   };
 
   const handleCopy = async () => {

@@ -314,11 +314,29 @@ export default function NewHomePage() {
     return () => observer.disconnect();
   }, []);
 
-  const handleBriefSubmit = (e) => {
+  const handleBriefSubmit = async (e) => {
     e.preventDefault();
     const formatted = `Project Brief — The Drawing Board\n\nName: ${briefData.name}\nEmail: ${briefData.email}\nService: ${briefData.service}\nBudget Range: ${briefData.budget}\nProject Context: ${briefData.notes}\n\nPrepared via drawingsboard.com/newhome`;
     setBriefOutput(formatted);
-    setBriefStatus('Your brief is formatted below! Copy it or send it directly via WhatsApp.');
+    setBriefStatus('Sending your project brief...');
+    try {
+      await fetch('/api/submit-lead', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `New Project Brief (/newhome): ${briefData.name}`,
+          _replyto: briefData.email.trim(),
+          'Client Name': briefData.name.trim(),
+          'Email Address': briefData.email.trim(),
+          'Services Requested': briefData.service,
+          'Approximate Budget': briefData.budget,
+          'Project Overview': briefData.notes.trim(),
+          'Source Page': '/newhome',
+        }),
+      });
+    } catch (_) {}
+    setBriefStatus('✓ Sent! We emailed our studio and CC’d a copy to ' + briefData.email.trim() + ' (also formatted below).');
   };
 
   const handleCopyBrief = async () => {

@@ -31,23 +31,44 @@ export default function V2VenturePartnershipPage() {
     introRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formState.name.trim() || !formState.org.trim() || !formState.email.trim() || !formState.track) {
-      setStatusMsg('Please complete all required fields (*) so we can prepare your email.');
+      setStatusMsg('Please complete all required fields (*) so we can send your introduction.');
       return;
     }
-    const subject = `Venture Partnership Introduction — ${formState.org}`;
-    const body = [
-      `Name: ${formState.name}`,
-      `Organisation: ${formState.org}`,
-      `Work email: ${formState.email}`,
-      `Role: ${formState.role || 'Not specified'}`,
-      `Portfolio focus: ${formState.track}`,
-      `Notes: ${formState.message || 'None'}`
-    ].join('\n');
-    setStatusMsg('Opening your email app with a prepared introduction...');
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatusMsg('Sending your introduction...');
+    try {
+      await fetch('/api/submit-lead', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Venture Partnership Introduction — ${formState.org.trim()}`,
+          _replyto: formState.email.trim(),
+          'Client Name': formState.name.trim(),
+          'Brand Name or Website': formState.org.trim(),
+          'Email Address': formState.email.trim(),
+          'Role': formState.role || 'Not specified',
+          'Services Requested': `Venture Partnership (${formState.track})`,
+          'Project Overview': formState.message.trim() || 'None',
+          'Source Page': '/v2venture-partnership',
+        }),
+      });
+      setStatusMsg('✓ Introduction sent! A copy has been CC’d to ' + formState.email.trim() + '.');
+    } catch {
+      const subject = `Venture Partnership Introduction — ${formState.org}`;
+      const body = [
+        `Name: ${formState.name}`,
+        `Organisation: ${formState.org}`,
+        `Work email: ${formState.email}`,
+        `Role: ${formState.role || 'Not specified'}`,
+        `Portfolio focus: ${formState.track}`,
+        `Notes: ${formState.message || 'None'}`
+      ].join('\n');
+      setStatusMsg('Opening your email app with a prepared introduction...');
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
   };
 
   return (

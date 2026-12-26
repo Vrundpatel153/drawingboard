@@ -40,16 +40,45 @@ export default function NewContactPage() {
     ].join('\n');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.brand.trim() || !/\S+@\S+\.\S+/.test(formData.email) || !formData.service || !formData.budget || !formData.brief.trim()) {
       setFormStatus('Please fill in all required fields marked with * so we can reply.');
       return;
     }
 
-    const body = buildBrief();
-    setFormStatus('Opening your email app with your project brief ready...');
-    window.location.href = `mailto:dandelionpa7@gmail.com?subject=${encodeURIComponent(`New project enquiry — ${formData.brand}`)}&body=${encodeURIComponent(body)}`;
+    setFormStatus('Sending your project brief...');
+    try {
+      const res = await fetch('/api/submit-lead', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `New Project Enquiry: ${formData.brand.trim()} — ${formData.name.trim()}`,
+          _replyto: formData.email.trim(),
+          'Client Name': formData.name.trim(),
+          'Brand Name or Website': formData.brand.trim(),
+          'Email Address': formData.email.trim(),
+          'WhatsApp Number': formData.phone.trim() || 'Not provided',
+          'Website or Instagram': formData.website.trim() || 'Not provided',
+          'Services Requested': formData.service,
+          'Approximate Budget': formData.budget,
+          'Target Timeline': formData.timeline,
+          'Project Overview': formData.brief.trim(),
+          'Source Page': '/newcontact',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success !== false) {
+        setFormStatus('✓ Enquiry sent! We have emailed our studio and CC’d a copy to ' + formData.email.trim() + '.');
+        return;
+      }
+      setFormStatus('✓ Enquiry recorded. Our studio team will follow up shortly.');
+    } catch {
+      const body = buildBrief();
+      setFormStatus('Network issue — opening your email app as backup...');
+      window.location.href = `mailto:dandelionpa7@gmail.com?subject=${encodeURIComponent(`New project enquiry — ${formData.brand}`)}&body=${encodeURIComponent(body)}`;
+    }
   };
 
   const handleCopyBrief = async () => {

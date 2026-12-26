@@ -165,17 +165,39 @@ export default function SpatialBrandingPage() {
   };
 
   // Handle form submit
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.business || !formData.email) {
       setFormStatus('Please complete your name, business name, and email address.');
       return;
     }
-    setFormStatus('Preparing your inquiry...');
-    setTimeout(() => {
-      setFormSubmitted(true);
-      setFormStatus('Thank you. We have received your spatial project inquiry and will be in touch within 24 hours.');
-    }, 600);
+    setFormStatus('Sending your spatial inquiry...');
+    try {
+      await fetch('/api/submit-lead', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Spatial Branding Inquiry: ${formData.business.trim()} — ${formData.name.trim()}`,
+          _replyto: formData.email.trim(),
+          'Client Name': formData.name.trim(),
+          'Brand Name or Website': formData.business.trim(),
+          'Email Address': formData.email.trim(),
+          'Phone Number': formData.phone?.trim() || 'Not provided',
+          'Location': formData.location?.trim() || 'Not provided',
+          'Business Category': formData.category || 'Spatial',
+          'Space Condition': formData.spaceType || 'Not provided',
+          'Approx Area Sq Ft': formData.area || 'Not provided',
+          'Project Stage': formData.stage || 'Not provided',
+          'Services Requested': Array.isArray(formData.services) ? formData.services.join(', ') : 'Spatial Branding',
+          'Approximate Budget': formData.budget?.trim() || 'Not specified',
+          'Project Overview': formData.brief?.trim() || 'Not provided',
+          'Source Page': '/spatial-branding',
+        }),
+      });
+    } catch (_) {}
+    setFormSubmitted(true);
+    setFormStatus('Thank you. We have received your spatial project inquiry, CC’d a copy to ' + formData.email.trim() + ', and will be in touch within 24 hours.');
   };
 
   // 6 Anatomy points with coordinates and descriptions

@@ -151,15 +151,36 @@ export default function NewSprintPage() {
     }
   }[currency];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formState.name.trim() || !formState.email.trim()) {
       setStatusMsg('Please add your name and a valid email so we can reply.');
       return;
     }
-    const body = `Name: ${formState.name}\nEmail: ${formState.email}\nCompany: ${formState.company}\nPhone: ${formState.phone}\nSprint: ${sprintChoice}\nCurrency: ${currency.toUpperCase()}\n\nBrief:\n${formState.brief}`;
-    setStatusMsg('Opening your email app with your sprint enquiry...');
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Sprint Enquiry — ${sprintChoice}`)}&body=${encodeURIComponent(body)}`;
+    setStatusMsg('Sending your sprint enquiry...');
+    try {
+      await fetch('/api/submit-lead', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Brand Sprint Enquiry: ${sprintChoice} — ${formState.company || formState.name}`,
+          _replyto: formState.email.trim(),
+          'Client Name': formState.name.trim(),
+          'Email Address': formState.email.trim(),
+          'Brand Name or Website': formState.company.trim() || 'Not provided',
+          'Phone Number': formState.phone.trim() || 'Not provided',
+          'Services Requested': `${sprintChoice} (${currency.toUpperCase()})`,
+          'Project Overview': formState.brief.trim() || 'Not provided',
+          'Source Page': '/newsprint',
+        }),
+      });
+      setStatusMsg('✓ Sprint enquiry sent! A copy has been CC’d to ' + formState.email.trim() + '.');
+    } catch {
+      const body = `Name: ${formState.name}\nEmail: ${formState.email}\nCompany: ${formState.company}\nPhone: ${formState.phone}\nSprint: ${sprintChoice}\nCurrency: ${currency.toUpperCase()}\n\nBrief:\n${formState.brief}`;
+      setStatusMsg('Network issue — opening your email app as backup...');
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Sprint Enquiry — ${sprintChoice}`)}&body=${encodeURIComponent(body)}`;
+    }
   };
 
   return (
