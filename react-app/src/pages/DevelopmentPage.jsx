@@ -9,6 +9,7 @@ import ArrowIcon from '../components/ArrowIcon';
 import ClientStoriesTicker from '../components/ClientStoriesTicker';
 import { WHATSAPP_URL } from '../utils/siteConfig';
 import { trackMetaFormSubmission } from '../utils/metaEvents';
+import { SHIPPED_WEB_BUILDS } from '../data/webBuildsData';
 
 /* ─────────────────────────────────────────────────────────────────────────────
    DevelopmentPage — Architectural Blueprint Redesign
@@ -191,28 +192,7 @@ export default function DevelopmentPage() {
   ];
 
   // Cases (Preserving existing portfolio items, images & links)
-  const cases = [
-    { cat: 'ecommerce', href: 'https://heydoh.co/', img: 'https://framerusercontent.com/images/TW8nh45W2f0jJxIXkfCtK2I9qo.webp?width=1876&height=1821', label: 'E-COMMERCE', title: 'Heydoh Soy Sauce' },
-    { cat: 'ecommerce', href: 'https://eu.dockers.com/', img: 'https://framerusercontent.com/images/wwljvqAiXbHPskZq2H2HFW16ug.png?width=3414&height=2092', label: 'E-COMMERCE', title: 'Dockers — Shopify Migration' },
-    { cat: 'ecommerce', href: 'https://www.jumpinggoatliquor.com/', img: 'https://framerusercontent.com/images/eGKHd2k1Xl1bURsuiHtL9zH6g.png?width=1888&height=919', label: 'E-COMMERCE', title: 'Jumping Goat Liquor' },
-    { cat: 'ecommerce', href: 'https://cocolab.com/', img: 'https://framerusercontent.com/images/RavNTGjDTPqSEMREtfyXj01cY.png?width=1889&height=918', label: 'E-COMMERCE', title: 'Cocolab' },
-    { cat: 'ecommerce', href: 'https://nothingfitsbut.com/', img: 'https://framerusercontent.com/images/zv7NiL9CBlTkrXSJTwve6Mv6qM.png?width=1891&height=909', label: 'E-COMMERCE', title: 'Nothing Fits But' },
-    { cat: 'ecommerce', href: 'https://eyeondesign.pl/', img: 'https://framerusercontent.com/images/ijj6fkRjp1O3Mp4IrpgojY7yxFQ.png?width=1881&height=908', label: 'E-COMMERCE', title: 'Eye on Design' },
-    { cat: 'ecommerce', href: 'https://camillebrinch.com/', img: 'https://framerusercontent.com/images/ucduo19dulaHKebxzb9S6G6KEKI.png?width=1878&height=913', label: 'E-COMMERCE', title: 'Camillebrinch' },
-    { cat: 'ecommerce', href: 'https://www.silkandwillow.com/', img: 'https://framerusercontent.com/images/awsgdlBGitGj1gIX9hUlSDspTk.png?width=1895&height=913', label: 'E-COMMERCE', title: 'Silk and Willow' },
-    { cat: 'ecommerce', href: 'https://bruvi.com/', img: 'https://framerusercontent.com/images/q24RBOXyuxkTVhwL9ED2h520.png?width=1896&height=912', label: 'E-COMMERCE', title: 'Bruvi' },
-    { cat: 'ecommerce', href: 'https://thedealdepartment.nz/', img: 'https://framerusercontent.com/images/m5BV46AM2GF69Q4LrYe7EyScHFg.png?width=1887&height=913', label: 'E-COMMERCE', title: 'The Deal Department' },
-    { cat: 'ecommerce', href: 'https://marstonmoor.co.nz/', img: 'https://framerusercontent.com/images/OmlzVJQtnCAhnmFG8RDgQnElSGM.png?width=1890&height=918', label: 'E-COMMERCE', title: 'Marstonmoor' },
-    { cat: 'ecommerce', href: 'https://musicradiocreative.com/', img: 'https://framerusercontent.com/images/Rk5BGoMsH6b2qOHJlT6ctjDzsE.png?width=1895&height=914', label: 'E-COMMERCE', title: 'Music Radio Creative' },
-    { cat: 'ecommerce', href: 'https://gojushots.com/', img: 'https://framerusercontent.com/images/fNEFSng1yYgatD7qwHHUaX20ujM.png?width=1904&height=916', label: 'E-COMMERCE', title: 'Goju Shots' },
-    { cat: 'ecommerce', href: 'https://commafootball.com/', img: 'https://framerusercontent.com/images/Z2DLzSMyLAGZ55XhkPQ0trRP9S0.png?width=1896&height=923', label: 'E-COMMERCE', title: 'Commafootball' },
-    { cat: 'native', href: 'https://shaktimat.ca/', img: 'https://framerusercontent.com/images/lzCMGdCVl4l1qY3JFkJc2NDPtg.png?width=1914&height=908', label: 'NATIVE CODE', title: 'Shaktimat' },
-    { cat: 'ecommerce', href: 'https://mejuri.com/world/en/', img: 'https://framerusercontent.com/images/QG53iYrspe8Dj6EfSYdN7CPbujs.png?width=1188&height=728', label: 'E-COMMERCE', title: 'Mejuri' },
-    { cat: 'ecommerce', href: 'https://doublestandard.nyc/', img: 'https://framerusercontent.com/images/9IlxJ5r43604P3SNziHlW8Z1W5U.png?width=1892&height=917', label: 'E-COMMERCE', title: 'Double Standard' },
-    { cat: 'ecommerce', href: 'https://yowy.com.au/', img: 'https://framerusercontent.com/images/T9KFx1ujfIf7GMlF8nOqthYCd8Q.png?width=1891&height=916', label: 'E-COMMERCE', title: 'yowy' },
-    { cat: 'ecommerce', href: 'https://www.coastalcowboys.com.au/', img: 'https://framerusercontent.com/images/i0cw87sMetqrsTVcOT6FH6pdAn4.png?width=1898&height=915', label: 'E-COMMERCE', title: 'Coastal Cowboys' },
-    { cat: 'ecommerce', href: 'https://alshalofficial.com/', img: 'https://framerusercontent.com/images/vC6hFSd3652b1Yh8rSiDz7w03M.png?width=1903&height=919', label: 'E-COMMERCE', title: 'Alshal Official' }
-  ];
+  const cases = SHIPPED_WEB_BUILDS;
 
   const row1Logos = [
     'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473008/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_clip_path_group.png',
@@ -3040,7 +3020,7 @@ export default function DevelopmentPage() {
                 <div className="eyebrow">SELECTED WORK</div>
                 <h2>Live builds &amp; client websites shipped.</h2>
               </div>
-              <Link to="/work" className="btn-link">View all work <ArrowIcon size={13} /></Link>
+              <Link to="/work?filter=web" className="btn-link">View all work <ArrowIcon size={13} /></Link>
             </div>
 
             <div className="filter-tabs">

@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useRef, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import RegistrationMarks from '../components/RegistrationMarks';
@@ -7,15 +7,26 @@ import StickyMobileCTA from '../components/StickyMobileCTA';
 import ArrowIcon from '../components/ArrowIcon';
 import projectsData from '../data/projectsData.json';
 import saasProjectsData from '../data/saasProjectsData.json';
+import { SHIPPED_WEB_BUILDS } from '../data/webBuildsData';
 import { usePageAnimations } from '../hooks/usePageAnimations';
 import ProjectAssetModal from '../components/ProjectAssetModal';
 
 
 export default function Work() {
-  const [filter, setFilter] = useState('all');
+  const [searchParams] = useSearchParams();
+  const initialFilter = searchParams.get('filter') || 'all';
+  const [filter, setFilter] = useState(initialFilter);
+  const [webSubFilter, setWebSubFilter] = useState('all');
   const [modalProject, setModalProject] = useState(null);
   const [modalIndex, setModalIndex] = useState(0);
   const pageRef = useRef(null);
+
+  useEffect(() => {
+    const paramFilter = searchParams.get('filter');
+    if (paramFilter) {
+      setFilter(paramFilter);
+    }
+  }, [searchParams]);
 
   const openAssetModal = (proj, idx = 0) => {
     setModalProject(proj);
@@ -38,12 +49,23 @@ export default function Work() {
       images: sp.images,
       imageCount: sp.imageCount || 1
     }));
-    return [...baseProjects, ...formattedSaas];
+    const formattedShippedWeb = SHIPPED_WEB_BUILDS.map(wb => ({
+      slug: wb.slug,
+      title: wb.title,
+      category: 'web',
+      webSubCat: wb.cat,
+      tag: `WEB & DIGITAL // ${wb.label}`,
+      description: wb.description,
+      coverImage: wb.img,
+      externalUrl: wb.href,
+      isShippedWeb: true
+    }));
+    return [...baseProjects, ...formattedSaas, ...formattedShippedWeb];
   }, []);
 
   const filteredProjects = React.useMemo(() => {
     let list = allCombinedProjects.filter(p => {
-      if (filter === 'all') return true;
+      if (filter === 'all') return !p.isShippedWeb;
       if (filter === 'saas') return p.category === 'saas' || (p.tag && p.tag.toUpperCase().includes('SAAS'));
       if (filter === 'real-estate') return p.category === 'real-estate' || (p.tag && (p.tag.includes('REAL ESTATE') || p.tag.includes('RESIDENTIAL') || p.tag.includes('PROPERTY') || (p.tag.includes('ARCHITECTURE') && !p.tag.includes('PACKAGING ARCHITECTURE')))) || ['forte', 'high-life', 'orient', 'krona'].some(s => (p.slug || '').includes(s));
       if (filter === 'branding') return p.category === 'branding' || (p.tag && p.tag.includes('BRANDING')) || (p.slug || '').includes('yaad') || (p.slug || '').includes('dorada') || (p.slug || '').includes('elsewhere') || ['gloopy', 'bunzo', 'chai-to', 'brite-harvest', 'gusto', 'dabbo', 'forte', 'high-life'].some(s => (p.slug || '').includes(s));
@@ -52,7 +74,13 @@ export default function Work() {
       if (filter === 'skincare') return p.category === 'skincare' || p.category === 'skin care' || (p.tag && (p.tag.includes('SKIN') || p.tag.includes('NAIL') || p.tag.includes('BEAUTY') || p.tag.includes('BODY'))) || ['blank-body', 'crystal-nail-care-brand', 'rest-religion', 'barely', 'sage', 'iva'].some(s => (p.slug || '').includes(s));
       if (filter === 'wellness') return p.category === 'wellness' || p.category === 'health' || (p.tag && (p.tag.includes('HEALTH') || p.tag.includes('WELLNESS') || p.tag.includes('TELEHEALTH'))) || ['brave-rx', 'yaad'].some(s => (p.slug || '').includes(s));
       if (filter === 'packaging') return p.category === 'packaging' || (p.tag && p.tag.includes('PACKAGING')) || ['crystal-nail-care-brand', 'blank-body', 'rest-religion', 'yaad', 'barely', 'sage', 'iva', 'coastal-buns', 'toodaloo', 'kame', 'dorada', 'elsewhere', 'gloopy', 'bunzo', 'chai-to', 'brite-harvest', 'bonta', 'gusto', 'dabbo'].some(s => (p.slug || '').includes(s));
-      if (filter === 'web') return p.category === 'web' || (p.tag && (p.tag.includes('WEB') || p.tag.includes('UI UX')));
+      if (filter === 'web') {
+        const isWeb = p.category === 'web' || (p.tag && (p.tag.includes('WEB') || p.tag.includes('UI UX')));
+        if (!isWeb) return false;
+        if (webSubFilter === 'all') return true;
+        const inferredSub = p.webSubCat || ((p.slug || '').includes('shopify') ? 'ecommerce' : 'native');
+        return inferredSub === webSubFilter;
+      }
       if (filter === 'photography') return p.category === 'photography' || (p.tag && p.tag.includes('PHOTO'));
       return true;
     });
@@ -125,10 +153,11 @@ export default function Work() {
     }
 
     return list;
-  }, [allCombinedProjects, filter]);
+  }, [allCombinedProjects, filter, webSubFilter]);
 
   const handleFilter = (val) => {
     setFilter(val);
+    if (val !== 'web') setWebSubFilter('all');
   };
 
   return (
@@ -482,25 +511,31 @@ export default function Work() {
 
               {/* Counter Badge */}
               <span className="mono" style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--ink-soft)', letterSpacing: '0.05em' }}>
-                [ {filteredProjects.length} CASE {filteredProjects.length === 1 ? 'STUDY' : 'STUDIES'} ]
+                [ {filteredProjects.length} {filter === 'web' ? 'BUILDS & STUDIES' : `CASE ${filteredProjects.length === 1 ? 'STUDY' : 'STUDIES'}`} ]
               </span>
             </div>
+
+            {filter === 'web' && (
+              <div className="filter-tabs" style={{ marginBottom: '24px', marginTop: '-6px' }} role="group" aria-label="Filter web and digital builds">
+                <button type="button" className={`ftab ${webSubFilter === 'all' ? 'on' : ''}`} onClick={() => setWebSubFilter('all')}>All</button>
+                <button type="button" className={`ftab ${webSubFilter === 'native' ? 'on' : ''}`} onClick={() => setWebSubFilter('native')}>Native Code</button>
+                <button type="button" className={`ftab ${webSubFilter === 'nocode' ? 'on' : ''}`} onClick={() => setWebSubFilter('nocode')}>No Code</button>
+                <button type="button" className={`ftab ${webSubFilter === 'ecommerce' ? 'on' : ''}`} onClick={() => setWebSubFilter('ecommerce')}>E-commerce</button>
+              </div>
+            )}
 
             {/* Long Grid Layout */}
             <div className="work-grid">
               {filteredProjects.map((project, idx) => {
                 const targetLink = `/work/${project.slug}`;
-                return (
-                  <Link
-                    key={project.slug || idx}
-                    to={targetLink}
-                    className="work-case-card"
-                  >
+                const cardInner = (
+                  <>
                     <div className="img-box" style={{ position: 'relative' }}>
                       <img
                         src={project.coverImage}
                         alt={project.title}
                         loading="lazy"
+                        style={project.isShippedWeb ? { objectFit: 'cover', objectPosition: 'top center' } : undefined}
                       />
                       {(project.images?.length > 1 || project.imageCount > 1) && (
                         <span
@@ -524,26 +559,63 @@ export default function Work() {
                         </span>
                       )}
                     </div>
-                  <div className="work-card-body">
-                    <div>
-                      <div className="work-card-tag">
-                        {project.tag}
+                    <div className="work-card-body">
+                      <div>
+                        <div className="work-card-tag">
+                          {project.tag}
+                        </div>
+                        <h3 className="work-card-title">
+                          {project.title}
+                        </h3>
+                        <p className="work-card-desc">
+                          {project.description || 'Strategic brand identity, packaging design, and digital build.'}
+                        </p>
                       </div>
-                      <h3 className="work-card-title">
-                        {project.title}
-                      </h3>
-                      <p className="work-card-desc">
-                        {project.description || 'Strategic brand identity, packaging design, and digital build.'}
-                      </p>
+                      <div className="work-card-link">
+                        <span>
+                          {project.externalUrl
+                            ? 'VISIT LIVE BUILD'
+                            : project.imageCount > 0
+                            ? `${project.imageCount} REAL ASSETS`
+                            : 'EXPLORE CASE STUDY'}
+                        </span>
+                        <ArrowIcon size={14} />
+                      </div>
                     </div>
-                    <div className="work-card-link">
-                      <span>{project.imageCount > 0 ? `${project.imageCount} REAL ASSETS` : 'EXPLORE CASE STUDY'}</span>
-                      <ArrowIcon size={14} />
-                    </div>
-                  </div>
-                </Link>
+                  </>
+                );
+
+                if (project.externalUrl) {
+                  return (
+                    <a
+                      key={project.slug || idx}
+                      href={project.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="work-case-card"
+                    >
+                      {cardInner}
+                    </a>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={project.slug || idx}
+                    to={targetLink}
+                    className="work-case-card"
+                  >
+                    {cardInner}
+                  </Link>
                 );
               })}
+              {filteredProjects.length === 0 && (
+                <div style={{ gridColumn: '1 / -1', padding: '40px 20px', border: '1px dashed var(--ink)', textAlign: 'center' }}>
+                  <p className="mono" style={{ margin: 0, color: 'var(--ink-soft)' }}>
+                    No shipped builds currently listed under this sub-filter — select <strong>All</strong> or <strong>E-commerce</strong> / <strong>Native Code</strong> above.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </section>
