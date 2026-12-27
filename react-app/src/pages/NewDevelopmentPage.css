@@ -1,4 +1,8 @@
 .newdev-page {
+  padding-bottom: 0;
+}
+
+.newdev-page > main {
   padding-bottom: 56px;
 }
 
@@ -185,14 +189,24 @@
   flex: 0 0 auto;
 }
 
+.ndev-build-drawer {
+  margin-top: 12px;
+  padding-top: 2px;
+}
+
+.ndev-build-intro {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fv2-indigo);
+  margin: 0 0 10px;
+}
+
 .ndev-build-bullets {
-  margin: 14px 0 0;
+  margin: 0;
   padding-left: 16px;
   font-size: 12.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--fv2-indigo);
-  border-top: 1px solid rgba(50, 21, 122, 0.16);
-  padding-top: 12px;
 }
 
 /* ── START WITH YOUR GOAL ── */
@@ -203,20 +217,32 @@
 }
 
 .ndev-goal-card {
-  min-height: 174px;
+  min-height: 184px;
   border: 1px solid var(--fv2-indigo);
   border-radius: 12px;
   background: var(--fv2-cream);
   color: var(--fv2-indigo);
-  padding: 16px 14px;
+  padding: 16px 14px 18px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
   text-align: left;
   gap: 6px;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.ndev-goal-icon-box {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.ndev-goal-icon {
+  display: block;
+  object-fit: contain;
 }
 
 .ndev-goal-card.is-active {
@@ -241,48 +267,30 @@
 
 .ndev-goal-result {
   margin-top: 14px;
-  min-height: 130px;
+  min-height: 122px;
   border: 1.25px solid var(--fv2-indigo);
   border-radius: 14px;
   background: var(--fv2-green);
 }
 
 .ndev-goal-result.has-content {
-  padding: 18px 20px;
-}
-
-.ndev-goal-rec-label {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--fv2-indigo);
-  margin-bottom: 6px;
+  padding: 20px 18px;
 }
 
 .ndev-goal-rec-title {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 700;
-  font-size: 18px;
+  font-size: 18.5px;
+  line-height: 1.18;
   color: var(--fv2-indigo);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .ndev-goal-rec-desc {
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: 13.5px;
+  line-height: 1.42;
   color: var(--fv2-indigo);
-  margin: 0 0 10px;
-}
-
-.ndev-goal-rec-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--fv2-indigo);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  margin: 0;
 }
 
 /* ── WHAT GOES INTO THE BUILD (FOLDER STACK) ── */
@@ -482,29 +490,26 @@
   border-radius: 14px;
   background: var(--fv2-cream);
   padding: 28px 22px 26px;
-  overflow: hidden;
+  overflow: visible;
 }
 
-.ndev-tech-card.is-corner-tr::after {
-  content: '';
+.ndev-tech-corner-svg {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 0;
-  height: 0;
-  border-top: 30px solid var(--fv2-lavender);
-  border-left: 30px solid transparent;
+  top: -2px;
+  width: 31px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 2;
+  display: block;
 }
 
-.ndev-tech-card.is-corner-tl::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  border-top: 30px solid var(--fv2-lavender);
-  border-right: 30px solid transparent;
+.ndev-tech-card.is-corner-tr .ndev-tech-corner-svg {
+  right: -6px;
+  transform: scaleX(-1);
+}
+
+.ndev-tech-card.is-corner-tl .ndev-tech-corner-svg {
+  left: -5px;
 }
 
 .ndev-tech-eyebrow {
@@ -660,6 +665,10 @@
   }
 
   .newdev-page {
+    padding-bottom: 0;
+  }
+
+  .newdev-page > main {
     padding-bottom: 84px;
   }
 

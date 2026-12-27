@@ -13,12 +13,15 @@ const BUILD_TRACKS = [
     tag: 'COMMERCE',
     title: 'E-commerce &\nShopify',
     image: '/figma-v2/hcw_commerce.jpg',
-    alt: 'Custom Shopify storefront UI on laptop showing organic spice brand',
+    alt: 'Custom Shopify storefront UI showing organic spice brand',
+    intro: 'Make buying simple, seamless and unmistakably yours.',
     bullets: [
-      'Custom Shopify themes & headless storefronts',
-      'Conversion-led product & collection architecture',
-      'Subscriptions, bundles, cart & checkout flows',
-      'Core Web Vitals speed optimisation & QA',
+      'Custom UI/UX & Shopify storefronts',
+      'Product and collection pages',
+      'Cart, checkout and payments',
+      'Shipping and app integrations',
+      'Store migration and optimisation',
+      'Mobile-first build',
     ],
   },
   {
@@ -28,11 +31,13 @@ const BUILD_TRACKS = [
     title: 'Interactive Websites',
     image: '/figma-v2/hcw_experience.jpg',
     alt: 'Interactive product editorial website mockup with bold typography',
+    intro: 'Give your brand a digital presence people want to explore.',
     bullets: [
-      'Editorial storytelling & bespoke visual systems',
-      'Fluid transitions, scroll choreography & micro-interactions',
-      'Structured CMS setup so teams can publish fast',
-      'Responsive multi-device layouts & technical SEO',
+      'Custom editorial websites',
+      'Responsive page systems',
+      'Motion and micro-interactions',
+      'CMS and content architecture',
+      'Performance optimisation',
     ],
   },
   {
@@ -42,11 +47,13 @@ const BUILD_TRACKS = [
     title: 'App & custom\nplatforms',
     image: '/figma-v2/hcw_systems.jpg',
     alt: 'Mobile app and custom platform screens displayed side by side',
+    intro: 'Turn complex workflows into useful digital products.',
     bullets: [
-      'React, Next.js & custom full-stack web applications',
-      'Client portals, SaaS dashboards & internal tools',
-      'REST/GraphQL APIs, auth & database integrations',
-      'Maintainable component architecture & documentation',
+      'Custom React applications',
+      'SaaS MVPs and portals',
+      'Dashboards and booking systems',
+      'API and database integration',
+      'Custom business workflows',
     ],
   },
 ];
@@ -56,43 +63,67 @@ const GOALS = [
     id: 'sell-online',
     title: 'Sell products online',
     sub: 'Store, catalogue, checkout',
-    recTitle: 'Shopify or Custom Headless Commerce',
-    recText: 'Fast product discovery, frictionless checkout, and a scalable storefront designed around conversion.',
+    icon: '/figma-v2/icons/goal_sell_online.png',
+    iconW: 55,
+    iconH: 54,
+    recTitle: 'E-commerce & Shopify',
+    recText:
+      'A commerce-led storefront with product pages, cart, checkout and the integrations your store needs.',
   },
   {
     id: 'brand-site',
     title: 'Build a brand website',
     sub: 'Storytelling and presence',
-    recTitle: 'Custom Editorial / Interactive Site',
-    recText: 'Bespoke React or Webflow architecture that sets your positioning apart from template competitors.',
+    icon: '/figma-v2/icons/goal_brand_site.png',
+    iconW: 63,
+    iconH: 53,
+    recTitle: 'Interactive websites',
+    recText:
+      'A responsive, content-led website with a clear story, considered interactions and a CMS where needed.',
   },
   {
     id: 'dashboard',
     title: 'Create a dashboard',
     sub: 'Data and business tools',
-    recTitle: 'React + Data Visualization Platform',
-    recText: 'Structured information hierarchy, role-based permissions, and clean interfaces for daily operators.',
+    icon: '/figma-v2/icons/goal_dashboard.png',
+    iconW: 57,
+    iconH: 47,
+    recTitle: 'Apps & custom platforms',
+    recText:
+      'A custom dashboard shaped around your data, user roles and day-to-day workflows.',
   },
   {
     id: 'portal',
     title: 'Build a customer portal',
     sub: 'Accounts and user journeys',
-    recTitle: 'Authenticated Web Portal & APIs',
-    recText: 'Self-serve account management, onboarding states, and connected CRM or billing webhooks.',
+    icon: '/figma-v2/icons/goal_portal.png',
+    iconW: 60,
+    iconH: 48,
+    recTitle: 'Apps & custom platforms',
+    recText:
+      'A secure portal with user journeys, account access and the functionality your customers need.',
   },
   {
     id: 'saas',
     title: 'Launch a SaaS product',
     sub: 'Custom digital product',
-    recTitle: 'Product UI System + Full-Stack MVP',
-    recText: 'From validated clickable prototype to production-grade frontend with clean database models.',
+    icon: '/figma-v2/icons/goal_saas.png',
+    iconW: 57,
+    iconH: 47,
+    recTitle: 'Apps & custom platforms',
+    recText:
+      'A scoped MVP or web application with product flows, interface design and the underlying engineering.',
   },
   {
     id: 'workflows',
     title: 'Automate workflows',
     sub: 'Integration and processes',
-    recTitle: 'API Middleware & Operational Tooling',
-    recText: 'Connected forms, ERPs, payment webhooks, and custom automations tailored around your team.',
+    icon: '/figma-v2/icons/goal_workflows.png',
+    iconW: 55,
+    iconH: 53,
+    recTitle: 'Apps & custom platforms',
+    recText:
+      'Connected tools, APIS and custom workflows to reduce manual steps in your business.',
   },
 ];
 
@@ -222,12 +253,11 @@ const FAQS = [
 export default function NewDevelopmentPage() {
   const [openTrack, setOpenTrack] = useState(null);
   const [selectedGoal, setSelectedGoal] = useState('sell-online');
-  const [goalInteracted, setGoalInteracted] = useState(false);
   const [openLayer, setOpenLayer] = useState(null);
   const [openFaq, setOpenFaq] = useState(null);
 
   useSEO({
-    title: 'High-Code Website & Custom Development — The Drawing Board',
+    title: 'Website & App Development — The Drawing Board',
     description:
       'High-performance editorial websites, custom React and Shopify platforms, and conversion-focused digital experiences designed around how your business works.',
   });
@@ -241,7 +271,7 @@ export default function NewDevelopmentPage() {
       <main>
         {/* ── HERO ── */}
         <section className="ndev-hero fv2-container">
-          <div className="ndev-eyebrow fv2-mono">HIGH-CODE WEBSITE</div>
+          <div className="ndev-eyebrow fv2-mono">WEBSITE &amp; APP DEVELOPMENT</div>
           <h1 className="ndev-h1">
             Good ideas
             <br />
@@ -313,11 +343,14 @@ export default function NewDevelopmentPage() {
                       </span>
                     </button>
                     {isOpen && (
-                      <ul className="ndev-build-bullets">
-                        {track.bullets.map((b) => (
-                          <li key={b}>{b}</li>
-                        ))}
-                      </ul>
+                      <div className="ndev-build-drawer">
+                        <p className="ndev-build-intro">{track.intro}</p>
+                        <ul className="ndev-build-bullets">
+                          {track.bullets.map((b) => (
+                            <li key={b}>{b}</li>
+                          ))}
+                        </ul>
+                      </div>
                     )}
                   </div>
                 </article>
@@ -348,11 +381,17 @@ export default function NewDevelopmentPage() {
                   type="button"
                   className={`ndev-goal-card ${isActive ? 'is-active' : ''}`}
                   aria-pressed={isActive}
-                  onClick={() => {
-                    setSelectedGoal(goal.id);
-                    setGoalInteracted(true);
-                  }}
+                  onClick={() => setSelectedGoal(goal.id)}
                 >
+                  <span className="ndev-goal-icon-box" aria-hidden="true">
+                    <img
+                      src={goal.icon}
+                      alt=""
+                      width={goal.iconW}
+                      height={goal.iconH}
+                      className="ndev-goal-icon"
+                    />
+                  </span>
                   <span className="ndev-goal-title">{goal.title}</span>
                   <span className="ndev-goal-sub">{goal.sub}</span>
                 </button>
@@ -360,23 +399,11 @@ export default function NewDevelopmentPage() {
             })}
           </div>
 
-          <div
-            className={`ndev-goal-result ${goalInteracted ? 'has-content' : ''}`}
-            aria-live="polite"
-          >
-            {goalInteracted && (
-              <div className="ndev-goal-result-inner">
-                <div className="ndev-goal-rec-label fv2-mono">RECOMMENDED APPROACH</div>
-                <div className="ndev-goal-rec-title">{activeGoalObj.recTitle}</div>
-                <p className="ndev-goal-rec-desc">{activeGoalObj.recText}</p>
-                <Link
-                  to={`/newquote?service=website-shopify&goal=${activeGoalObj.id}`}
-                  className="ndev-goal-rec-link"
-                >
-                  Scope this build ↗
-                </Link>
-              </div>
-            )}
+          <div className="ndev-goal-result has-content" aria-live="polite">
+            <div className="ndev-goal-result-inner">
+              <div className="ndev-goal-rec-title">{activeGoalObj.recTitle}</div>
+              <p className="ndev-goal-rec-desc">{activeGoalObj.recText}</p>
+            </div>
           </div>
         </section>
 
@@ -470,6 +497,18 @@ export default function NewDevelopmentPage() {
 
           <div className="ndev-tech-grid">
             <div className="ndev-tech-card is-corner-tr">
+              <svg
+                className="ndev-tech-corner-svg"
+                viewBox="0 0 31 30"
+                width="31"
+                height="30"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 4.5,1 L 26.5,1 Q 30,1 28,4 L 7,27.5 Q 4.5,30 3.5,26.5 L 1,4.5 Q 0.5,1 4.5,1 Z"
+                  fill="#B091FD"
+                />
+              </svg>
               <div className="ndev-tech-eyebrow fv2-mono">COMMERCE + CONTENT</div>
               <h3 className="ndev-tech-title">Manage your digital presence.</h3>
               <div className="ndev-tech-pills">
@@ -485,6 +524,18 @@ export default function NewDevelopmentPage() {
             </div>
 
             <div className="ndev-tech-card is-corner-tl">
+              <svg
+                className="ndev-tech-corner-svg"
+                viewBox="0 0 31 30"
+                width="31"
+                height="30"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 4.5,1 L 26.5,1 Q 30,1 28,4 L 7,27.5 Q 4.5,30 3.5,26.5 L 1,4.5 Q 0.5,1 4.5,1 Z"
+                  fill="#B091FD"
+                />
+              </svg>
               <div className="ndev-tech-eyebrow fv2-mono">CUSTOM DEVELOPMENT</div>
               <h3 className="ndev-tech-title">Build beyond the template.</h3>
               <div className="ndev-tech-pills">
