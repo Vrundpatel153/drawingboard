@@ -12,26 +12,7 @@
  * - Non-blocking sub-second response (<200ms) via Vercel waitUntil
  */
 
-import crypto from 'node:crypto';
 import { waitUntil } from '@vercel/functions';
-
-const SHEET_HEADERS = [
-  'Timestamp (UTC)',
-  'Time (IST)',
-  'Source Page',
-  'Client Name',
-  'Email Address',
-  'WhatsApp',
-  'Phone',
-  'Brand / Company',
-  'Services Requested',
-  'Budget',
-  'Timeline',
-  'Project Brief',
-  'Email Dispatched'
-];
-
-let cachedGoogleToken = { token: '', exp: 0 };
 
 const PRIMARY_STUDIO_INBOX = (process.env.PRIMARY_STUDIO_INBOX || 'dandelionpa7@gmail.com').trim();
 const BACKUP_ALERT_INBOX = (process.env.BACKUP_ALERT_INBOX || 'vrundvrundvrund15@gmail.com').trim();
@@ -293,111 +274,23 @@ async function sendViaFormSubmit(clientMeta, clientEmail) {
   }
 }
 
-async function getGoogleAccessToken(clientEmail, rawPrivateKey) {
-  const now = Math.floor(Date.now() / 1000);
-  if (cachedGoogleToken.token && cachedGoogleToken.exp - 120 > now) {
-    return cachedGoogleToken.token;
-  }
-  const privateKey = rawPrivateKey.includes('\\n') ? rawPrivateKey.replace(/\\n/g, '\n') : rawPrivateKey;
-  const b64u = (obj) => Buffer.from(JSON.stringify(obj)).toString('base64url');
-  const header = b64u({ alg: 'RS256', typ: 'JWT' });
-  const claim = b64u({
-    iss: clientEmail,
-    scope: 'https://www.googleapis.com/auth/spreadsheets',
-    aud: 'https://oauth2.googleapis.com/token',
-    exp: now + 3600,
-    iat: now
-  });
-  const sig = crypto.createSign('RSA-SHA256').update(`${header}.${claim}`).sign(privateKey, 'base64url');
-  const assertion = `${header}.${claim}.${sig}`;
-
-  const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=${assertion}`,
-    signal: AbortSignal.timeout(5000)
-  });
-  const tokenJson = await tokenRes.json();
-  if (!tokenRes.ok || !tokenJson.access_token) {
-    throw new Error(tokenJson.error_description || tokenJson.error || `OAuth HTTP ${tokenRes.status}`);
-  }
-  cachedGoogleToken = { token: tokenJson.access_token, exp: now + Number(tokenJson.expires_in || 3600) };
-  return cachedGoogleToken.token;
-}
-
 /**
- * Backup Logging to Google Sheets (Official Sheets API v4 primary, Apps Script webhook fallback)
+ * Backup Logging to Google Sheet Webhook (Apps Script)
  */
 async function backupToGoogleSheet(leadData) {
-  const saEmail = (process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || '').trim();
-  const saKey = (process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY || '').trim();
-  const sheetId = (process.env.GOOGLE_SHEET_ID || '').trim();
-
-  if (saEmail && saKey && sheetId) {
-    try {
-      const accessToken = await getGoogleAccessToken(saEmail, saKey);
-      const cleanPhone = (v) => String(v || '').replace(/^'+/, '').trim();
-      const rowValues = [
-        leadData.timestamp || new Date().toISOString(),
-        leadData.istTime || '',
-        leadData.source || '',
-        leadData.name || '',
-        leadData.email || '',
-        cleanPhone(leadData.whatsapp),
-        cleanPhone(leadData.phone),
-        leadData.company || '',
-        leadData.services || '',
-        leadData.budget || '',
-        leadData.timeline || '',
-        leadData.message || '',
-        leadData.emailDispatched ? 'Yes' : 'No'
-      ];
-
-      // Check if sheet is empty so header row is preserved if wiped
-      const a1Check = await fetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/Sheet1!A1:A1`,
-        {
-          headers: { Authorization: `Bearer ${accessToken}` },
-          signal: AbortSignal.timeout(4000)
-        }
-      );
-      const a1Json = a1Check.ok ? await a1Check.json() : {};
-      const rowsToAppend = !a1Json.values || a1Json.values.length === 0 ? [SHEET_HEADERS, rowValues] : [rowValues];
-
-      const appendRes = await fetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/Sheet1!A:M:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ values: rowsToAppend }),
-          signal: AbortSignal.timeout(5000)
-        }
-      );
-      const appendJson = await appendRes.json();
-      return {
-        ok: Boolean(appendRes.ok && appendJson.updates),
-        status: appendRes.status,
-        via: 'sheets-api-v4',
-        range: appendJson.updates?.updatedRange || null
-      };
-    } catch (err) {
-      console.warn('[GOOGLE_SHEETS_API_ERR]:', err.message);
-      return { ok: false, via: 'sheets-api-v4', error: err.message };
-    }
-  }
-
   const webhookUrl = (process.env.GOOGLE_SHEET_WEBHOOK_URL || '').trim();
-  if (!webhookUrl) return { skipped: true, ok: false, error: 'Missing Google Sheet configuration' };
+  if (!webhookUrl) return { skipped: true, ok: false, error: 'Missing GOOGLE_SHEET_WEBHOOK_URL' };
   const sheetSecret = (process.env.GOOGLE_SHEET_WEBHOOK_SECRET || '').trim();
   const outboundPayload = sheetSecret ? { ...leadData, secret: sheetSecret } : leadData;
   try {
     const res = await fetch(webhookUrl, {
       method: 'POST',
       redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8',
+        'User-Agent': 'Mozilla/5.0 (compatible; DrawingsBoardLeadRelay/1.0; +https://drawingsboard.com)',
+        'Accept': 'application/json,text/plain,*/*'
+      },
       body: JSON.stringify(outboundPayload),
       signal: AbortSignal.timeout(6000)
     });
@@ -407,10 +300,10 @@ async function backupToGoogleSheet(leadData) {
       parsed = JSON.parse(text);
     } catch (_) {}
     const ok = Boolean(res.ok && parsed && parsed.ok === true);
-    return { ok, status: res.status, via: 'apps-script', data: parsed || text.slice(0, 300) };
+    return { ok, status: res.status, data: parsed || text.slice(0, 300) };
   } catch (err) {
     console.warn('[GOOGLE_SHEET_WEBHOOK_ERR]:', err.message);
-    return { ok: false, via: 'apps-script', error: err.message };
+    return { ok: false, error: err.message };
   }
 }
 
