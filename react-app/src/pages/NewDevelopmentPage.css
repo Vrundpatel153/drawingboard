@@ -1,0 +1,723 @@
+.newdev-page {
+  padding-bottom: 56px;
+}
+
+.newdev-page .fv2-container {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.ndev-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fv2-indigo);
+  margin-bottom: 8px;
+}
+
+/* ── HERO ── */
+.ndev-hero {
+  padding-top: 28px;
+}
+
+.ndev-h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--fv2-indigo);
+  margin: 0;
+}
+
+.ndev-hl {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  padding: 0 4px 0 0;
+}
+
+.ndev-hl::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 2px;
+  bottom: 0;
+  background: var(--fv2-green);
+  z-index: -1;
+}
+
+.ndev-lead {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--fv2-indigo);
+  margin: 14px 0 18px;
+}
+
+.ndev-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.ndev-cta-row .fv2-btn-primary,
+.ndev-cta-row .fv2-btn-outline {
+  padding: 9px 20px;
+  font-size: 13.5px;
+  line-height: 1.15;
+  min-height: 36px;
+}
+
+.ndev-hero-media {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #e5e1d5;
+}
+
+.ndev-hero-img {
+  width: 100%;
+  height: 316px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── SHARED SECTION HEADER ── */
+.ndev-section {
+  margin-top: 46px;
+}
+
+.ndev-h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 27px;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  color: var(--fv2-indigo);
+  margin: 0;
+}
+
+.ndev-sec-lead {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--fv2-indigo);
+  margin: 10px 0 22px;
+}
+
+/* ── WHAT WE BUILD ── */
+.ndev-build-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.ndev-build-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--fv2-white);
+  box-shadow: 0 6px 18px rgba(50, 21, 122, 0.08);
+}
+
+.ndev-build-media {
+  position: relative;
+  height: 206px;
+  overflow: hidden;
+  background: #dcd8cc;
+}
+
+.ndev-build-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ndev-build-body {
+  position: relative;
+  margin-top: -18px;
+  background: var(--fv2-white);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding: 20px 22px 22px;
+}
+
+.ndev-build-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--fv2-indigo);
+}
+
+.ndev-build-kicker {
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--fv2-indigo);
+  margin-bottom: 6px;
+}
+
+.ndev-build-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.15;
+  color: var(--fv2-indigo);
+  margin: 0;
+  white-space: pre-line;
+}
+
+.ndev-plus {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--fv2-indigo);
+  flex: 0 0 auto;
+}
+
+.ndev-build-bullets {
+  margin: 14px 0 0;
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--fv2-indigo);
+  border-top: 1px solid rgba(50, 21, 122, 0.16);
+  padding-top: 12px;
+}
+
+/* ── START WITH YOUR GOAL ── */
+.ndev-goal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.ndev-goal-card {
+  min-height: 174px;
+  border: 1px solid var(--fv2-indigo);
+  border-radius: 12px;
+  background: var(--fv2-cream);
+  color: var(--fv2-indigo);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.ndev-goal-card.is-active {
+  background: var(--fv2-indigo);
+  color: var(--fv2-white);
+}
+
+.ndev-goal-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.12;
+  color: inherit;
+}
+
+.ndev-goal-sub {
+  font-size: 12px;
+  line-height: 1.35;
+  color: inherit;
+  opacity: 0.92;
+}
+
+.ndev-goal-result {
+  margin-top: 14px;
+  min-height: 130px;
+  border: 1.25px solid var(--fv2-indigo);
+  border-radius: 14px;
+  background: var(--fv2-green);
+}
+
+.ndev-goal-result.has-content {
+  padding: 18px 20px;
+}
+
+.ndev-goal-rec-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--fv2-indigo);
+  margin-bottom: 6px;
+}
+
+.ndev-goal-rec-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--fv2-indigo);
+  margin-bottom: 4px;
+}
+
+.ndev-goal-rec-desc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fv2-indigo);
+  margin: 0 0 10px;
+}
+
+.ndev-goal-rec-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fv2-indigo);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── WHAT GOES INTO THE BUILD (FOLDER STACK) ── */
+.ndev-folder-stack {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ndev-folder {
+  position: relative;
+  padding: 22px 22px 42px;
+}
+
+.ndev-folder:first-child {
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+.ndev-folder:last-child {
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  padding-bottom: 28px;
+}
+
+.ndev-folder.is-green {
+  background: var(--fv2-green);
+  color: var(--fv2-indigo);
+}
+
+.ndev-folder.is-indigo {
+  background: var(--fv2-indigo);
+  color: var(--fv2-white);
+}
+
+.ndev-folder.is-white {
+  background: var(--fv2-white);
+  color: var(--fv2-indigo);
+}
+
+.ndev-folder.is-lavender {
+  background: var(--fv2-lavender);
+  color: var(--fv2-indigo);
+}
+
+.ndev-folder-tab {
+  position: absolute;
+  top: -23px;
+  right: 40px;
+  width: 66px;
+  height: 24px;
+  z-index: 3;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ndev-folder.is-green .ndev-folder-tab {
+  background: var(--fv2-green);
+  color: var(--fv2-indigo);
+}
+
+.ndev-folder.is-indigo .ndev-folder-tab {
+  background: var(--fv2-indigo);
+  color: var(--fv2-white);
+}
+
+.ndev-folder.is-white .ndev-folder-tab {
+  background: var(--fv2-white);
+  color: var(--fv2-indigo);
+}
+
+.ndev-folder.is-lavender .ndev-folder-tab {
+  background: var(--fv2-lavender);
+  color: var(--fv2-indigo);
+}
+
+.ndev-folder-head {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ndev-folder-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 18.5px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  display: flex;
+  gap: 8px;
+  color: inherit;
+  margin-bottom: 6px;
+}
+
+.ndev-folder-sub {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+  color: inherit;
+  max-width: 280px;
+}
+
+.ndev-folder-drawer {
+  margin-top: 18px;
+  background: var(--fv2-cream);
+  color: var(--fv2-indigo);
+  border: 1px solid var(--fv2-indigo);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.ndev-folder-drawer ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+/* ── OUR PROCESS ── */
+.ndev-process-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.ndev-process-card {
+  min-height: 158px;
+  border-radius: 12px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ndev-process-card.is-indigo {
+  background: var(--fv2-indigo);
+  color: var(--fv2-white);
+}
+
+.ndev-process-card.is-cream {
+  background: var(--fv2-cream);
+  color: var(--fv2-indigo);
+  border: 1px solid var(--fv2-indigo);
+}
+
+.ndev-process-card.is-lavender {
+  background: var(--fv2-lavender);
+  color: var(--fv2-indigo);
+}
+
+.ndev-process-card.is-green {
+  background: var(--fv2-green);
+  color: var(--fv2-indigo);
+  border: 1px solid var(--fv2-indigo);
+}
+
+.ndev-process-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.1;
+  color: inherit;
+  margin: 0;
+}
+
+.ndev-process-desc {
+  font-size: 12px;
+  line-height: 1.38;
+  color: inherit;
+  margin: 0;
+}
+
+/* ── THE TECHNOLOGY ── */
+.ndev-tech-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.ndev-tech-card {
+  position: relative;
+  border: 1px solid var(--fv2-indigo);
+  border-radius: 14px;
+  background: var(--fv2-cream);
+  padding: 28px 22px 26px;
+  overflow: hidden;
+}
+
+.ndev-tech-card.is-corner-tr::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 30px solid var(--fv2-lavender);
+  border-left: 30px solid transparent;
+}
+
+.ndev-tech-card.is-corner-tl::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-top: 30px solid var(--fv2-lavender);
+  border-right: 30px solid transparent;
+}
+
+.ndev-tech-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--fv2-indigo);
+  margin-bottom: 6px;
+}
+
+.ndev-tech-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 18.5px;
+  line-height: 1.15;
+  color: var(--fv2-indigo);
+  margin: 0 0 12px;
+}
+
+.ndev-tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ndev-tech-pills span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fv2-green);
+  color: var(--fv2-indigo);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.ndev-tech-desc {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--fv2-indigo);
+  margin: 0;
+}
+
+/* ── INVESTMENT & SCOPE ── */
+.ndev-proposal-box {
+  margin-top: 26px;
+}
+
+.ndev-strike-heading {
+  position: relative;
+  display: inline-block;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--fv2-indigo);
+  margin-bottom: 8px;
+}
+
+.ndev-strike-heading::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  top: 52%;
+  height: 6px;
+  background: var(--fv2-lavender);
+  opacity: 0.85;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ndev-strike-heading span {
+  position: relative;
+  z-index: 1;
+}
+
+.ndev-proposal-desc {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--fv2-indigo);
+  margin: 0 0 18px;
+}
+
+.ndev-proposal-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--fv2-indigo);
+  text-decoration: none;
+}
+
+.ndev-proposal-cta-text {
+  border-bottom: 2.5px solid var(--fv2-green);
+  padding-bottom: 3px;
+}
+
+/* ── GOOD TO KNOW (FAQs) ── */
+.ndev-faq-section {
+  margin-top: 52px;
+}
+
+.ndev-faq-list {
+  margin-top: 20px;
+  border-top: 1px solid var(--fv2-indigo);
+}
+
+.ndev-faq-item {
+  border-bottom: 1px solid var(--fv2-indigo);
+}
+
+.ndev-faq-q {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 15px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.32;
+  color: var(--fv2-indigo);
+  cursor: pointer;
+}
+
+.ndev-faq-plus {
+  font-size: 17px;
+  font-weight: 400;
+  flex: 0 0 auto;
+}
+
+.ndev-faq-a {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fv2-indigo);
+  margin: 0 0 14px;
+}
+
+/* ── DESKTOP RESPONSIVE (>= 900px) ── */
+@media (min-width: 900px) {
+  .newdev-page .fv2-container {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+
+  .newdev-page {
+    padding-bottom: 84px;
+  }
+
+  .ndev-hero {
+    padding-top: 48px;
+  }
+
+  .ndev-h1 {
+    font-size: 62px;
+  }
+
+  .ndev-lead {
+    font-size: 17px;
+    max-width: 680px;
+  }
+
+  .ndev-hero-img {
+    height: 480px;
+  }
+
+  .ndev-section {
+    margin-top: 76px;
+  }
+
+  .ndev-h2 {
+    font-size: 42px;
+  }
+
+  .ndev-sec-lead {
+    font-size: 16px;
+    max-width: 660px;
+  }
+
+  .ndev-build-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .ndev-goal-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .ndev-folder-sub {
+    max-width: 560px;
+  }
+
+  .ndev-process-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .ndev-tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .ndev-proposal-box {
+    max-width: 640px;
+  }
+}

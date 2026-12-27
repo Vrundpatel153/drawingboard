@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 let globalLenis = null;
+let tickerCallback = null;
 
 export function getLenis() {
   return globalLenis;
@@ -21,12 +22,27 @@ export default function SmoothScroll({ children }) {
   const lenisRef = useRef(null);
 
   useEffect(() => {
-    const isV2Route = location.pathname.startsWith('/new') || location.pathname.startsWith('/pricing') || location.pathname.startsWith('/v2');
+    const isV2Route =
+      location.pathname.startsWith('/new') ||
+      location.pathname.startsWith('/pricing') ||
+      location.pathname.startsWith('/investment') ||
+      location.pathname.startsWith('/v2');
+
+    // Clear any residual mobile menu / modal scroll lock on route change
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
 
     if (isV2Route) {
-      if (globalLenis) {
-        globalLenis.stop();
+      if (tickerCallback) {
+        gsap.ticker.remove(tickerCallback);
+        tickerCallback = null;
       }
+      if (globalLenis) {
+        globalLenis.destroy();
+        globalLenis = null;
+        window.__lenis = null;
+      }
+      document.documentElement.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped', 'lenis-scrolling');
       window.scrollTo(0, 0);
       return;
     }
@@ -49,8 +65,8 @@ export default function SmoothScroll({ children }) {
 
       lenis.on('scroll', ScrollTrigger.update);
 
-      const tickerCallback = (time) => {
-        lenis.raf(time * 1000);
+      tickerCallback = (time) => {
+        if (globalLenis) globalLenis.raf(time * 1000);
       };
 
       gsap.ticker.add(tickerCallback);

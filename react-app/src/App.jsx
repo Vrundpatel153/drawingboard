@@ -22,6 +22,9 @@ import Admin from './pages/Admin';
 import ThankYou from './pages/ThankYou';
 import BrandReadiness from './pages/BrandReadiness';
 import PricingPage from './pages/PricingPage';
+import NewPricingPage from './pages/NewPricingPage';
+import NewDevelopmentPage from './pages/NewDevelopmentPage';
+import NewHospitalityPage from './pages/NewHospitalityPage';
 import NewHomePage from './pages/NewHomePage';
 import NewContactPage from './pages/NewContactPage';
 import NewBrandingPage from './pages/NewBrandingPage';
@@ -176,10 +179,11 @@ export default function App() {
             <Route path="/newservices/packaging" element={<NewPackagingPage />} />
             <Route path="/newservices/packaging-design" element={<NewPackagingPage />} />
 
-            <Route path="/newdevelopment" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
-            <Route path="/newweb-development" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
-            <Route path="/newservices/development" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
-            <Route path="/newservices/web-development" element={<V2PageShell><DevelopmentPage /></V2PageShell>} />
+            <Route path="/newdevelopment" element={<NewDevelopmentPage />} />
+            <Route path="/newweb-development" element={<NewDevelopmentPage />} />
+            <Route path="/newhighcode" element={<NewDevelopmentPage />} />
+            <Route path="/newservices/development" element={<NewDevelopmentPage />} />
+            <Route path="/newservices/web-development" element={<NewDevelopmentPage />} />
 
             <Route path="/newsaasbranding" element={<NewSaaSBrandingPage />} />
             <Route path="/new-saas-branding" element={<NewSaaSBrandingPage />} />
@@ -190,11 +194,12 @@ export default function App() {
             <Route path="/newservices/saas-branding" element={<NewSaaSBrandingPage />} />
             <Route path="/newservices/ui-ux" element={<NewSaaSBrandingPage />} />
 
-            <Route path="/newspatial" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
-            <Route path="/newspatial-branding" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
-            <Route path="/newbrand-environments" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
-            <Route path="/newservices/spatial-branding" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
-            <Route path="/newservices/spatial" element={<V2PageShell><SpatialBrandingPage /></V2PageShell>} />
+            <Route path="/newhospitality" element={<NewHospitalityPage />} />
+            <Route path="/newspatial" element={<NewHospitalityPage />} />
+            <Route path="/newspatial-branding" element={<NewHospitalityPage />} />
+            <Route path="/newbrand-environments" element={<NewHospitalityPage />} />
+            <Route path="/newservices/spatial-branding" element={<NewHospitalityPage />} />
+            <Route path="/newservices/spatial" element={<NewHospitalityPage />} />
 
             <Route path="/newservices/:serviceId" element={<V2PageShell><ServiceDetail /></V2PageShell>} />
             <Route path="/newservice/:serviceId" element={<V2PageShell><ServiceDetail /></V2PageShell>} />
@@ -204,8 +209,8 @@ export default function App() {
             <Route path="/newinsights/:blogId" element={<V2PageShell><BlogDetail /></V2PageShell>} />
             <Route path="/newblog/:blogId" element={<V2PageShell><BlogDetail /></V2PageShell>} />
 
-            <Route path="/newpricing" element={<PricingPage />} />
-            <Route path="/newinvestment" element={<PricingPage />} />
+            <Route path="/newpricing" element={<NewPricingPage />} />
+            <Route path="/newinvestment" element={<NewPricingPage />} />
 
             {/* Venture Partnership routes (Main theme + V2 theme) */}
             <Route path="/venture-partnership" element={<VenturePartnershipPage />} />
