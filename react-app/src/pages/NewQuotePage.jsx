@@ -4,6 +4,7 @@ import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import { LaptopCursorIcon } from '../components/FigmaV2Illustrations';
 import { WHATSAPP_NUMBER } from '../utils/siteConfig';
+import { trackMetaFormSubmission } from '../utils/metaEvents';
 import '../styles/figmaV2Shared.css';
 import './NewQuotePage.css';
 
@@ -179,7 +180,7 @@ export default function NewQuotePage() {
     const timelineLabel = TIMELINES.find((t) => t.value === timeline)?.label || 'Not specified';
 
     try {
-      await fetch('/api/submit-lead', {
+      const res = await fetch('/api/submit-lead', {
         method: 'POST',
         keepalive: true,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -199,11 +200,28 @@ export default function NewQuotePage() {
           'Project Overview': projectDescription.trim(),
           'Source Page': '/newquote',
         }),
-      }).catch(() => {});
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success !== false) {
+        trackMetaFormSubmission({
+          name: fullName.trim(),
+          email: email.trim(),
+          phone: `${waCode} ${waNumber.trim()}`,
+          company: brandOrWebsite.trim(),
+          services: serviceLabels.join(', '),
+          budget: budgetLabel,
+          timeline: timelineLabel,
+          source: '/newquote',
+        });
+        setSubmitted(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        setErrors({ submit: data.error || 'Could not send enquiry right now. Please try again shortly.' });
+      }
+    } catch {
+      setErrors({ submit: 'Network error while sending. Please try again or reach us via WhatsApp.' });
     } finally {
       setSubmitting(false);
-      setSubmitted(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -583,6 +601,7 @@ export default function NewQuotePage() {
                     <span>{submitting ? 'Sending...' : 'Send Enquiry'}</span>
                     <span aria-hidden="true">→</span>
                   </button>
+                  {errors.submit && <span className="newquote-error">{errors.submit}</span>}
                 </form>
               )}
             </section>

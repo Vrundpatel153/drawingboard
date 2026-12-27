@@ -22,21 +22,34 @@ const STAGES = [
   'Launching in the next 3 months',
   'Existing brand looking to rebrand / scale',
   'Established business needing new digital product',
+  'Still exploring',
 ];
 
 const BUDGET_RANGES = [
-  '₹1,15,000 – ₹3,50,000 ($1,250 – $3,650)',
+  'Under ₹1,15,000 (Under $1,200)',
+  '₹1,15,000 – ₹3,50,000 ($1,200 – $3,650)',
   '₹3,50,000 – ₹4,75,000 ($3,650 – $4,960)',
-  '₹4,75,000 – ₹7,00,000 ($4,960 – $7,500)',
-  '₹7,00,000+ ($7,500+) / Connected Sprint',
+  '₹4,75,000 – ₹7,00,000 ($4,960 – $7,325)',
+  '₹7,00,000 – ₹10,00,000 ($7,325 – $10,500)',
+  '₹10,00,000+ ($10,500+) / Connected Sprint',
+  'Monthly marketing engagement',
   'I need guidance on scope',
 ];
 
 const TIMELINES = [
-  'As soon as possible',
+  'Immediately / As soon as possible',
   'Within a month',
-  'In 1 - 3 months',
+  'In 1–3 months',
+  'More than 3 months from now',
   'Exploring for now',
+  'Flexible',
+];
+
+const CONNECT_METHODS = [
+  'Email',
+  'Video call',
+  'Phone call',
+  'WhatsApp',
 ];
 
 const AFTER_REACH_STEPS = [
@@ -130,17 +143,23 @@ export default function NewContactPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (
-      !formData.name.trim() ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim()) ||
-      !formData.company.trim() ||
-      !formData.role.trim() ||
-      !formData.stage ||
-      !formData.budget ||
-      !formData.timeline ||
-      !formData.brief.trim() ||
-      !formData.agreed
-    ) {
+    const missingTarget =
+      (!formData.name.trim() && 'ncon-name') ||
+      (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim()) && 'ncon-email') ||
+      (!formData.company.trim() && 'ncon-company') ||
+      (!formData.role.trim() && 'ncon-role') ||
+      (!formData.stage && 'ncon-stage') ||
+      (!formData.budget && 'ncon-budget') ||
+      (!formData.timeline && 'ncon-timeline') ||
+      (!formData.brief.trim() && 'ncon-brief') ||
+      null;
+
+    if (missingTarget || !formData.agreed) {
+      if (missingTarget) {
+        const el = document.getElementById(missingTarget);
+        el?.focus();
+        el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
       setStatus({ type: 'error', msg: 'Please complete all required fields (*) and accept the contact agreement.' });
       return;
     }
@@ -174,9 +193,15 @@ export default function NewContactPage() {
           'Client Name': formData.name.trim(),
           'Email Address': formData.email.trim(),
           'Brand Name or Website': formData.company.trim(),
+          'Your Role': formData.role.trim(),
+          'Current Stage': formData.stage,
           'Services Requested': servicesJoined,
           'Approximate Budget': formData.budget,
           'Target Timeline': formData.timeline,
+          'Preferred Way to Connect': formData.preferredConnect || 'Not specified',
+          'Website / Social Link': formData.website.trim() || 'Not provided',
+          'Reference / Inspiration Link': formData.referenceLink.trim() || 'Not provided',
+          'Attached File Reference': formData.fileName || 'None',
           'Project Overview': compiledMessage,
           'Source Page': '/newcontact',
         }),
@@ -459,14 +484,19 @@ export default function NewContactPage() {
                   <label className="ncon-label" htmlFor="ncon-connect">
                     Preferred way to connect
                   </label>
-                  <input
+                  <select
                     id="ncon-connect"
-                    type="text"
-                    className="ncon-input"
-                    placeholder="Email / Video call / Phone call"
+                    className={`ncon-input ncon-select ${!formData.preferredConnect ? 'is-placeholder' : ''}`}
                     value={formData.preferredConnect}
                     onChange={(e) => setFormData({ ...formData, preferredConnect: e.target.value })}
-                  />
+                  >
+                    <option value="">Email / Video call / Phone call</option>
+                    {CONNECT_METHODS.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
