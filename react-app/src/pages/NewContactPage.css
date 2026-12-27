@@ -74,12 +74,13 @@
 }
 
 .ncon-step-num {
-  font-family: 'Big Shoulders Display', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
-  font-size: 28px;
+  font-size: 22px;
   line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--fv2-indigo);
-  min-width: 26px;
+  min-width: 30px;
 }
 
 .ncon-step-label {
@@ -343,18 +344,19 @@
 
 .ncon-reach-item {
   position: relative;
-  padding-top: 32px;
-  padding-left: 16px;
+  padding-top: 22px;
+  padding-left: 14px;
 }
 
 .ncon-reach-num {
   position: absolute;
   top: 0;
   left: 0;
-  font-family: 'Big Shoulders Display', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
-  font-size: 42px;
+  font-size: 30px;
   line-height: 0.92;
+  letter-spacing: -0.02em;
   color: var(--fv2-indigo);
   z-index: 1;
 }
