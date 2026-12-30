@@ -6,7 +6,7 @@ const DESKTOP_LINKS = [
   { to: '/newwork', label: 'Work' },
   { to: '/newservices', label: 'Services' },
   { to: '/newbranding', label: 'Identity' },
-  { to: '/v2venture-partnership', label: 'Venture' },
+  { to: '/newventure-partnership', label: 'Venture' },
   { to: '/newpricing', label: 'Pricing' },
   { to: '/newcontact', label: 'Contact' }
 ];
@@ -20,8 +20,9 @@ const DRAWER_LINKS = [
   { to: '/newsprint', label: 'Brand Sprint' },
   { to: '/newsaas', label: 'SaaS & UI/UX' },
   { to: '/newdevelopment', label: 'Website & High-Code' },
-  { to: '/newhospitality', label: 'Hospitality & Spatial' },
-  { to: '/v2venture-partnership', label: 'Venture Partnerships' },
+  { to: '/newspatial', label: 'Spatial Branding' },
+  { to: '/newhospitality', label: 'Hospitality Branding' },
+  { to: '/newventure-partnership', label: 'Venture Partnerships' },
   { to: '/newpricing', label: 'Pricing' },
   { to: '/newstudio', label: 'Studio' },
   { to: '/newinsights', label: 'Insights' },

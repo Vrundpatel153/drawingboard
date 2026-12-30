@@ -50,3 +50,6 @@ export const HospBookIcon = figmaPngIcon('hosp_book.png');
 export const HospArriveIcon = figmaPngIcon('hosp_arrive.png');
 export const HospExperienceIcon = figmaPngIcon('hosp_experience.png');
 export const HospRememberIcon = figmaPngIcon('hosp_remember.png');
+export const VpSignalIcon = figmaPngIcon('vp_signal.png');
+export const VpSystemIcon = figmaPngIcon('vp_system.png');
+export const VpScaleIcon = figmaPngIcon('vp_scale.png');

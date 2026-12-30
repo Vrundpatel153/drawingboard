@@ -34,6 +34,8 @@ import NewQuotePage from './pages/NewQuotePage';
 import NewServicesPage from './pages/NewServicesPage';
 import NewStudioPage from './pages/NewStudioPage';
 import NewPackagingPage from './pages/NewPackagingPage';
+import NewVenturePage from './pages/NewVenturePage';
+import NewSpatialPage from './pages/NewSpatialPage';
 import VenturePartnershipPage from './pages/VenturePartnershipPage';
 import V2VenturePartnershipPage from './pages/V2VenturePartnershipPage';
 import V2PageShell from './components/V2PageShell';
@@ -195,11 +197,11 @@ export default function App() {
             <Route path="/newservices/ui-ux" element={<NewSaaSBrandingPage />} />
 
             <Route path="/newhospitality" element={<NewHospitalityPage />} />
-            <Route path="/newspatial" element={<NewHospitalityPage />} />
-            <Route path="/newspatial-branding" element={<NewHospitalityPage />} />
-            <Route path="/newbrand-environments" element={<NewHospitalityPage />} />
-            <Route path="/newservices/spatial-branding" element={<NewHospitalityPage />} />
-            <Route path="/newservices/spatial" element={<NewHospitalityPage />} />
+            <Route path="/newspatial" element={<NewSpatialPage />} />
+            <Route path="/newspatial-branding" element={<NewSpatialPage />} />
+            <Route path="/newbrand-environments" element={<NewSpatialPage />} />
+            <Route path="/newservices/spatial-branding" element={<NewSpatialPage />} />
+            <Route path="/newservices/spatial" element={<NewSpatialPage />} />
 
             <Route path="/newservices/:serviceId" element={<V2PageShell><ServiceDetail /></V2PageShell>} />
             <Route path="/newservice/:serviceId" element={<V2PageShell><ServiceDetail /></V2PageShell>} />
@@ -216,7 +218,7 @@ export default function App() {
             <Route path="/venture-partnership" element={<VenturePartnershipPage />} />
             <Route path="/venture-partnerships" element={<VenturePartnershipPage />} />
             <Route path="/v2venture-partnership" element={<V2VenturePartnershipPage />} />
-            <Route path="/newventure-partnership" element={<V2VenturePartnershipPage />} />
+            <Route path="/newventure-partnership" element={<NewVenturePage />} />
 
             <Route path="/newcontact" element={<NewContactPage />} />
             <Route path="/newcontact.html" element={<NewContactPage />} />

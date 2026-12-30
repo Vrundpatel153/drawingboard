@@ -1,0 +1,359 @@
+.newspatial-page {
+  padding-bottom: 0;
+}
+
+.newspatial-page > main {
+  padding-bottom: 56px;
+}
+
+.newspatial-page .fv2-container {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.nsp-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fv2-indigo);
+  margin-bottom: 10px;
+}
+
+/* ── HERO ── */
+.nsp-hero {
+  padding-top: 28px;
+}
+
+.nsp-h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--fv2-indigo);
+  margin: 0 0 14px;
+}
+
+.nsp-lead {
+  font-size: 14.2px;
+  line-height: 1.45;
+  color: var(--fv2-indigo);
+  margin: 0 0 22px;
+  max-width: 580px;
+}
+
+.nsp-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.nsp-cta-row .fv2-btn-primary,
+.nsp-cta-row .fv2-btn-outline {
+  height: 38px;
+  padding: 0 20px;
+  font-size: 13.5px;
+}
+
+.nsp-hero-media {
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.nsp-hero-img {
+  width: 100%;
+  height: 366px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── SECTIONS ── */
+.nsp-section {
+  margin-top: 46px;
+}
+
+.nsp-h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 27px;
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  color: var(--fv2-indigo);
+  margin: 0 0 10px;
+}
+
+.nsp-sec-lead {
+  font-size: 13.8px;
+  line-height: 1.45;
+  color: var(--fv2-indigo);
+  margin: 0 0 20px;
+  max-width: 600px;
+}
+
+/* ── WHERE WE WORK ── */
+.nsp-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nsp-work-card {
+  min-height: 150px;
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.nsp-work-card.is-indigo {
+  background: var(--fv2-indigo);
+  color: var(--fv2-white);
+}
+
+.nsp-work-card.is-cream {
+  background: var(--fv2-cream);
+  color: var(--fv2-indigo);
+  border: 1.25px solid var(--fv2-indigo);
+}
+
+.nsp-work-card.is-lavender {
+  background: var(--fv2-lavender);
+  color: var(--fv2-indigo);
+}
+
+.nsp-work-card.is-green {
+  background: var(--fv2-green);
+  color: var(--fv2-indigo);
+}
+
+.nsp-work-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  color: inherit;
+}
+
+.nsp-work-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 18.5px;
+  line-height: 1.1;
+  white-space: pre-line;
+  margin: 0;
+  color: inherit;
+}
+
+.nsp-work-sub {
+  font-size: 12px;
+  line-height: 1.3;
+  color: inherit;
+  opacity: 0.92;
+}
+
+/* ── FIVE DIMENSIONS ── */
+.nsp-dims-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nsp-dim-card {
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.nsp-dim-card.is-cream {
+  background: var(--fv2-cream);
+  color: var(--fv2-indigo);
+  border: 1.25px solid var(--fv2-indigo);
+}
+
+.nsp-dim-card.is-lavender {
+  background: var(--fv2-lavender);
+  color: var(--fv2-indigo);
+}
+
+.nsp-dim-card.is-green {
+  background: var(--fv2-green);
+  color: var(--fv2-indigo);
+}
+
+.nsp-dim-card.is-indigo {
+  background: var(--fv2-indigo);
+  color: var(--fv2-white);
+}
+
+.nsp-dim-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 18.5px;
+  line-height: 1.15;
+  margin: 0 0 6px;
+  color: inherit;
+}
+
+.nsp-dim-desc {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+  color: inherit;
+}
+
+/* ── SELECTED SPACES ── */
+.nsp-spaces-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.nsp-space-figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.nsp-space-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── OUR PROCESS ── */
+.nsp-process-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.nsp-process-item {
+  position: relative;
+  padding-top: 24px;
+  padding-left: 16px;
+}
+
+.nsp-process-num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--fv2-indigo);
+  z-index: 1;
+}
+
+.nsp-process-card {
+  position: relative;
+  z-index: 2;
+  border: 1.25px solid var(--fv2-indigo);
+  border-radius: 14px;
+  padding: 20px 22px 22px;
+}
+
+.nsp-process-card.is-green {
+  background: var(--fv2-green);
+  color: var(--fv2-indigo);
+}
+
+.nsp-process-card.is-lavender {
+  background: var(--fv2-lavender);
+  color: var(--fv2-indigo);
+}
+
+.nsp-process-card.is-cream {
+  background: var(--fv2-cream);
+  color: var(--fv2-indigo);
+}
+
+.nsp-process-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.12;
+  margin: 0 0 8px;
+  white-space: pre-line;
+  color: var(--fv2-indigo);
+}
+
+.nsp-process-desc {
+  font-size: 13px;
+  line-height: 1.44;
+  margin: 0;
+  color: var(--fv2-indigo);
+}
+
+/* ── DESKTOP >= 900PX ── */
+@media (min-width: 900px) {
+  .newspatial-page .fv2-container {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+
+  .newspatial-page > main {
+    padding-bottom: 84px;
+  }
+
+  .nsp-hero {
+    padding-top: 52px;
+  }
+
+  .nsp-h1 {
+    font-size: 56px;
+  }
+
+  .nsp-lead {
+    font-size: 16.5px;
+    max-width: 640px;
+  }
+
+  .nsp-hero-img {
+    height: 480px;
+  }
+
+  .nsp-section {
+    margin-top: 72px;
+  }
+
+  .nsp-h2 {
+    font-size: 40px;
+  }
+
+  .nsp-sec-lead {
+    font-size: 15.5px;
+    max-width: 640px;
+  }
+
+  .nsp-work-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .nsp-dims-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .nsp-spaces-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .nsp-space-img {
+    height: 460px;
+  }
+
+  .nsp-process-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
