@@ -53,3 +53,5 @@ export const HospRememberIcon = figmaPngIcon('hosp_remember.png');
 export const VpSignalIcon = figmaPngIcon('vp_signal.png');
 export const VpSystemIcon = figmaPngIcon('vp_system.png');
 export const VpScaleIcon = figmaPngIcon('vp_scale.png');
+export const ThankYouMailIcon = figmaPngIcon('thank_you_mail.png');
+export const ErrorWindowIcon = figmaPngIcon('error_404_window.png');

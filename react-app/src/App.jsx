@@ -36,6 +36,8 @@ import NewStudioPage from './pages/NewStudioPage';
 import NewPackagingPage from './pages/NewPackagingPage';
 import NewVenturePage from './pages/NewVenturePage';
 import NewSpatialPage from './pages/NewSpatialPage';
+import NewThankYouPage from './pages/NewThankYouPage';
+import NewErrorPage from './pages/NewErrorPage';
 import VenturePartnershipPage from './pages/VenturePartnershipPage';
 import V2VenturePartnershipPage from './pages/V2VenturePartnershipPage';
 import V2PageShell from './components/V2PageShell';
@@ -228,7 +230,9 @@ export default function App() {
             <Route path="/newbrand-readiness" element={<NewQuotePage />} />
             <Route path="/newget-quote" element={<NewQuotePage />} />
 
-            <Route path="/newthank-you" element={<V2PageShell><ThankYou /></V2PageShell>} />
+            <Route path="/newthank-you" element={<NewThankYouPage />} />
+            <Route path="/newerror" element={<NewErrorPage />} />
+            <Route path="/new404" element={<NewErrorPage />} />
             <Route path="/newprivacy" element={<V2PageShell><PrivacyPolicy /></V2PageShell>} />
             <Route path="/newprivacy-policy" element={<V2PageShell><PrivacyPolicy /></V2PageShell>} />
             <Route path="/newterms" element={<V2PageShell><TermsOfService /></V2PageShell>} />
@@ -236,7 +240,7 @@ export default function App() {
             <Route path="/newterms-and-conditions" element={<V2PageShell><TermsOfService /></V2PageShell>} />
             <Route path="/newlegal/:legalId" element={<V2PageShell><LegalDetail /></V2PageShell>} />
 
-            <Route path="/new/*" element={<Navigate to="/newhome" replace />} />
+            <Route path="/new/*" element={<NewErrorPage />} />
 
             {/* Brand Readiness & Instant Quote routes */}
             <Route path="/brand-readiness" element={<BrandReadiness />} />

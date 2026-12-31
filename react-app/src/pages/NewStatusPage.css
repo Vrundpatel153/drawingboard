@@ -1,0 +1,144 @@
+.newstatus-page {
+  padding-bottom: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nst-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px 72px;
+}
+
+.nst-card {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.nst-hero-wrap {
+  position: relative;
+  display: inline-block;
+  padding: 24px 28px 6px;
+  margin-bottom: 10px;
+}
+
+.nst-hero-wrap.is-error {
+  padding: 26px 12px 4px;
+}
+
+.nst-h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--fv2-indigo);
+  margin: 0;
+}
+
+.nst-pill {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--fv2-indigo);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.nst-pill.is-lime {
+  background: var(--fv2-green);
+}
+
+.nst-pill.is-lavender {
+  background: var(--fv2-lavender);
+}
+
+.nst-pill.is-top-left {
+  top: 2px;
+  left: -4px;
+  transform: rotate(-8deg);
+}
+
+.nst-pill.is-bot-right {
+  bottom: 10px;
+  right: -12px;
+  transform: rotate(15deg);
+}
+
+.nst-pill.is-oops {
+  top: 0;
+  left: 10px;
+  padding: 7px 20px;
+  transform: rotate(-8deg);
+}
+
+.nst-desc {
+  font-size: 14.5px;
+  line-height: 1.44;
+  color: var(--fv2-indigo);
+  margin: 0 0 28px;
+  max-width: 310px;
+}
+
+.nst-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 34px;
+}
+
+.nst-icon-mail {
+  width: 162px;
+  height: auto;
+}
+
+.nst-icon-error {
+  width: 178px;
+  height: auto;
+}
+
+.nst-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nst-btn {
+  width: 100%;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 13.5px;
+}
+
+@media (min-width: 900px) {
+  .nst-main {
+    padding: 72px 36px 96px;
+  }
+
+  .nst-card {
+    max-width: 520px;
+  }
+
+  .nst-h1 {
+    font-size: 68px;
+  }
+
+  .nst-desc {
+    font-size: 16px;
+    max-width: 380px;
+  }
+}
