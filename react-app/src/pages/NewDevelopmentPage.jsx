@@ -289,9 +289,9 @@ export default function NewDevelopmentPage() {
             <Link to="/newquote?service=website-shopify" className="fv2-btn-primary">
               Get a quote <span aria-hidden="true">↗</span>
             </Link>
-            <a href="#what-we-build" className="fv2-btn-outline">
-              Explore our work <span aria-hidden="true">↓</span>
-            </a>
+            <Link to="/newwork?filter=web" className="fv2-btn-outline">
+              Explore live builds <span aria-hidden="true">↗</span>
+            </Link>
           </div>
 
           <div className="ndev-hero-media">

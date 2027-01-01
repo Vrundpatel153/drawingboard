@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { WHATSAPP_URL } from '../utils/siteConfig';
 import './EditorialFooter.css';
 
 export default function EditorialFooter() {
@@ -62,6 +63,7 @@ export default function EditorialFooter() {
               <li><Link to={to('/pricing', '/newpricing')}>Services &amp; pricing</Link></li>
               <li><Link to={to('/brand-readiness', '/newquote')}>Brand Readiness</Link></li>
               <li><Link to={to('/contact', '/newcontact')}>Contact us</Link></li>
+              <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp us ↗</a></li>
             </ul>
           </nav>
         </div>
