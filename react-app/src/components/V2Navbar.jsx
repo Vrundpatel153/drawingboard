@@ -19,7 +19,7 @@ const DRAWER_LINKS = [
   { to: '/newpackaging', label: 'Packaging Design' },
   { to: '/newsprint', label: 'Brand Sprint' },
   { to: '/newsaas', label: 'SaaS & UI/UX' },
-  { to: '/newdevelopment', label: 'Website & High-Code' },
+  { to: '/newdevelopment', label: 'Website & App Development' },
   { to: '/newspatial', label: 'Spatial Branding' },
   { to: '/newhospitality', label: 'Hospitality Branding' },
   { to: '/newventure-partnership', label: 'Venture Partnerships' },

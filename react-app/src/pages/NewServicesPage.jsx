@@ -28,7 +28,7 @@ const SPECS_ITEMS = [
     iconSrc: '/figma-v2/icons/spec_saas.png',
   },
   {
-    name: 'High-Code Website & App Development',
+    name: 'Website & App Development',
     prices: { INR: 'From ₹1,43,145', USD: 'From $1,500', GBP: 'From £1,120' },
     iconSrc: '/figma-v2/icons/spec_web.png',
   },
@@ -155,8 +155,8 @@ const MORE_SERVICES = [
   },
   {
     title: 'Website & App Development',
-    desc: 'High-code website and app development that performs seamlessly.',
-    linkTo: '/newsaas',
+    desc: 'Custom website and app development that performs seamlessly.',
+    linkTo: '/newdevelopment',
     variant: 'is-lavender',
     Icon: LaptopCursorIcon,
   },

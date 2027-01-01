@@ -38,6 +38,7 @@ import NewVenturePage from './pages/NewVenturePage';
 import NewSpatialPage from './pages/NewSpatialPage';
 import NewThankYouPage from './pages/NewThankYouPage';
 import NewErrorPage from './pages/NewErrorPage';
+import NewWorkPage from './pages/NewWorkPage';
 import VenturePartnershipPage from './pages/VenturePartnershipPage';
 import V2VenturePartnershipPage from './pages/V2VenturePartnershipPage';
 import V2PageShell from './components/V2PageShell';
@@ -156,8 +157,8 @@ export default function App() {
             <Route path="/newabout" element={<NewStudioPage />} />
             <Route path="/newstudio/*" element={<NewStudioPage />} />
 
-            <Route path="/newwork" element={<V2PageShell><Work /></V2PageShell>} />
-            <Route path="/newworks" element={<V2PageShell><Work /></V2PageShell>} />
+            <Route path="/newwork" element={<NewWorkPage />} />
+            <Route path="/newworks" element={<NewWorkPage />} />
             <Route path="/newwork/:projectId" element={<V2PageShell><WorkDetail /></V2PageShell>} />
             <Route path="/newworks/:projectId" element={<V2PageShell><WorkDetail /></V2PageShell>} />
 

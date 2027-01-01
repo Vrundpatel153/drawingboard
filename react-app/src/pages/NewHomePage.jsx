@@ -4,6 +4,7 @@ import useSEO from '../hooks/useSEO';
 import { WHATSAPP_NUMBER } from '../utils/siteConfig';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
+import { clientTestimonials } from '../data/clientTestimonials';
 import './NewHomePage.css';
 
 const WORDS = ['brands', 'packaging', 'websites', 'launches'];
@@ -157,10 +158,39 @@ const STORY_DATA = [
   },
   {
     stage: 3,
-    word: 'LAUNCH.',
+    word: 'SHIP.',
     label: '04 / Delivery',
     title: 'Built for the real world.',
     desc: '100% production-ready vector assets, prepress coordination, comprehensive digital brand guidelines book, and deployment with zero junior handoffs.'
+  }
+];
+
+const HOME_FOUNDER_IDS = ['fahmi-rootly', 'sai-ghare', 'ashish-sharma', 'rajiv-sangoi'];
+
+const HOME_VIDEO_TESTIMONIALS = [
+  {
+    id: 'rashika',
+    name: 'Rashika Jain',
+    role: 'CEO, Northbyte',
+    embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0001_d7jsfz&autoplay=1'
+  },
+  {
+    id: 'jagriti',
+    name: 'Jagriti Bansal',
+    role: "Owner, Shiba's Bar & kitchen",
+    embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0000_anm7wf&autoplay=1'
+  },
+  {
+    id: 'priya',
+    name: 'Priya Sharma',
+    role: 'Founder, Lumen Fine Jewellery',
+    embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0003_kca11r&autoplay=1'
+  },
+  {
+    id: 'sarah',
+    name: 'Sarah Halder',
+    role: 'Product Lead, Sonar Platform',
+    embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0002_xy7yox&autoplay=1'
   }
 ];
 
@@ -259,6 +289,7 @@ export default function NewHomePage() {
   const [storyStage, setStoryStage] = useState(0);
   const [penOffset, setPenOffset] = useState(0);
   const [activeModalCase, setActiveModalCase] = useState(null);
+  const [activeVideoId, setActiveVideoId] = useState(null);
 
   // Brief Form State
   const [briefData, setBriefData] = useState({
@@ -673,6 +704,79 @@ export default function NewHomePage() {
         </div>
       </section>
 
+      {/* Client Social Proof & Founder Stories (Figma iPhone 16 - 1) */}
+      <section className="nhp-social-section" aria-label="Client stories and testimonials">
+        <div className="wrap">
+          <div className="nhp-social-eyebrow mono">OUR CLIENTS / SOCIAL PROOF</div>
+          <h2 className="nhp-social-title">
+            Real results.
+            <br />
+            Real client stories.
+          </h2>
+
+          <div className="nhp-social-subhead mono">REAL FOUNDER STORIES &amp; TESTIMONIALS</div>
+          <div className="nhp-social-track">
+            {HOME_FOUNDER_IDS.map((id) => {
+              const t = clientTestimonials.find((item) => item.id === id);
+              if (!t) return null;
+              return (
+                <article key={t.id} className="nhp-founder-card">
+                  <img
+                    src={t.image}
+                    alt={`${t.name} — ${t.role}`}
+                    className="nhp-founder-img"
+                    loading="lazy"
+                  />
+                  <div className="nhp-founder-top">
+                    <div className="nhp-founder-name">{t.name}</div>
+                    <div className="nhp-founder-role">{t.role}</div>
+                  </div>
+                  <div className="nhp-founder-quote-box">
+                    <div className="nhp-founder-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p className="nhp-founder-quote">“{t.quote}”</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="nhp-social-subhead mono" style={{ marginTop: 28 }}>CLIENT VIDEO TESTIMONIALS</div>
+          <div className="nhp-social-track">
+            {HOME_VIDEO_TESTIMONIALS.map((vid) => {
+              const isPlaying = activeVideoId === vid.id;
+              return (
+                <div key={vid.id} className="nhp-video-card">
+                  {isPlaying ? (
+                    <iframe
+                      src={vid.embedUrl}
+                      title={`${vid.name} testimonial video`}
+                      allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                      allowFullScreen
+                      className="nhp-video-iframe"
+                    />
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        className="nhp-video-play"
+                        aria-label={`Play video testimonial from ${vid.name}`}
+                        onClick={() => setActiveVideoId(vid.id)}
+                      >
+                        <span className="nhp-video-triangle" aria-hidden="true">▶</span>
+                      </button>
+                      <div className="nhp-video-foot">
+                        <div className="nhp-video-name">{vid.name}</div>
+                        <div className="nhp-video-role">{vid.role}</div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* FAQ & Brief Builder */}
       <section className="faq-section" id="contact">
         <div className="wrap faq-grid">
@@ -726,7 +830,7 @@ export default function NewHomePage() {
                 >
                   <option value="Brand identity">Brand Strategy &amp; Identity</option>
                   <option value="Packaging design">Structural Packaging Design</option>
-                  <option value="Web development">High-Code Web Development</option>
+                  <option value="Web development">Website &amp; App Development</option>
                   <option value="Brand-to-Market Suite">Brand-to-Market (Brand + Packaging + Web)</option>
                   <option value="SaaS branding">SaaS Branding &amp; UI/UX</option>
                   <option value="Spatial branding">Spatial &amp; Retail Environments</option>
