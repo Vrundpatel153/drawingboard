@@ -278,7 +278,7 @@ export default function NewWorkPage() {
                     src={proj.coverImage}
                     alt={title}
                     className="nw-card-img"
-                    loading={idx < 4 ? 'eager' : 'lazy'}
+                    loading={idx < 6 ? 'eager' : 'lazy'}
                   />
                 </div>
                 <h2 className="nw-card-title">{title}</h2>
