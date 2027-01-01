@@ -259,7 +259,7 @@ export default function NewPackagingPage() {
                 Get a quote <span aria-hidden="true">↗</span>
               </Link>
               <a href="#pkg-formats" className="fv2-btn-outline">
-                Expore our work <span aria-hidden="true">↓</span>
+                Explore our work <span aria-hidden="true">↓</span>
               </a>
             </div>
           </section>

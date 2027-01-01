@@ -38,7 +38,7 @@ const SPECS_ITEMS = [
     iconSrc: '/figma-v2/icons/spec_pkg.png',
   },
   {
-    name: 'Statial Branding & Brand Environments',
+    name: 'Spatial Branding & Brand Environments',
     prices: { INR: 'From ₹5,45,000', USD: 'From $6,500', GBP: 'From £4,850' },
     iconSrc: '/figma-v2/icons/spec_spatial.png',
   },

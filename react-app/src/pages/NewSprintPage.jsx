@@ -4,7 +4,7 @@ import useSEO from '../hooks/useSEO';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import { CONTACT_EMAIL, WHATSAPP_URL } from '../utils/siteConfig';
-import './NewBrandingPage.css';
+import './NewHomePage.css';
 
 const TRUSTED_BRANDS_TEXT = [
   'Millet Matters',
@@ -184,12 +184,12 @@ export default function NewSprintPage() {
   };
 
   return (
-    <div className="newbranding-root">
+    <div className="newhome-root">
       {/* Consistent V2 Navbar */}
       <V2Navbar />
 
       {/* Hero */}
-      <header className="hero">
+      <section className="hero">
         <div className="wrap">
           <div className="hero-grid">
             <div>
@@ -209,7 +209,7 @@ export default function NewSprintPage() {
             </div>
           </div>
         </div>
-      </header>
+      </section>
 
       {/* Marquee */}
       <div className="mq" aria-hidden="true">

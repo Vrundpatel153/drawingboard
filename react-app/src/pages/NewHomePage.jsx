@@ -4,6 +4,7 @@ import useSEO from '../hooks/useSEO';
 import { WHATSAPP_NUMBER } from '../utils/siteConfig';
 import { trackMetaFormSubmission } from '../utils/metaEvents';
 import V2Navbar from '../components/V2Navbar';
+import V2Select from '../components/V2Select';
 import EditorialFooter from '../components/EditorialFooter';
 import { clientTestimonials } from '../data/clientTestimonials';
 import './NewHomePage.css';
@@ -173,26 +174,47 @@ const HOME_VIDEO_TESTIMONIALS = [
     id: 'rashika',
     name: 'Rashika Jain',
     role: 'CEO, Northbyte',
+    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0001_d7jsfz.jpg',
     embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0001_d7jsfz&autoplay=1'
   },
   {
     id: 'jagriti',
     name: 'Jagriti Bansal',
     role: "Owner, Shiba's Bar & kitchen",
+    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0000_anm7wf.jpg',
     embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0000_anm7wf&autoplay=1'
   },
   {
     id: 'priya',
     name: 'Priya Sharma',
     role: 'Founder, Lumen Fine Jewellery',
+    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0003_kca11r.jpg',
     embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0003_kca11r&autoplay=1'
   },
   {
     id: 'sarah',
     name: 'Sarah Halder',
     role: 'Product Lead, Sonar Platform',
+    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0002_xy7yox.jpg',
     embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0002_xy7yox&autoplay=1'
   }
+];
+
+const SERVICE_SELECT_OPTIONS = [
+  { value: 'Brand identity', label: 'Brand Strategy & Identity' },
+  { value: 'Packaging design', label: 'Structural Packaging Design' },
+  { value: 'Web development', label: 'Website & App Development' },
+  { value: 'Brand-to-Market Suite', label: 'Brand-to-Market (Brand + Packaging + Web)' },
+  { value: 'SaaS branding', label: 'SaaS Branding & UI/UX' },
+  { value: 'Spatial branding', label: 'Spatial & Retail Environments' }
+];
+
+const BUDGET_SELECT_OPTIONS = [
+  { value: '₹2–4 lakh', label: '₹2–4 lakh' },
+  { value: '₹4–7 lakh', label: '₹4–7 lakh' },
+  { value: '₹7–10 lakh', label: '₹7–10 lakh' },
+  { value: '₹10 lakh+', label: '₹10 lakh+' },
+  { value: 'International / USD', label: 'International / Custom Quote' }
 ];
 
 const SERVICES_LIST = [
@@ -401,49 +423,75 @@ export default function NewHomePage() {
       <V2Navbar />
 
       {/* Hero Section */}
-      <header className="hero">
+      <section className="hero">
         <div className="wrap">
-          {/* Rotating Stamp from Immersive V17 */}
-          <div className="stamp" aria-hidden="true">
-            THINK.<br />MAKE.<br />MATTER. ✳
-          </div>
+          <div className="hero-layout">
+            <div className="hero-main">
+              <p className="mono hero-eyebrow">
+                Independent brand, packaging &amp; web studio · India → everywhere
+              </p>
 
-          <p className="mono hero-eyebrow">
-            Independent brand, packaging &amp; web studio · India → everywhere
-          </p>
+              <h1 className="d">
+                Draw first.
+                <span className="l2">
+                  <span className="hl">Argue</span> <span className="blue">later.</span>
+                </span>
+              </h1>
 
-          <h1 className="d">
-            Draw first.
-            <span className="l2">
-              <span className="hl">Argue</span> <span className="blue">later.</span>
-            </span>
-          </h1>
+              <div className="hero-stickers">
+                <span>Independent studio</span>
+                <span>Strategy &amp; design</span>
+                <span>Made to matter</span>
+              </div>
 
-          <div className="hero-stickers">
-            <span>Independent studio</span>
-            <span>Strategy &amp; design</span>
-            <span>Made to matter</span>
-          </div>
+              <div className="row">
+                <p>
+                  We design <span id="w">{WORDS[wordIdx]}</span> people choose before they compare.
+                  Identity, packaging and web from one senior team, one system, one transparent investment.
+                </p>
+                <div className="hero-ctas">
+                  <Link className="btn" to="/newquote">
+                    Get a quote ↗
+                  </Link>
+                  <Link className="btn y" to="/newpricing">
+                    Explore our pricing ↓
+                  </Link>
+                  <a className="btn outline" href="#work">
+                    See the work
+                  </a>
+                </div>
+              </div>
+            </div>
 
-          <div className="row">
-            <p>
-              We design <span id="w">{WORDS[wordIdx]}</span> people choose before they compare.
-              Identity, packaging and web from one senior team, one system, one transparent investment.
-            </p>
-            <div className="hero-ctas">
-              <Link className="btn" to="/newquote">
-                Get a quote ↗
+            <div className="hero-desktop-showcase" aria-label="Featured studio highlights">
+              <div className="stamp" aria-hidden="true">
+                THINK.<br />MAKE.<br />MATTER. ✳
+              </div>
+              <Link to="/newwork" className="hero-showcase-card">
+                <div className="hero-showcase-top">
+                  <span className="mono">SELECTED BUILD // 01</span>
+                  <span className="hero-showcase-pill">81 CASE STUDIES ↗</span>
+                </div>
+                <div className="hero-showcase-media">
+                  <img
+                    src={CASE_STUDIES[0].image}
+                    alt="After8® brand identity and packaging"
+                  />
+                </div>
+                <div className="hero-showcase-foot">
+                  <strong>AFTER8® — Brand, Packaging &amp; Digital</strong>
+                  <span>Senior hands only · Fixed scope &amp; transparent investment</span>
+                </div>
               </Link>
-              <Link className="btn y" to="/newpricing">
-                Explore our pricing ↓
-              </Link>
-              <a className="btn outline" href="#work">
-                See the work
-              </a>
+              <div className="hero-showcase-metrics mono">
+                <div><b>0</b><span>Account Managers</span></div>
+                <div><b>2–3</b><span>Brands / Sprint</span></div>
+                <div><b>100%</b><span>IP Ownership</span></div>
+              </div>
             </div>
           </div>
         </div>
-      </header>
+      </section>
 
       {/* Trusted By Ambitious Brands Global (V2 Deep Indigo Theme) */}
       <section className="nh-logo-marquee-section" aria-label="Trusted by ambitious brands globally">
@@ -764,6 +812,12 @@ export default function NewHomePage() {
                     />
                   ) : (
                     <>
+                      <img
+                        src={vid.posterUrl}
+                        alt={`${vid.name} — ${vid.role}`}
+                        className="nhp-video-poster"
+                        loading="lazy"
+                      />
                       <button
                         type="button"
                         className="nhp-video-play"
@@ -832,31 +886,22 @@ export default function NewHomePage() {
 
               <div className="form-group">
                 <label>Primary Service</label>
-                <select
+                <V2Select
+                  ariaLabel="Primary Service"
                   value={briefData.service}
-                  onChange={(e) => setBriefData({ ...briefData, service: e.target.value })}
-                >
-                  <option value="Brand identity">Brand Strategy &amp; Identity</option>
-                  <option value="Packaging design">Structural Packaging Design</option>
-                  <option value="Web development">Website &amp; App Development</option>
-                  <option value="Brand-to-Market Suite">Brand-to-Market (Brand + Packaging + Web)</option>
-                  <option value="SaaS branding">SaaS Branding &amp; UI/UX</option>
-                  <option value="Spatial branding">Spatial &amp; Retail Environments</option>
-                </select>
+                  options={SERVICE_SELECT_OPTIONS}
+                  onChange={(val) => setBriefData({ ...briefData, service: val })}
+                />
               </div>
 
               <div className="form-group">
                 <label>Target Investment Range</label>
-                <select
+                <V2Select
+                  ariaLabel="Target Investment Range"
                   value={briefData.budget}
-                  onChange={(e) => setBriefData({ ...briefData, budget: e.target.value })}
-                >
-                  <option value="₹2–4 lakh">₹2–4 lakh</option>
-                  <option value="₹4–7 lakh">₹4–7 lakh</option>
-                  <option value="₹7–10 lakh">₹7–10 lakh</option>
-                  <option value="₹10 lakh+">₹10 lakh+</option>
-                  <option value="International / USD">International / Custom Quote</option>
-                </select>
+                  options={BUDGET_SELECT_OPTIONS}
+                  onChange={(val) => setBriefData({ ...briefData, budget: val })}
+                />
               </div>
 
               <div className="form-group">
@@ -871,7 +916,7 @@ export default function NewHomePage() {
               </div>
 
               <button type="submit" className="btn full">
-                Prepare Brief ↗
+                Send Project Brief ↗
               </button>
             </form>
 
