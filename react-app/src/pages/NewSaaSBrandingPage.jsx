@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
+import V2TestimonialsSection from '../components/V2TestimonialsSection';
 import '../styles/figmaV2Shared.css';
 import './NewSaaSBrandingPage.css';
 
@@ -575,7 +576,11 @@ export default function NewSaaSBrandingPage() {
             Final investment depends on product complexity, scope, number of screens and agreed deliverables. Development is quoted separately unless explicitly included.
           </p>
         </section>
+        </div>
 
+        <V2TestimonialsSection />
+
+        <div className="nsaas-page fv2-container" style={{ paddingTop: 0, paddingBottom: 0 }}>
         {/* Questions, answered. */}
         <section className="nsaas-section">
           <div className="fv2-mono nsaas-eyebrow">GOOD TO KNOW</div>

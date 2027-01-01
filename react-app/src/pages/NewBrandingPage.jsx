@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
+import V2TestimonialsSection from '../components/V2TestimonialsSection';
 import { CoreIdentityIcon, AdditionalAppsIcon } from '../components/FigmaV2Illustrations';
 import '../styles/figmaV2Shared.css';
 import './NewBrandingPage.css';
@@ -659,6 +660,8 @@ export default function NewBrandingPage() {
           </div>
         </section>
         </div>
+
+        <V2TestimonialsSection />
       </main>
 
       {/* Sprint Breakdown Modal (`sprint breakdown.png`) */}

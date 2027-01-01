@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
+import V2TestimonialsSection from '../components/V2TestimonialsSection';
 import {
   BinocularsIcon,
   PackagingTabletIcon,
@@ -582,7 +583,11 @@ export default function NewPackagingPage() {
               </Link>
             </article>
           </section>
+        </div>
 
+        <V2TestimonialsSection />
+
+        <div className="fv2-container">
           {/* Good To Know FAQs */}
           <section className="npkg-section">
             <div className="fv2-mono npkg-eyebrow">GOOD TO KNOW</div>

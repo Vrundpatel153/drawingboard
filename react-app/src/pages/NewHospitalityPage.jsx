@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
+import V2TestimonialsSection from '../components/V2TestimonialsSection';
 import {
   HospDiscoverIcon,
   HospBookIcon,
@@ -660,6 +661,8 @@ export default function NewHospitalityPage() {
             </div>
           </div>
         </section>
+
+        <V2TestimonialsSection />
 
         {/* ── GOOD TO KNOW ── */}
         <section className="nhosp-section nhosp-faq-section fv2-container">

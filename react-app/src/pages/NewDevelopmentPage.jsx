@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
+import V2TestimonialsSection from '../components/V2TestimonialsSection';
 import '../styles/figmaV2Shared.css';
 import './NewDevelopmentPage.css';
 
@@ -581,6 +582,8 @@ export default function NewDevelopmentPage() {
             </Link>
           </div>
         </section>
+
+        <V2TestimonialsSection />
 
         {/* ── GOOD TO KNOW (FAQs) ── */}
         <section className="ndev-section ndev-faq-section fv2-container">

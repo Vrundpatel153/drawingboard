@@ -2,9 +2,9 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: #FCFAEF;
-  border-bottom: 1.5px solid #2B2675;
-  color: #2B2675;
+  background: #F4F2E9;
+  border-bottom: 1.5px solid #2D116B;
+  color: #2D116B;
   font-family: 'Bricolage Grotesque', sans-serif;
 }
 
@@ -29,7 +29,7 @@
   font-weight: 800;
   letter-spacing: -0.02em;
   font-size: 16px;
-  color: #2B2675;
+  color: #2D116B;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
@@ -39,8 +39,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #2B2675;
-  color: #D1D84E;
+  background: #2D116B;
+  color: #C6DF17;
   display: grid;
   place-items: center;
   font-style: normal;
@@ -62,7 +62,7 @@
 }
 
 .v2-global-links a {
-  color: #2B2675;
+  color: #2D116B;
   text-decoration: none;
   padding: 6px 2px;
   border-bottom: 2px solid transparent;
@@ -72,7 +72,7 @@
 
 .v2-global-links a:hover,
 .v2-global-links a.active {
-  border-color: #2B2675;
+  border-color: #2D116B;
 }
 
 .v2-global-actions {
@@ -89,9 +89,9 @@
   height: 40px;
   padding: 0 18px;
   border-radius: 999px;
-  border: 1.5px solid #2B2675;
-  background: #D1D84E;
-  color: #2B2675;
+  border: 1.5px solid #2D116B;
+  background: #C6DF17;
+  color: #2D116B;
   font-weight: 700;
   font-size: 13px;
   text-decoration: none;
@@ -107,98 +107,163 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 999px;
-  border: 1.5px solid #2B2675;
-  background: #FCFAEF;
-  color: #2B2675;
+  border: none;
+  background: transparent;
+  color: #2D116B;
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
 }
 
-/* Side Burger Drawer */
+/* Figma iPhone 16 - 10 Full-Screen Mobile Menu */
 .v2-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 9998;
-  background: rgba(43, 38, 117, 0.42);
+  background: rgba(45, 17, 107, 0.36);
   backdrop-filter: blur(3px);
 }
 
-.v2-drawer {
+.v2-drawer.v2-figma-menu {
   position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(340px, 86vw);
+  width: min(420px, 100vw);
   z-index: 9999;
-  background: #FCFAEF;
-  border-left: 1.5px solid #2B2675;
+  background: #DDDACB;
+  border-left: 1px solid rgba(45, 17, 107, 0.25);
   display: flex;
   flex-direction: column;
-  padding: 14px 18px 20px;
   overflow-y: auto;
-  box-shadow: -12px 0 32px rgba(43, 38, 117, 0.16);
+  overflow-x: hidden;
+  box-shadow: -12px 0 36px rgba(45, 17, 107, 0.16);
+  font-family: 'Bricolage Grotesque', sans-serif;
 }
 
 .v2-drawer-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 12px;
-  border-bottom: 1.5px solid #2B2675;
-  margin-bottom: 12px;
+  padding: 16px 20px;
+  border-bottom: 1.5px solid #2D116B;
   flex-shrink: 0;
+  background: #DDDACB;
 }
 
 .v2-drawer-close {
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  border: 1.5px solid #2B2675;
-  background: #D1D84E;
-  color: #2B2675;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #2D116B;
   cursor: pointer;
   display: grid;
   place-items: center;
+  padding: 0;
+}
+
+.v2-drawer-body {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 22px 24px 36px;
+  min-height: 0;
+}
+
+.v2-drawer-art {
+  position: fixed;
+  left: max(0px, calc(100vw - min(420px, 100vw)));
+  bottom: 0;
+  width: 215px;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.96;
+}
+
+@media (max-width: 520px) {
+  .v2-drawer-art {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 205px;
+  }
 }
 
 .v2-drawer-links {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: flex-end;
+  gap: 10px;
+  width: 100%;
 }
 
-.v2-drawer-links a {
-  display: flex;
+.v2-drawer-links a.v2-menu-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 122px;
+  padding: 9px 24px;
+  border-radius: 999px;
+  background: #F4F2E9;
+  color: #2D116B;
+  text-decoration: none;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 8px rgba(45, 17, 107, 0.08);
+  transition: transform 0.16s ease, background 0.16s ease;
+  white-space: nowrap;
+}
+
+.v2-drawer-links a.v2-menu-pill:hover {
+  transform: translateX(-2px);
+  background: #FFFFFF;
+}
+
+.v2-drawer-links a.v2-menu-pill.active {
+  background: #C6DF17;
+  font-weight: 700;
+}
+
+.v2-drawer-links a.v2-menu-cta {
+  display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
-  border: 1.5px solid #2B2675;
-  border-radius: 10px;
-  background: #FFFFFF;
-  color: #2B2675;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 8px 6px 22px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: #2D116B;
+  color: #F4F2E9;
   text-decoration: none;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(45, 17, 107, 0.22);
+}
+
+.v2-menu-cta-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #C6DF17;
+  color: #2D116B;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.v2-drawer-links a.active {
-  background: #D1D84E;
-}
-
-.v2-drawer-links a.cta-link {
-  background: #2B2675;
-  color: #D1D84E;
-  margin-top: 6px;
 }
 
 @media (max-width: 1024px) {

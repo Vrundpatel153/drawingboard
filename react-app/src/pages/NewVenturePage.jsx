@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
+import V2TestimonialsSection from '../components/V2TestimonialsSection';
 import { VpSignalIcon, VpSystemIcon, VpScaleIcon } from '../components/FigmaV2Illustrations';
 import '../styles/figmaV2Shared.css';
 import './NewVenturePage.css';
@@ -461,6 +462,8 @@ export default function NewVenturePage() {
             ))}
           </div>
         </section>
+
+        <V2TestimonialsSection />
 
         {/* ── FAQ ── */}
         <section className="nvp-section fv2-container">

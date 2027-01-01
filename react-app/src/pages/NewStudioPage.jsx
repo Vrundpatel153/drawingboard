@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
+import V2TestimonialsSection from '../components/V2TestimonialsSection';
 import {
   MagnifyingGlassIcon,
   ChessKnightIcon,
@@ -348,6 +349,8 @@ export default function NewStudioPage() {
             </div>
           </section>
         </div>
+
+        <V2TestimonialsSection />
       </main>
       <EditorialFooter />
     </div>
