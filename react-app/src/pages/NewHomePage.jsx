@@ -427,6 +427,9 @@ export default function NewHomePage() {
         <div className="wrap">
           <div className="hero-layout">
             <div className="hero-main">
+              <div className="stamp stamp-mobile" aria-hidden="true">
+                THINK.<br />MAKE.<br />MATTER. ✳
+              </div>
               <p className="mono hero-eyebrow">
                 Independent brand, packaging &amp; web studio · India → everywhere
               </p>

@@ -1819,3 +1819,57 @@
 .nhp-video-foot {
   z-index: 2;
 }
+
+/* ── Mobile Hero Parity & Zero Empty Gap (<= 959px) ── */
+@media (max-width: 959px) {
+  .newhome-root .hero {
+    padding: 20px 0 24px;
+  }
+
+  .newhome-root .hero-main {
+    position: relative;
+  }
+
+  .newhome-root .hero-main .stamp-mobile {
+    position: absolute;
+    right: 0;
+    top: -6px;
+    width: 78px;
+    height: 78px;
+    font-size: 9px;
+  }
+
+  .newhome-root .hero-eyebrow {
+    max-width: calc(100% - 88px);
+    margin-bottom: 14px;
+    font-size: 10px;
+  }
+
+  .newhome-root .hero h1 {
+    margin-bottom: 14px;
+  }
+
+  .newhome-root .hero-stickers {
+    margin-bottom: 16px;
+  }
+
+  .newhome-root .hero .row {
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .newhome-root .hero-ctas {
+    gap: 10px;
+  }
+
+  .newhome-root .hero-ctas .btn {
+    padding: 11px 18px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 960px) {
+  .newhome-root .stamp-mobile {
+    display: none;
+  }
+}
