@@ -218,3 +218,15 @@
   background: var(--fv2-indigo);
   color: var(--fv2-white);
 }
+
+/* Ensure 2-button CTA rows stay crisp across all phones (360px - 440px) */
+@media (max-width: 385px) {
+  .fv2-btn-primary,
+  .fv2-btn-outline,
+  .fv2-btn-lime {
+    height: 38px;
+    padding: 0 15px;
+    font-size: 12.5px;
+    gap: 7px;
+  }
+}

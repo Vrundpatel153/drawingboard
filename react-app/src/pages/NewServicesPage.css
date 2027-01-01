@@ -85,25 +85,24 @@
 
 .nsvc-specs-card {
   position: relative;
-  margin-top: 16px;
+  margin-top: 14px;
   border: 1.25px solid var(--fv2-indigo);
   border-radius: 18px;
   background: var(--fv2-cream);
-  padding: 20px 18px 8px;
-  overflow: visible;
+  padding: 28px 18px 8px;
+  overflow: hidden;
 }
 
 .nsvc-specs-corner {
   position: absolute;
-  top: -7px;
-  right: -7px;
+  top: 0;
+  right: 0;
   width: 34px;
-  height: 34px;
-  background: var(--fv2-green);
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
-  border-radius: 4px;
-  transform: rotate(-10deg);
+  height: 33px;
+  transform: scaleX(-1);
   pointer-events: none;
+  z-index: 2;
+  display: block;
 }
 
 .nsvc-spec-row {
@@ -221,11 +220,12 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 34px;
-  height: 34px;
-  background: var(--fv2-lavender);
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  width: 32px;
+  height: 31px;
+  transform: scaleX(-1);
   pointer-events: none;
+  z-index: 2;
+  display: block;
 }
 
 .nsvc-principle-pill {

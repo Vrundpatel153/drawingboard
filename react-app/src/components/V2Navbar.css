@@ -144,6 +144,15 @@
   font-family: 'Bricolage Grotesque', sans-serif;
 }
 
+@media (max-width: 768px) {
+  .v2-drawer.v2-figma-menu {
+    left: 0;
+    width: 100vw;
+    border-left: none;
+    box-shadow: none;
+  }
+}
+
 .v2-drawer-head {
   display: flex;
   align-items: center;

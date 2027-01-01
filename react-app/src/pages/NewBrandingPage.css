@@ -4,7 +4,7 @@
 }
 
 .nbr-eyebrow {
-  font-size: 11px;
+  font-size: clamp(9.5px, 2.7vw, 11px);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -15,7 +15,7 @@
 .nbr-hero-h1 {
   font-family: 'Big Shoulders Display', sans-serif;
   font-weight: 800;
-  font-size: 38px;
+  font-size: clamp(34px, 9.6vw, 38px);
   line-height: 0.92;
   letter-spacing: -0.01em;
   text-transform: uppercase;
@@ -32,7 +32,7 @@
 }
 
 .nbr-hero-from {
-  font-size: 10.5px;
+  font-size: clamp(9.5px, 2.65vw, 10.5px);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--fv2-indigo);
@@ -42,14 +42,15 @@
 
 .nbr-hero-ctas {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: clamp(8px, 2.4vw, 10px);
 }
 
 .nbr-hero-ctas a {
-  height: 42px;
-  padding: 0 20px;
-  font-size: 13px;
+  height: clamp(38px, 10vw, 42px);
+  padding: 0 clamp(14px, 4.4vw, 20px);
+  font-size: clamp(12px, 3.35vw, 13.5px);
+  white-space: nowrap;
 }
 
 /* Marquee Band */

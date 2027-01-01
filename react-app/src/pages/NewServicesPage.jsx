@@ -214,7 +214,18 @@ export default function NewServicesPage() {
               </div>
 
               <div className="nsvc-specs-card">
-                <div className="nsvc-specs-corner" aria-hidden="true" />
+                <svg
+                  className="nsvc-specs-corner"
+                  viewBox="0 0 31 30"
+                  width="34"
+                  height="33"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 4.5,1 L 26.5,1 Q 30,1 28,4 L 7,27.5 Q 4.5,30 3.5,26.5 L 1,4.5 Q 0.5,1 4.5,1 Z"
+                    fill="#CCDF28"
+                  />
+                </svg>
                 {SPECS_ITEMS.map((item) => (
                   <div key={item.name} className="nsvc-spec-row">
                     <div className="nsvc-spec-left">
@@ -269,7 +280,18 @@ export default function NewServicesPage() {
               </div>
 
               <div className="nsvc-principle-card">
-                <div className="nsvc-principle-corner" aria-hidden="true" />
+                <svg
+                  className="nsvc-principle-corner"
+                  viewBox="0 0 31 30"
+                  width="32"
+                  height="31"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 4.5,1 L 26.5,1 Q 30,1 28,4 L 7,27.5 Q 4.5,30 3.5,26.5 L 1,4.5 Q 0.5,1 4.5,1 Z"
+                    fill="#B091FD"
+                  />
+                </svg>
                 <span className="fv2-mono nsvc-principle-pill">STUDIO PRINCIPLE</span>
                 <p className="nsvc-principle-quote">
                   “Design is not cosmetic decoration. It is the visual architecture of authority, trust, and perceived market value.”
