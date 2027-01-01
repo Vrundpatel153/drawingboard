@@ -216,13 +216,13 @@ export default function NewServicesPage() {
               <div className="nsvc-specs-card">
                 <svg
                   className="nsvc-specs-corner"
-                  viewBox="0 0 31 30"
-                  width="34"
-                  height="33"
+                  viewBox="0 0 40 40"
+                  width="36"
+                  height="36"
                   aria-hidden="true"
                 >
                   <path
-                    d="M 4.5,1 L 26.5,1 Q 30,1 28,4 L 7,27.5 Q 4.5,30 3.5,26.5 L 1,4.5 Q 0.5,1 4.5,1 Z"
+                    d="M 4,0 H 40 V 36 Q 40,39 37,36 L 3,2 Q 0,0 4,0 Z"
                     fill="#CCDF28"
                   />
                 </svg>
@@ -247,6 +247,7 @@ export default function NewServicesPage() {
             <div className="nsvc-seneca-frame">
               <video
                 className="nsvc-seneca-video"
+                poster="https://res.cloudinary.com/f4xvzpqg/video/upload/so_0/drawingsboard/07-site-meta/ambient-video/site_ambient_services_reel_loop.jpg"
                 src="https://res.cloudinary.com/f4xvzpqg/video/upload/v1795473027/drawingsboard/07-site-meta/ambient-video/site_ambient_services_reel_loop.mp4"
                 autoPlay
                 loop
@@ -282,13 +283,13 @@ export default function NewServicesPage() {
               <div className="nsvc-principle-card">
                 <svg
                   className="nsvc-principle-corner"
-                  viewBox="0 0 31 30"
-                  width="32"
-                  height="31"
+                  viewBox="0 0 36 36"
+                  width="34"
+                  height="34"
                   aria-hidden="true"
                 >
                   <path
-                    d="M 4.5,1 L 26.5,1 Q 30,1 28,4 L 7,27.5 Q 4.5,30 3.5,26.5 L 1,4.5 Q 0.5,1 4.5,1 Z"
+                    d="M 3,0 H 33 Q 36,0 36,3 V 33 Q 36,36 33,33 L 3,3 Q 0,0 3,0 Z"
                     fill="#B091FD"
                   />
                 </svg>

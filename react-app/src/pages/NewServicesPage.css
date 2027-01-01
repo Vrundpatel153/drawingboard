@@ -97,9 +97,8 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 34px;
-  height: 33px;
-  transform: scaleX(-1);
+  width: 36px;
+  height: 36px;
   pointer-events: none;
   z-index: 2;
   display: block;
@@ -213,18 +212,17 @@
   background: var(--fv2-cream);
   padding: 28px 20px;
   margin-top: 8px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .nsvc-principle-corner {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 32px;
-  height: 31px;
-  transform: scaleX(-1);
+  top: -1px;
+  right: -1px;
+  width: 34px;
+  height: 34px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
   display: block;
 }
 

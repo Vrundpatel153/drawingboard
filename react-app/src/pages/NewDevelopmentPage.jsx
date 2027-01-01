@@ -500,13 +500,13 @@ export default function NewDevelopmentPage() {
             <div className="ndev-tech-card is-corner-tr">
               <svg
                 className="ndev-tech-corner-svg"
-                viewBox="0 0 31 30"
-                width="31"
-                height="30"
+                viewBox="0 0 36 36"
+                width="34"
+                height="34"
                 aria-hidden="true"
               >
                 <path
-                  d="M 4.5,1 L 26.5,1 Q 30,1 28,4 L 7,27.5 Q 4.5,30 3.5,26.5 L 1,4.5 Q 0.5,1 4.5,1 Z"
+                  d="M 3,0 H 33 Q 36,0 36,3 V 33 Q 36,36 33,33 L 3,3 Q 0,0 3,0 Z"
                   fill="#B091FD"
                 />
               </svg>
@@ -527,13 +527,13 @@ export default function NewDevelopmentPage() {
             <div className="ndev-tech-card is-corner-tl">
               <svg
                 className="ndev-tech-corner-svg"
-                viewBox="0 0 31 30"
-                width="31"
-                height="30"
+                viewBox="0 0 36 36"
+                width="34"
+                height="34"
                 aria-hidden="true"
               >
                 <path
-                  d="M 4.5,1 L 26.5,1 Q 30,1 28,4 L 7,27.5 Q 4.5,30 3.5,26.5 L 1,4.5 Q 0.5,1 4.5,1 Z"
+                  d="M 3,0 H 33 Q 36,0 36,3 V 33 Q 36,36 33,33 L 3,3 Q 0,0 3,0 Z"
                   fill="#B091FD"
                 />
               </svg>

@@ -62,17 +62,18 @@
 
 .ndev-cta-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: clamp(8px, 2.4vw, 10px);
   margin-bottom: 24px;
 }
 
 .ndev-cta-row .fv2-btn-primary,
 .ndev-cta-row .fv2-btn-outline {
-  padding: 9px 20px;
-  font-size: 13.5px;
-  line-height: 1.15;
-  min-height: 36px;
+  padding: 0 clamp(14px, 4vw, 20px);
+  font-size: clamp(12px, 3.3vw, 13.5px);
+  line-height: 1;
+  height: 38px;
+  white-space: nowrap;
 }
 
 .ndev-hero-media {
@@ -495,21 +496,21 @@
 
 .ndev-tech-corner-svg {
   position: absolute;
-  top: -2px;
-  width: 31px;
-  height: 30px;
+  top: -1px;
+  width: 34px;
+  height: 34px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
   display: block;
 }
 
 .ndev-tech-card.is-corner-tr .ndev-tech-corner-svg {
-  right: -6px;
-  transform: scaleX(-1);
+  right: -1px;
 }
 
 .ndev-tech-card.is-corner-tl .ndev-tech-corner-svg {
-  left: -5px;
+  left: -1px;
+  transform: scaleX(-1);
 }
 
 .ndev-tech-eyebrow {
