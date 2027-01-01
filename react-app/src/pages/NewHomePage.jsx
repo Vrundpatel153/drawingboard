@@ -224,8 +224,8 @@ const SERVICES_LIST = [
     desc: 'Positioning, audience, naming direction, visual identity and guidelines built around a clear strategic idea.',
     link: '/newbranding',
     cta: 'Explore Brand strategy & identity ↗',
-    bg: '#A99BF7',
-    textColor: '#FCFAEF',
+    bg: '#D1D84E',
+    textColor: '#2B2675',
     tabPos: '74%'
   },
   {
@@ -234,8 +234,8 @@ const SERVICES_LIST = [
     desc: 'Packaging architecture, design systems, production-ready artwork and tactile material direction.',
     link: '/newpackaging',
     cta: 'Explore Packaging design ↗',
-    bg: '#D1D84E',
-    textColor: '#2B2675',
+    bg: '#2B2675',
+    textColor: '#FCFAEF',
     tabPos: '56%'
   },
   {
@@ -244,18 +244,18 @@ const SERVICES_LIST = [
     desc: 'Brand-led websites and digital experiences, engineered with custom React, Framer, or Headless Shopify builds.',
     link: '/newdevelopment',
     cta: 'Explore Web development ↗',
-    bg: '#2B2675',
-    textColor: '#FCFAEF',
+    bg: '#FFFFFF',
+    textColor: '#2B2675',
     tabPos: '40%'
   },
   {
     num: '04',
     name: 'SaaS branding & product design',
     desc: 'A connected identity, product UI/UX and scalable digital design system built for software teams.',
-    link: '/newsaas',
+    link: '/newsaasbranding',
     cta: 'Explore SaaS & product ↗',
     bg: '#A99BF7',
-    textColor: '#FCFAEF',
+    textColor: '#2B2675',
     tabPos: '24%'
   },
   {
@@ -306,7 +306,7 @@ export default function NewHomePage() {
 
   const [wordIdx, setWordIdx] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeCapIdx, setActiveCapIdx] = useState(0);
+  const [activeCapIdx, setActiveCapIdx] = useState(-1);
   const workTrackRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [storyStage, setStoryStage] = useState(0);
@@ -653,6 +653,31 @@ export default function NewHomePage() {
               ))}
             </div>
           </div>
+
+          <div className="hw-mobile-card" aria-label="Interactive process stages">
+            <div className={`hw-mobile-stage stage-${storyStage}`}>
+              <strong>{STORY_DATA[storyStage].word}</strong>
+            </div>
+            <div className="hw-mobile-body">
+              <small className="mono">{STORY_DATA[storyStage].label}</small>
+              <h3>{STORY_DATA[storyStage].title}</h3>
+              <p>{STORY_DATA[storyStage].desc}</p>
+              <div className="hw-mobile-pills" role="tablist" aria-label="Process stages">
+                {['Discovery', 'Strategy', 'Design', 'Delivery'].map((label, idx) => (
+                  <button
+                    key={label}
+                    type="button"
+                    role="tab"
+                    aria-selected={storyStage === idx}
+                    className={`hw-pill-btn ${storyStage === idx ? 'is-active' : ''}`}
+                    onClick={() => setStoryStage(idx)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -664,7 +689,7 @@ export default function NewHomePage() {
               <span className="mono">03 / Capabilities</span>
               <h2 className="d">One idea.<br />Every Touchpoint</h2>
             </div>
-            <Link className="btn y" to="/newbranding">
+            <Link className="btn y svc-head-cta" to="/newbranding">
               Brand Identity V2 ↗
             </Link>
           </div>
@@ -784,7 +809,6 @@ export default function NewHomePage() {
                     src={t.image}
                     alt={`${t.name} — ${t.role}`}
                     className="nhp-founder-img"
-                    loading="lazy"
                   />
                   <div className="nhp-founder-top">
                     <div className="nhp-founder-name">{t.name}</div>
@@ -819,7 +843,6 @@ export default function NewHomePage() {
                         src={vid.posterUrl}
                         alt={`${vid.name} — ${vid.role}`}
                         className="nhp-video-poster"
-                        loading="lazy"
                       />
                       <button
                         type="button"

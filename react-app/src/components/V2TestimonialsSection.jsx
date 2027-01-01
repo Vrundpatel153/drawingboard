@@ -59,7 +59,6 @@ export default function V2TestimonialsSection() {
                   src={t.image}
                   alt={`${t.name} — ${t.role}`}
                   className="v2t-founder-img"
-                  loading="lazy"
                 />
                 <div className="v2t-founder-top">
                   <div className="v2t-founder-name">{t.name}</div>
@@ -94,7 +93,6 @@ export default function V2TestimonialsSection() {
                       src={vid.posterUrl}
                       alt={`${vid.name} — ${vid.role}`}
                       className="v2t-video-poster"
-                      loading="lazy"
                     />
                     <button
                       type="button"

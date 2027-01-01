@@ -90,17 +90,17 @@
   border-radius: 18px;
   background: var(--fv2-cream);
   padding: 28px 18px 8px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .nsvc-specs-corner {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 36px;
-  height: 36px;
+  top: -1.5px;
+  right: -1.5px;
+  width: 34px;
+  height: 34px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
   display: block;
 }
 
@@ -217,8 +217,8 @@
 
 .nsvc-principle-corner {
   position: absolute;
-  top: -1px;
-  right: -1px;
+  top: -1.5px;
+  right: -1.5px;
   width: 34px;
   height: 34px;
   pointer-events: none;

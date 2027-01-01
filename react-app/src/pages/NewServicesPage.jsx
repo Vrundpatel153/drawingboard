@@ -216,13 +216,13 @@ export default function NewServicesPage() {
               <div className="nsvc-specs-card">
                 <svg
                   className="nsvc-specs-corner"
-                  viewBox="0 0 40 40"
-                  width="36"
-                  height="36"
+                  viewBox="0 0 36 36"
+                  width="34"
+                  height="34"
                   aria-hidden="true"
                 >
                   <path
-                    d="M 4,0 H 40 V 36 Q 40,39 37,36 L 3,2 Q 0,0 4,0 Z"
+                    d="M 2,0 H 33 Q 36,0 36,3 V 34 Q 36,36 33,34 L 1,2 Q 0,0 2,0 Z"
                     fill="#CCDF28"
                   />
                 </svg>
@@ -289,7 +289,7 @@ export default function NewServicesPage() {
                   aria-hidden="true"
                 >
                   <path
-                    d="M 3,0 H 33 Q 36,0 36,3 V 33 Q 36,36 33,33 L 3,3 Q 0,0 3,0 Z"
+                    d="M 2,0 H 33 Q 36,0 36,3 V 34 Q 36,36 33,34 L 1,2 Q 0,0 2,0 Z"
                     fill="#B091FD"
                   />
                 </svg>

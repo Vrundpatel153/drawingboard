@@ -204,7 +204,7 @@
   border: none;
   background: transparent;
   color: var(--fv2-indigo);
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', 'Inter', sans-serif;
   font-size: 12px;
   font-weight: 500;
   padding: 5px 12px;

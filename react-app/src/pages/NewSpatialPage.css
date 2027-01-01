@@ -234,17 +234,17 @@
 
 .nsp-process-item {
   position: relative;
-  padding-top: 24px;
-  padding-left: 16px;
+  padding-top: 26px;
+  padding-left: 36px;
 }
 
 .nsp-process-num {
   position: absolute;
   top: 0;
-  left: 0;
+  left: 2px;
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
-  font-size: 32px;
+  font-size: 40px;
   line-height: 0.92;
   letter-spacing: -0.02em;
   color: var(--fv2-indigo);
