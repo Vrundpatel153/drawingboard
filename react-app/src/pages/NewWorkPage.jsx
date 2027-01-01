@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
+import useSEO from '../hooks/useSEO';
 import projectsData from '../data/projectsData.json';
 import saasProjectsData from '../data/saasProjectsData.json';
 import { SHIPPED_WEB_BUILDS } from '../data/webBuildsData';
@@ -64,6 +65,11 @@ const FIGMA_OVERRIDES = {
 const CARD_TONES = ['nw-card--lime', 'nw-card--lavender', 'nw-card--purple'];
 
 export default function NewWorkPage() {
+  useSEO({
+    title: 'Selected Work & Case Studies | The Drawing Board',
+    description: 'Proof over promises. Explore 81 case studies across brand identity, structural packaging, SaaS UI/UX, and web development.',
+    canonical: 'https://drawingsboard.com/newwork'
+  });
   const [searchParams, setSearchParams] = useSearchParams();
   const initialFilter = searchParams.get('filter') || 'all';
   const [filter, setFilter] = useState(initialFilter);

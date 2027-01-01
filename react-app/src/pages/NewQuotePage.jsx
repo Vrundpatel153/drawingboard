@@ -5,6 +5,7 @@ import EditorialFooter from '../components/EditorialFooter';
 import { LaptopCursorIcon } from '../components/FigmaV2Illustrations';
 import { WHATSAPP_NUMBER } from '../utils/siteConfig';
 import { trackMetaFormSubmission } from '../utils/metaEvents';
+import useSEO from '../hooks/useSEO';
 import '../styles/figmaV2Shared.css';
 import './NewQuotePage.css';
 
@@ -109,6 +110,11 @@ function getBudgetKey(services) {
 }
 
 export default function NewQuotePage() {
+  useSEO({
+    title: 'Get a Quote & Brand Readiness | The Drawing Board',
+    description: 'Request a tailored project proposal for brand identity, packaging, SaaS UI/UX, or website & app development.',
+    canonical: 'https://drawingsboard.com/newquote'
+  });
   const location = useLocation();
   const [currency, setCurrency] = useState('INR');
   const [fullName, setFullName] = useState('');

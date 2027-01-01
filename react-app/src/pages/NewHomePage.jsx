@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import { WHATSAPP_NUMBER } from '../utils/siteConfig';
+import { trackMetaFormSubmission } from '../utils/metaEvents';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import { clientTestimonials } from '../data/clientTestimonials';
@@ -367,6 +368,13 @@ export default function NewHomePage() {
         }),
       });
     } catch (_) {}
+    trackMetaFormSubmission({
+      formName: 'Home Instant Brief',
+      email: briefData.email.trim(),
+      name: briefData.name.trim(),
+      service: briefData.service,
+      budget: briefData.budget
+    });
     setBriefStatus('✓ Sent! We emailed our studio and CC’d a copy to ' + briefData.email.trim() + ' (also formatted below).');
   };
 
