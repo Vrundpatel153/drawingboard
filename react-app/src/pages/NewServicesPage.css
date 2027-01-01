@@ -85,22 +85,24 @@
 
 .nsvc-specs-card {
   position: relative;
-  margin-top: 12px;
+  margin-top: 16px;
   border: 1.25px solid var(--fv2-indigo);
   border-radius: 18px;
   background: var(--fv2-cream);
-  padding: 4px 16px;
-  overflow: hidden;
+  padding: 20px 18px 8px;
+  overflow: visible;
 }
 
 .nsvc-specs-corner {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 32px;
-  height: 32px;
+  top: -7px;
+  right: -7px;
+  width: 34px;
+  height: 34px;
   background: var(--fv2-green);
   clip-path: polygon(0 0, 100% 0, 100% 100%);
+  border-radius: 4px;
+  transform: rotate(-10deg);
   pointer-events: none;
 }
 

@@ -171,38 +171,31 @@
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  padding: 22px 24px 36px;
-  min-height: 0;
+  justify-content: space-between;
+  padding: clamp(14px, 2.2dvh, 22px) 20px clamp(18px, 3dvh, 28px);
+  min-height: calc(100dvh - 69px);
 }
 
 .v2-drawer-art {
-  position: fixed;
-  left: max(0px, calc(100vw - min(420px, 100vw)));
+  position: absolute;
+  left: 0;
   bottom: 0;
-  width: 215px;
+  width: clamp(195px, 55vw, 225px);
   height: auto;
   pointer-events: none;
   z-index: 1;
   opacity: 0.96;
 }
 
-@media (max-width: 520px) {
-  .v2-drawer-art {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 205px;
-  }
-}
-
 .v2-drawer-links {
   position: relative;
   z-index: 2;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 10px;
+  justify-content: space-between;
+  gap: clamp(6px, 1.1dvh, 12px);
   width: 100%;
 }
 
@@ -210,11 +203,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: clamp(36px, 4.7dvh, 44px);
   min-width: 122px;
-  padding: 9px 24px;
+  padding: 8px 24px;
   border-radius: 999px;
   background: #F4F2E9;
+  border: 1px solid rgba(45, 17, 107, 0.08);
   color: #2D116B;
   text-decoration: none;
   font-family: 'Bricolage Grotesque', sans-serif;
@@ -232,7 +226,8 @@
 }
 
 .v2-drawer-links a.v2-menu-pill.active {
-  background: #C6DF17;
+  background: #FFFFFF;
+  border: 1.5px solid #2D116B;
   font-weight: 700;
 }
 
