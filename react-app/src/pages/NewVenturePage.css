@@ -345,14 +345,16 @@
 .nvp-partner-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: 0;
+  padding-left: 1px;
 }
 
 .nvp-partner-card {
   position: relative;
   min-height: 226px;
   border: 1.25px solid var(--fv2-indigo);
-  border-radius: 14px;
+  border-radius: 0 18px 0 0;
+  margin-left: -1px;
   padding: 14px 10px 14px;
   display: flex;
   flex-direction: column;

@@ -140,28 +140,28 @@ const STORY_DATA = [
   {
     stage: 0,
     word: 'ASK.',
-    label: '01 / Discovery',
+    label: '01\u00A0\u00A0\u00A0DISCOVERY',
     title: 'Understand before we design.',
     desc: 'We explore your business, audience, competitive whitespace, and core ambitions. Settling architectural clarity before visual styling begins.'
   },
   {
     stage: 1,
     word: 'DEFINE.',
-    label: '02 / Strategy',
+    label: '02\u00A0\u00A0\u00A0STRATEGY',
     title: 'Find the idea worth owning.',
     desc: 'We establish positioning, narrative angles, and an undeniable brand idea engineered to win commercial headspace and shelf dominance.'
   },
   {
     stage: 2,
     word: 'MAKE.',
-    label: '03 / Design',
+    label: '03\u00A0\u00A0\u00A0DESIGN',
     title: 'One idea. Every touchpoint.',
     desc: 'We translate strategic clarity into custom mathematical marks, tokenized typography, production dielines, and ultra-fast digital experiences.'
   },
   {
     stage: 3,
     word: 'SHIP.',
-    label: '04 / Delivery',
+    label: '04\u00A0\u00A0\u00A0DELIVERY',
     title: 'Built for the real world.',
     desc: '100% production-ready vector assets, prepress coordination, comprehensive digital brand guidelines book, and deployment with zero junior handoffs.'
   }
@@ -646,7 +646,7 @@ export default function NewHomePage() {
       {/* Interactive Process / Scroll-Story Section (From Immersive V17) */}
       <section className="scroll-story" id="process">
         <div className="wrap">
-          <small className="mono">02 / How we work</small>
+          <small className="mono">HOW WE WORK</small>
           <h2 className="d">Good brands<br />aren’t accidents.</h2>
 
           <div className="story-grid">
@@ -703,8 +703,8 @@ export default function NewHomePage() {
         <div className="wrap">
           <div className="head">
             <div>
-              <span className="mono">03 / Capabilities</span>
-              <h2 className="d">One idea.<br />Every Touchpoint</h2>
+              <span className="mono">CAPABILITIES</span>
+              <h2 className="d">One idea.<br />Every Touchpoint.</h2>
             </div>
             <Link className="btn y svc-head-cta" to="/newbranding">
               Brand Identity V2 ↗
@@ -759,7 +759,7 @@ export default function NewHomePage() {
             <strong>DRAW.<br /><span>THINK.</span><br />MAKE.</strong>
           </div>
           <div className="studio-text">
-            <small className="mono">04 / The Studio</small>
+            <small className="mono">THE STUDIO</small>
             <h2 className="d">Few clients.<br />Full attention.</h2>
             <p>
               We are an independent, senior-led design studio. We bring strategy, identity, structural packaging, and bespoke digital platforms together, with creative direction directly involved in every phase.

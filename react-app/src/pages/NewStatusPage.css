@@ -25,7 +25,7 @@
 .nst-hero-wrap {
   position: relative;
   display: inline-block;
-  padding: 28px 34px 10px;
+  padding: 30px 56px 10px 30px;
   margin-bottom: 12px;
 }
 
@@ -73,13 +73,13 @@
 
 .nst-pill.is-top-left {
   top: 4px;
-  left: -10px;
-  transform: rotate(-8deg);
+  left: -4px;
+  transform: rotate(-7deg);
 }
 
 .nst-pill.is-bot-right {
-  bottom: 10px;
-  right: -36px;
+  bottom: 12px;
+  right: -40px;
   transform: rotate(15deg);
 }
 

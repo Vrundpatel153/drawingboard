@@ -479,7 +479,8 @@
 .nhosp-journey-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  gap: 0;
+  padding-left: 1px;
 }
 
 .nhosp-journey-grid.has-active.active-0 {
@@ -496,7 +497,8 @@
 
 .nhosp-journey-panel {
   border: 1px solid var(--fv2-indigo);
-  border-top-right-radius: 14px;
+  border-radius: 0 18px 0 0;
+  margin-left: -1px;
   min-height: 292px;
   display: flex;
   transition: background-color 0.2s ease;
