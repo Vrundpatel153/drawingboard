@@ -49,7 +49,8 @@ export default function SmoothScroll({ children }) {
 
     (async () => {
       if (!globalLenis) {
-        const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] = await Promise.all([
+        const [, { default: Lenis }, { default: gsap }, { ScrollTrigger }] = await Promise.all([
+          import('../styles/legacyBlueprint.css'),
           import('lenis'),
           import('gsap'),
           import('gsap/ScrollTrigger'),

@@ -18,7 +18,7 @@ const VIDEO_TESTIMONIALS = [
     id: 'rashika',
     name: 'Rashika Jain',
     role: 'CEO, Northbyte',
-    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0001_d7jsfz.jpg', 500),
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0001_d7jsfz.jpg', 400),
     videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0001_d7jsfz.mp4', 720),
     videoScale: 1.16,
     videoPos: 'center 42%'
@@ -27,7 +27,7 @@ const VIDEO_TESTIMONIALS = [
     id: 'jagriti',
     name: 'Jagriti Bansal',
     role: "Owner, Shiba's Bar & kitchen",
-    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0000_anm7wf.jpg', 500),
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0000_anm7wf.jpg', 400),
     videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0000_anm7wf.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'
@@ -36,7 +36,7 @@ const VIDEO_TESTIMONIALS = [
     id: 'priya',
     name: 'Priya Sharma',
     role: 'Founder, Lumen Fine Jewellery',
-    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0003_kca11r.jpg', 500),
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0003_kca11r.jpg', 400),
     videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0003_kca11r.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'
@@ -45,7 +45,7 @@ const VIDEO_TESTIMONIALS = [
     id: 'sarah',
     name: 'Sarah Halder',
     role: 'Product Lead, Sonar Platform',
-    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0002_xy7yox.jpg', 500),
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0002_xy7yox.jpg', 400),
     videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0002_xy7yox.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'

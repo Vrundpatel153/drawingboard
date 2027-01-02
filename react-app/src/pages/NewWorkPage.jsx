@@ -283,7 +283,7 @@ export default function NewWorkPage() {
                 <div className="nw-card-eyebrow">{eyebrow}</div>
                 <div className="nw-card-img-wrap">
                   <img
-                    src={optImg(proj.coverImage, 700)}
+                    src={optImg(proj.coverImage, 560)}
                     alt={title}
                     className="nw-card-img"
                     loading={idx < 6 ? 'eager' : 'lazy'}

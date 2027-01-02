@@ -579,10 +579,124 @@ async function run() {
       schemas: [buildFaqSchema(FAQ_BRANDING)]
     },
     {
+      route: '/newwork',
+      title: 'Selected Work & Case Studies | The Drawing Board',
+      description: 'Proof over promises. Explore 81 case studies across brand identity, structural packaging, SaaS UI/UX, and web development.',
+      schemas: []
+    },
+    {
+      route: '/newstudio',
+      title: 'Studio & Design Engineering Team | The Drawing Board',
+      description: 'Independent, senior-led branding, packaging, and web design studio.',
+      schemas: []
+    },
+    {
+      route: '/newservices',
+      title: 'Services & Capabilities | The Drawing Board',
+      description: 'Brand strategy & identity, packaging design, SaaS UI/UX, custom web development, and spatial branding.',
+      schemas: [buildFaqSchema(FAQ_BRANDING)]
+    },
+    {
+      route: '/newbranding',
+      title: 'Brand Strategy & Identity Studio | The Drawing Board',
+      description: 'Chosen. Not Compared. Strategic brand identities for ambitious founders.',
+      schemas: [buildFaqSchema(FAQ_BRANDING)]
+    },
+    {
+      route: '/newpackaging',
+      title: 'Packaging Design & Development | The Drawing Board',
+      description: 'Structural packaging, dielines, retail hierarchy, and print-ready production handoff.',
+      schemas: [buildFaqSchema(FAQ_PACKAGING)]
+    },
+    {
+      route: '/newsaasbranding',
+      title: 'SaaS Branding & Product UI/UX | The Drawing Board',
+      description: 'Connected brand identity, UX architecture, Figma design systems, and software UI/UX.',
+      schemas: [buildFaqSchema(FAQ_WEB)]
+    },
+    {
+      route: '/newsaas',
+      title: 'SaaS Branding & Product UI/UX | The Drawing Board',
+      description: 'Connected brand identity, UX architecture, Figma design systems, and software UI/UX.',
+      schemas: [buildFaqSchema(FAQ_WEB)]
+    },
+    {
+      route: '/newdevelopment',
+      title: 'Website & App Development | The Drawing Board',
+      description: 'High-code React websites, interactive experiences, and Shopify commerce storefronts.',
+      schemas: [buildFaqSchema(FAQ_WEB)]
+    },
+    {
+      route: '/newhospitality',
+      title: 'Hospitality Branding & Experience Design | The Drawing Board',
+      description: 'End-to-end hotel, restaurant, environmental signage, and guest experience systems.',
+      schemas: []
+    },
+    {
+      route: '/newspatial',
+      title: 'Spatial Branding & Commercial Interiors | The Drawing Board',
+      description: 'Commercial spaces turned into memorable brand experiences.',
+      schemas: []
+    },
+    {
+      route: '/newventure-partnership',
+      title: 'Venture Partnerships | The Drawing Board',
+      description: 'Dedicated brand and digital product design partner for ventures and accelerators.',
+      schemas: []
+    },
+    {
+      route: '/v2venture-partnership',
+      title: 'The Drawing Board — Venture Partnerships',
+      description: 'A brand and digital product design partner for venture capital firms, accelerators and founders.',
+      schemas: []
+    },
+    {
+      route: '/venture-partnership',
+      title: 'Venture Partnerships | The Drawing Board',
+      description: 'Brand and digital product design partner for venture-backed startups and accelerators.',
+      schemas: []
+    },
+    {
+      route: '/newpricing',
+      title: 'Services & Transparent Pricing | The Drawing Board',
+      description: 'Fixed-scope sprint pricing across brand identity, packaging, SaaS UI/UX, and web development.',
+      schemas: [buildFaqSchema(FAQ_BRANDING)]
+    },
+    {
       route: '/newcontact',
       title: 'Contact The Drawing Board — Got a project? Or just hello?',
       description: 'Tell us what you’re building. 15-minute discovery calls, briefs welcome, fixed-scope sprints.',
       schemas: [buildFaqSchema(FAQ_BRANDING)]
+    },
+    {
+      route: '/newquote',
+      title: 'Get a Project Quote | The Drawing Board',
+      description: 'Configure your scope and receive an instant transparent quote for your brand or website sprint.',
+      schemas: [buildFaqSchema(FAQ_BRANDING)]
+    },
+    {
+      route: '/newbrand-readiness',
+      title: 'Get a Project Quote | The Drawing Board',
+      description: 'Configure your scope and receive an instant transparent quote for your brand or website sprint.',
+      schemas: [buildFaqSchema(FAQ_BRANDING)]
+    },
+    {
+      route: '/newsprint',
+      title: 'Brand Identity Sprint — The Drawing Board',
+      description: 'Brand-to-Shelf and Brand-to-Market fixed-scope identity sprints with all deliverables included.',
+      schemas: [buildFaqSchema(FAQ_BRANDING)]
+    },
+    {
+      route: '/newthank-you',
+      title: 'Enquiry Received | The Drawing Board',
+      description: 'Thank you for reaching out to The Drawing Board.',
+      schemas: []
+    },
+    {
+      route: '/newerror',
+      title: 'Page Not Found | The Drawing Board',
+      description: 'The requested page could not be found.',
+      schemas: []
     },
     {
       route: '/contact',

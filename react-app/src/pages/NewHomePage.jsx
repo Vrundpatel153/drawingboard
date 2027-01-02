@@ -127,14 +127,14 @@ const CASE_STUDIES = [
 ];
 
 const STRIP_IMAGES = [
-  optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 560),
-  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471086/drawingsboard/01-case-studies/forte-luxury-architecture/forte_01.png', 560),
-  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', 560),
-  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472292/drawingsboard/01-case-studies/orient-developers/orient_page_02.jpg', 560),
-  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', 560),
-  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471270/drawingsboard/01-case-studies/gusto-pottery/gusto_01.png', 560),
-  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471371/drawingsboard/01-case-studies/high-life-residences/high_life_02.jpg', 560),
-  optImg('https://framerusercontent.com/images/lDJGRw6ojn1T4R3Kty0DiGRtA.jpg', 560)
+  optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 420),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471086/drawingsboard/01-case-studies/forte-luxury-architecture/forte_01.png', 420),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', 420),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472292/drawingsboard/01-case-studies/orient-developers/orient_page_02.jpg', 420),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', 420),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471270/drawingsboard/01-case-studies/gusto-pottery/gusto_01.png', 420),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471371/drawingsboard/01-case-studies/high-life-residences/high_life_02.jpg', 420),
+  optImg('https://framerusercontent.com/images/lDJGRw6ojn1T4R3Kty0DiGRtA.jpg', 420)
 ];
 
 const STORY_DATA = [
@@ -183,7 +183,7 @@ const HOME_VIDEO_TESTIMONIALS = [
     id: 'rashika',
     name: 'Rashika Jain',
     role: 'CEO, Northbyte',
-    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0001_d7jsfz.jpg', 500),
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0001_d7jsfz.jpg', 400),
     videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0001_d7jsfz.mp4', 720),
     videoScale: 1.16,
     videoPos: 'center 42%'
@@ -192,7 +192,7 @@ const HOME_VIDEO_TESTIMONIALS = [
     id: 'jagriti',
     name: 'Jagriti Bansal',
     role: "Owner, Shiba's Bar & kitchen",
-    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0000_anm7wf.jpg', 500),
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0000_anm7wf.jpg', 400),
     videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0000_anm7wf.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'
@@ -201,7 +201,7 @@ const HOME_VIDEO_TESTIMONIALS = [
     id: 'priya',
     name: 'Priya Sharma',
     role: 'Founder, Lumen Fine Jewellery',
-    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0003_kca11r.jpg', 500),
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0003_kca11r.jpg', 400),
     videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0003_kca11r.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'
@@ -210,7 +210,7 @@ const HOME_VIDEO_TESTIMONIALS = [
     id: 'sarah',
     name: 'Sarah Halder',
     role: 'Product Lead, Sonar Platform',
-    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0002_xy7yox.jpg', 500),
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0002_xy7yox.jpg', 400),
     videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0002_xy7yox.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'
@@ -345,12 +345,19 @@ export default function NewHomePage() {
 
   const storyRefs = useRef([]);
 
-  // Word Ticker
+  // Word Ticker (delay first rotation slightly past initial paint/LCP settle window)
   useEffect(() => {
-    const timer = setInterval(() => {
+    let intervalId;
+    const startTimer = setTimeout(() => {
       setWordIdx((prev) => (prev + 1) % WORDS.length);
-    }, 1800);
-    return () => clearInterval(timer);
+      intervalId = setInterval(() => {
+        setWordIdx((prev) => (prev + 1) % WORDS.length);
+      }, 1800);
+    }, 2800);
+    return () => {
+      clearTimeout(startTimer);
+      if (intervalId) clearInterval(intervalId);
+    };
   }, []);
 
   // Scroll Listener for progress bar & mascot parallax

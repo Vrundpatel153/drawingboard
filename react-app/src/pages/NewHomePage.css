@@ -396,6 +396,7 @@
 .newhome-root .nh-marquee-row {
   overflow: hidden;
   height: 32px;
+  contain: layout size style;
   margin-bottom: 14px;
   width: 100%;
 }

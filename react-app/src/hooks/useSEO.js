@@ -24,9 +24,6 @@ import {
   GOOGLE_SITE_VERIFICATION,
 } from '../utils/siteConfig';
 
-import projectsData from '../data/projectsData.json';
-import blogsData from '../data/blogsData.json';
-
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
 function setMeta(name, content, attribute = 'name') {
@@ -80,100 +77,108 @@ export default function useSEO(overrides = {}) {
   const path = location.pathname;
 
   useEffect(() => {
-    // 1. Resolve meta — page-specific map → dynamic lookup → override props → defaults
-    const pageMeta = PAGE_META[path] || {};
+    let cancelled = false;
 
-    let dynamicMeta = {};
-    if (path.startsWith('/work/') || path.startsWith('/works/')) {
-      const cleanSlug = decodeURIComponent(path.replace(/^\/(work|works)\//, '')).toLowerCase().trim();
-      const p = projectsData.find(item => {
-        const itemSlug = (item.slug || '').toLowerCase();
-        return itemSlug === cleanSlug || cleanSlug.includes(itemSlug) || itemSlug.includes(cleanSlug);
+    const applySEO = (dynamicMeta = {}) => {
+      if (cancelled) return;
+      const pageMeta = PAGE_META[path] || {};
+      const title        = overrides.title       || pageMeta.title       || dynamicMeta.title       || SITE_NAME;
+      const description  = overrides.description || pageMeta.description || dynamicMeta.description || DEFAULT_DESCRIPTION;
+      const keywords     = overrides.keywords    || pageMeta.keywords    || dynamicMeta.keywords    || DEFAULT_KEYWORDS;
+      const ogImage      = overrides.ogImage     || pageMeta.ogImage     || dynamicMeta.ogImage     || DEFAULT_OG_IMAGE;
+      const ogType       = overrides.ogType      || dynamicMeta.ogType   || 'website';
+      const canonical    = `${SITE_URL}${path}`;
+      const noindex      = overrides.noindex !== undefined ? overrides.noindex : (pageMeta.noindex || false);
+
+      document.title = title;
+
+      setMeta('description', description);
+      setMeta('keywords', keywords);
+      setMeta('author', 'The Drawing Board');
+      setMeta('robots', noindex ? 'noindex,nofollow' : 'index,follow');
+      setMeta('theme-color', '#1B1B17');
+      setMeta('google-site-verification', GOOGLE_SITE_VERIFICATION);
+
+      setLink('canonical', canonical);
+
+      setMeta('og:title',       title,       'property');
+      setMeta('og:description', description, 'property');
+      setMeta('og:image',       ogImage,     'property');
+      setMeta('og:url',         canonical,   'property');
+      setMeta('og:type',        ogType,      'property');
+      setMeta('og:site_name',   SITE_NAME,   'property');
+      setMeta('og:locale',      'en_IN',     'property');
+
+      setMeta('twitter:card',        'summary_large_image');
+      setMeta('twitter:title',       title);
+      setMeta('twitter:description', description);
+      setMeta('twitter:image',       ogImage);
+      setMeta('twitter:site',        TWITTER_HANDLE);
+      setMeta('twitter:creator',     TWITTER_HANDLE);
+
+      upsertJsonLd('schema-org-org',     ORGANIZATION_SCHEMA);
+      upsertJsonLd('schema-org-website', WEBSITE_SCHEMA);
+
+      upsertJsonLd('schema-org-webpage', {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: title,
+        description,
+        url: canonical,
+        inLanguage: 'en',
+        isPartOf: { '@id': SITE_URL },
       });
-      if (p) {
-        dynamicMeta = {
-          title: `${p.title} — Case Study | ${SITE_NAME}`,
-          description: p.description || DEFAULT_DESCRIPTION,
-          ogImage: p.coverImage ? (p.coverImage.startsWith('http') ? p.coverImage : `${SITE_URL}${p.coverImage}`) : DEFAULT_OG_IMAGE,
-          ogType: 'article',
-          keywords: `${p.tag || 'brand identity'}, ${p.category || 'branding'}, case study, design studio India`,
-        };
+
+      if (overrides.schema) {
+        upsertJsonLd('schema-org-page-custom', overrides.schema);
       }
-    } else if (path.startsWith('/insights/') || path.startsWith('/blog/')) {
-      const cleanSlug = decodeURIComponent(path.replace(/^\/(insights|blog)\//, '')).toLowerCase().trim();
-      const b = blogsData.find(item => {
-        const itemSlug = (item.slug || '').toLowerCase();
-        return itemSlug === cleanSlug || cleanSlug.includes(itemSlug) || itemSlug.includes(cleanSlug);
-      });
-      if (b) {
-        dynamicMeta = {
-          title: `${b.title} — Insights & Strategy | ${SITE_NAME}`,
-          description: b.description || DEFAULT_DESCRIPTION,
-          ogImage: b.coverImage ? (b.coverImage.startsWith('http') ? b.coverImage : `${SITE_URL}${b.coverImage}`) : DEFAULT_OG_IMAGE,
-          ogType: 'article',
-          keywords: `${b.tag || 'insights'}, ${b.category || 'branding'}, design strategy, founder insights`,
-        };
-      }
-    }
-
-    const title        = overrides.title       || pageMeta.title       || dynamicMeta.title       || SITE_NAME;
-    const description  = overrides.description || pageMeta.description || dynamicMeta.description || DEFAULT_DESCRIPTION;
-    const keywords     = overrides.keywords    || pageMeta.keywords    || dynamicMeta.keywords    || DEFAULT_KEYWORDS;
-    const ogImage      = overrides.ogImage     || pageMeta.ogImage     || dynamicMeta.ogImage     || DEFAULT_OG_IMAGE;
-    const ogType       = overrides.ogType      || dynamicMeta.ogType   || 'website';
-    const canonical    = `${SITE_URL}${path}`;
-    const noindex      = overrides.noindex !== undefined ? overrides.noindex : (pageMeta.noindex || false);
-
-    // 2. <title>
-    document.title = title;
-
-    // 3. Basic meta
-    setMeta('description', description);
-    setMeta('keywords', keywords);
-    setMeta('author', 'The Drawing Board');
-    setMeta('robots', noindex ? 'noindex,nofollow' : 'index,follow');
-    setMeta('theme-color', '#1B1B17');
-    setMeta('google-site-verification', GOOGLE_SITE_VERIFICATION);
-
-    // 4. Canonical
-    setLink('canonical', canonical);
-
-    // 5. Open Graph
-    setMeta('og:title',       title,       'property');
-    setMeta('og:description', description, 'property');
-    setMeta('og:image',       ogImage,     'property');
-    setMeta('og:url',         canonical,   'property');
-    setMeta('og:type',        ogType,      'property');
-    setMeta('og:site_name',   SITE_NAME,   'property');
-    setMeta('og:locale',      'en_IN',     'property');
-
-    // 6. Twitter Card
-    setMeta('twitter:card',        'summary_large_image');
-    setMeta('twitter:title',       title);
-    setMeta('twitter:description', description);
-    setMeta('twitter:image',       ogImage);
-    setMeta('twitter:site',        TWITTER_HANDLE);
-    setMeta('twitter:creator',     TWITTER_HANDLE);
-
-    // 7. JSON-LD — global schemas (always present)
-    upsertJsonLd('schema-org-org',     ORGANIZATION_SCHEMA);
-    upsertJsonLd('schema-org-website', WEBSITE_SCHEMA);
-
-    // 8. JSON-LD — per-page WebPage schema
-    const webPageSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      name: title,
-      description,
-      url: canonical,
-      inLanguage: 'en',
-      isPartOf: { '@id': SITE_URL },
     };
-    upsertJsonLd('schema-org-webpage', webPageSchema);
 
-    // 9. Optional page-specific schema
-    if (overrides.schema) {
-      upsertJsonLd('schema-org-page-custom', overrides.schema);
+    const isWorkDetail = path.startsWith('/work/') || path.startsWith('/works/') || path.startsWith('/newwork/');
+    const isBlogDetail = path.startsWith('/insights/') || path.startsWith('/blog/') || path.startsWith('/newinsights/') || path.startsWith('/newblog/');
+
+    if (isWorkDetail) {
+      applySEO();
+      import('../data/projectsData.json').then(({ default: projectsData }) => {
+        const cleanSlug = decodeURIComponent(path.replace(/^\/(work|works|newwork)\//, '')).toLowerCase().trim();
+        const p = projectsData.find((item) => {
+          const itemSlug = (item.slug || '').toLowerCase();
+          return itemSlug === cleanSlug || cleanSlug.includes(itemSlug) || itemSlug.includes(cleanSlug);
+        });
+        if (p) {
+          applySEO({
+            title: `${p.title} — Case Study | ${SITE_NAME}`,
+            description: p.description || DEFAULT_DESCRIPTION,
+            ogImage: p.coverImage ? (p.coverImage.startsWith('http') ? p.coverImage : `${SITE_URL}${p.coverImage}`) : DEFAULT_OG_IMAGE,
+            ogType: 'article',
+            keywords: `${p.tag || 'brand identity'}, ${p.category || 'branding'}, case study, design studio India`,
+          });
+        }
+      }).catch(() => {});
+    } else if (isBlogDetail) {
+      applySEO();
+      import('../data/blogsData.json').then(({ default: blogsData }) => {
+        const cleanSlug = decodeURIComponent(path.replace(/^\/(insights|blog|newinsights|newblog)\//, '')).toLowerCase().trim();
+        const b = blogsData.find((item) => {
+          const itemSlug = (item.slug || '').toLowerCase();
+          return itemSlug === cleanSlug || cleanSlug.includes(itemSlug) || itemSlug.includes(cleanSlug);
+        });
+        if (b) {
+          applySEO({
+            title: `${b.title} — Insights & Strategy | ${SITE_NAME}`,
+            description: b.description || DEFAULT_DESCRIPTION,
+            ogImage: b.coverImage ? (b.coverImage.startsWith('http') ? b.coverImage : `${SITE_URL}${b.coverImage}`) : DEFAULT_OG_IMAGE,
+            ogType: 'article',
+            keywords: `${b.tag || 'insights'}, ${b.category || 'branding'}, design strategy, founder insights`,
+          });
+        }
+      }).catch(() => {});
+    } else {
+      applySEO();
     }
+
+    return () => {
+      cancelled = true;
+    };
   }, [path, overrides.title, overrides.description, overrides.ogImage, overrides.noindex]);
 }
