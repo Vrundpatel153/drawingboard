@@ -583,11 +583,7 @@ export default function NewPackagingPage() {
               </Link>
             </article>
           </section>
-        </div>
 
-        <V2TestimonialsSection />
-
-        <div className="fv2-container">
           {/* Good To Know FAQs */}
           <section className="npkg-section">
             <div className="fv2-mono npkg-eyebrow">GOOD TO KNOW</div>
@@ -617,6 +613,8 @@ export default function NewPackagingPage() {
             </div>
           </section>
         </div>
+
+        <V2TestimonialsSection />
       </main>
       <EditorialFooter />
     </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import V2Navbar from '../components/V2Navbar';
+import V2TestimonialsSection from '../components/V2TestimonialsSection';
 import EditorialFooter from '../components/EditorialFooter';
 import '../styles/figmaV2Shared.css';
 import './NewSpatialPage.css';
@@ -232,6 +233,8 @@ export default function NewSpatialPage() {
           </div>
         </section>
       </main>
+
+      <V2TestimonialsSection />
 
       <EditorialFooter />
     </div>

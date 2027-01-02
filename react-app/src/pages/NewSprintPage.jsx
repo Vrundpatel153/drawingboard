@@ -5,6 +5,7 @@ import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import { CONTACT_EMAIL, WHATSAPP_URL } from '../utils/siteConfig';
 import './NewHomePage.css';
+import './NewSprintPage.css';
 
 const TRUSTED_BRANDS_TEXT = [
   'Millet Matters',
@@ -184,7 +185,7 @@ export default function NewSprintPage() {
   };
 
   return (
-    <div className="newhome-root">
+    <div className="newhome-root newsprint-root">
       {/* Consistent V2 Navbar */}
       <V2Navbar />
 

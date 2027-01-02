@@ -352,10 +352,11 @@
 }
 
 .nsvc-card-title {
-  font-family: 'Big Shoulders Display', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
-  font-size: 29px;
-  line-height: 0.95;
+  font-size: 25px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--fv2-indigo);
   margin: 0;

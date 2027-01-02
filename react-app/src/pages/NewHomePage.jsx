@@ -992,7 +992,7 @@ export default function NewHomePage() {
             <p>{activeModalCase.description}</p>
             <div className="case-modal-actions">
               <Link
-                to={`/work/${activeModalCase.slug}`}
+                to={`/newwork/${activeModalCase.slug}`}
                 className="btn"
                 onClick={() => setActiveModalCase(null)}
               >

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import V2Navbar from '../components/V2Navbar';
+import V2TestimonialsSection from '../components/V2TestimonialsSection';
 import EditorialFooter from '../components/EditorialFooter';
 import useSEO from '../hooks/useSEO';
 import projectsData from '../data/projectsData.json';
@@ -335,6 +336,8 @@ export default function NewWorkPage() {
           </div>
         )}
       </main>
+
+      <V2TestimonialsSection />
 
       <EditorialFooter />
     </div>

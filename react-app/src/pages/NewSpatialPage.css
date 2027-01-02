@@ -123,11 +123,13 @@
 .nsp-work-card.is-lavender {
   background: var(--fv2-lavender);
   color: var(--fv2-indigo);
+  border: 1.25px solid var(--fv2-indigo);
 }
 
 .nsp-work-card.is-green {
   background: var(--fv2-green);
   color: var(--fv2-indigo);
+  border: 1.25px solid var(--fv2-indigo);
 }
 
 .nsp-work-tag {

@@ -395,8 +395,8 @@
 /* Materials & Finishes Grid & Strip */
 .npkg-mat-box {
   border: 1.25px solid var(--fv2-indigo);
-  width: 78%;
-  max-width: 310px;
+  width: 86%;
+  max-width: 332px;
   margin: 22px auto 0;
   background: var(--fv2-cream);
 }

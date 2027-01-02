@@ -1,0 +1,233 @@
+.newsprint-root .note {
+  max-width: 680px;
+  margin-bottom: 24px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.newsprint-root .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+
+.newsprint-root .chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.newsprint-root .chip.on,
+.newsprint-root .chip:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.newsprint-root .stage {
+  background: var(--sb, var(--paper));
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 32px);
+  margin-bottom: 20px;
+}
+
+.newsprint-root .sh {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.newsprint-root .sh .num {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  font-size: 40px;
+  line-height: 0.9;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.newsprint-root .sh h3 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.newsprint-root .sh p {
+  margin: 0;
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.newsprint-root .items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.newsprint-root .it {
+  background: rgba(252, 250, 239, 0.72);
+  border: 1px solid rgba(43, 38, 117, 0.28);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.newsprint-root .it h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.newsprint-root .it .qty {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.newsprint-root .it p {
+  font-size: 13.5px;
+  line-height: 1.42;
+  margin: 0 0 8px;
+}
+
+.newsprint-root .it p:last-child {
+  margin-bottom: 0;
+}
+
+.newsprint-root .currency-switch {
+  display: inline-flex;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px;
+  background: var(--paper);
+  gap: 4px;
+}
+
+.newsprint-root .currency-switch button {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.newsprint-root .currency-switch button.on {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.newsprint-root .pg2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.newsprint-root .price {
+  background: var(--b, var(--paper));
+  border: 1.5px solid var(--ink);
+  border-radius: 24px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.newsprint-root .price h3 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.newsprint-root .price .big {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+.newsprint-root .price ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+}
+
+.newsprint-root .eq {
+  margin-top: 24px;
+  padding: 14px 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.newsprint-root .eq i {
+  font-style: normal;
+  color: var(--ink);
+}
+
+.newsprint-root .fm {
+  margin-top: 24px;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.newsprint-root .two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.newsprint-root .fi {
+  width: 100%;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 15px;
+  background: #FFFFFF;
+  color: var(--ink);
+  box-sizing: border-box;
+}
+
+.newsprint-root textarea.fi {
+  min-height: 110px;
+  resize: vertical;
+}
