@@ -1,11 +1,3 @@
-@font-face {
-  font-family: 'Naugh';
-  src: url('/fonts/naugh/naugh.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 .newhome-root {
   --paper: #FCFAEF;
   --ink: #2B2675;
@@ -29,6 +21,13 @@
 
 .newhome-root * {
   box-sizing: border-box;
+}
+
+.newhome-root h1,
+.newhome-root h2,
+.newhome-root h3,
+.newhome-root h4 {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
 }
 
 .newhome-root a {
@@ -590,6 +589,17 @@
   padding: clamp(60px, 8vw, 120px) 0;
 }
 
+.newhome-root #work,
+.newhome-root .scroll-story,
+.newhome-root .svc-section,
+.newhome-root .studio-section,
+.newhome-root .yel,
+.newhome-root .nhp-social-section,
+.newhome-root .faq-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
 .newhome-root .head {
   display: flex;
   justify-content: space-between;
@@ -641,7 +651,6 @@
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   padding: 6px 4px 20px;
   scrollbar-width: thin;

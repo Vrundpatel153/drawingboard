@@ -286,7 +286,10 @@ export default function NewWorkPage() {
                     src={optImg(proj.coverImage, 560)}
                     alt={title}
                     className="nw-card-img"
-                    loading={idx < 6 ? 'eager' : 'lazy'}
+                    width="560"
+                    height="350"
+                    fetchPriority={idx === 0 ? 'high' : undefined}
+                    loading={idx < 4 ? 'eager' : 'lazy'}
                     decoding="async"
                   />
                 </div>

@@ -42,6 +42,7 @@ footer.tdb-footer nav {
 }
 
 .tdb-footer h2 {
+  font-family: 'Bricolage Grotesque', Arial, sans-serif;
   font-size: clamp(38px, 6vw, 84px);
   margin: 14px 0 0;
   line-height: 0.92;

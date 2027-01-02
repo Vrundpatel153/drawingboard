@@ -23,26 +23,36 @@ const SPECS_ITEMS = [
     name: 'Brand Identity & Strategy',
     prices: { INR: 'From ₹3,50,000', USD: 'From $3,650', GBP: 'From £2,850' },
     iconSrc: '/figma-v2/icons/spec_brand.png',
+    iconW: 62,
+    iconH: 64,
   },
   {
     name: 'SaaS Branding & UI/UX',
     prices: { INR: 'From ₹4,75,000', USD: 'From $4,960', GBP: 'From £3,700' },
     iconSrc: '/figma-v2/icons/spec_saas.png',
+    iconW: 62,
+    iconH: 64,
   },
   {
     name: 'Website & App Development',
     prices: { INR: 'From ₹1,43,145', USD: 'From $1,500', GBP: 'From £1,120' },
     iconSrc: '/figma-v2/icons/spec_web.png',
+    iconW: 62,
+    iconH: 64,
   },
   {
     name: 'Structural Packaging & Print',
     prices: { INR: 'From ₹3,25,000', USD: 'From $3,400', GBP: 'From £2,520' },
     iconSrc: '/figma-v2/icons/spec_pkg.png',
+    iconW: 62,
+    iconH: 64,
   },
   {
     name: 'Spatial Branding & Brand Environments',
     prices: { INR: 'From ₹5,45,000', USD: 'From $6,500', GBP: 'From £4,850' },
     iconSrc: '/figma-v2/icons/spec_spatial.png',
+    iconW: 62,
+    iconH: 62,
   },
 ];
 
@@ -52,6 +62,8 @@ const DISCIPLINES = [
     num: '01',
     variant: 'is-green',
     image: '/figma-v2/svc_picco.jpg',
+    w: 284,
+    h: 123,
     title: 'PICCO',
     desc: 'We go beyond logos. Our strategy-driven branding process fuses market positioning with refined typography and visual architecture to build an eduring identity system that grows with your business.',
     pricePill: 'From ₹3,50,000 ( $3,650 )',
@@ -64,6 +76,8 @@ const DISCIPLINES = [
     num: '02',
     variant: 'is-lavender',
     image: '/figma-v2/svc_saas.jpg',
+    w: 280,
+    h: 119,
     title: 'SAAS',
     desc: 'We bridge brand positioning with software reality - designing unified visual identifies, tokenized Figma component systems, and high - conversion web & app product surfaces built to scale.',
     pricePill: 'From ₹4,75,000 ( $4,960 )',
@@ -75,7 +89,9 @@ const DISCIPLINES = [
     eyebrow: 'FRONTEND & HIGH-CODE',
     num: '03',
     variant: 'is-white',
-    image: optImg('https://framerusercontent.com/images/uDdH4r3dDH0e0oPRnTJg7WFpE.webp?width=2404&height=1938', 900),
+    image: optImg('https://framerusercontent.com/images/uDdH4r3dDH0e0oPRnTJg7WFpE.webp?width=2404&height=1938', 720),
+    w: 428,
+    h: 345,
     title: 'WEBSITE',
     desc: 'From high-impact marketing websites to custom website applications,we engineer digital products that load fast,scale cleanly,and deliver sub-second performance without sacrificing design integrity.',
     pricePill: 'From ₹1,43,145 ( $1,500 )',
@@ -87,7 +103,9 @@ const DISCIPLINES = [
     eyebrow: 'STRUCTURAL PACKAGING',
     num: '04',
     variant: 'is-green',
-    image: optImg('https://framerusercontent.com/images/RQJI69utdAxFprNWe2HKz94CqO0.webp?width=2100&height=1183', 900),
+    image: optImg('https://framerusercontent.com/images/RQJI69utdAxFprNWe2HKz94CqO0.webp?width=2100&height=1183', 720),
+    w: 428,
+    h: 241,
     title: 'PRINT SPEC',
     desc: 'We engineer physical packaging systems that command retail shelves and elevate unboxing moments. From structural dielines to tactile foil debossing, we ensure your physical product matches your brand prestige.',
     pricePill: 'From ₹3,25,000 ( $3,400 )',
@@ -99,7 +117,9 @@ const DISCIPLINES = [
     eyebrow: 'SPATIAL BRANDING',
     num: '05',
     variant: 'is-white',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472759/drawingsboard/03-spatial-environments/spatial-general/spatial_general_cafe_interior.jpg', 900),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472759/drawingsboard/03-spatial-environments/spatial-general/spatial_general_cafe_interior.jpg', 720),
+    w: 428,
+    h: 285,
     title: 'SPACES',
     desc: 'From the first sketch on paper to the spaces people remember. We translate brand identity into physical rooms,environmental graphics,material palettes,signage systems, and cohesive commercial experiences.',
     pricePill: 'From ₹5,45,000 ( $6,500 )',
@@ -230,7 +250,7 @@ export default function NewServicesPage() {
                 {SPECS_ITEMS.map((item) => (
                   <div key={item.name} className="nsvc-spec-row">
                     <div className="nsvc-spec-left">
-                      <img src={item.iconSrc} alt="" aria-hidden="true" className="nsvc-spec-icon" style={{ background: 'transparent', objectFit: 'contain' }} />
+                      <img src={item.iconSrc} alt="" aria-hidden="true" width={item.iconW} height={item.iconH} loading="lazy" decoding="async" className="nsvc-spec-icon" style={{ background: 'transparent', objectFit: 'contain' }} />
                       <span className="nsvc-spec-name">{item.name}</span>
                     </div>
                     <span className="nsvc-spec-price">{item.prices[currency]}</span>
@@ -336,7 +356,7 @@ export default function NewServicesPage() {
                         <span>{item.num}</span>
                       </div>
                       <div className="nsvc-card-img-wrap">
-                        <img src={item.image} alt={item.title} className="nsvc-card-img" />
+                        <img src={item.image} alt={item.title} width={item.w} height={item.h} loading="lazy" decoding="async" className="nsvc-card-img" />
                       </div>
                       <div className="nsvc-card-title-row">
                         <h3 className="nsvc-card-title">{item.title}</h3>

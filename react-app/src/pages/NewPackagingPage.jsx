@@ -54,36 +54,48 @@ const FORMAT_DECK = [
     title: 'Boxes &\ncartons',
     sub: 'Folding cartons • Rigid boxes',
     img: '/figma-v2/pkg_boxes_cartons.jpg',
+    w: 374,
+    h: 278,
     variant: 'is-white',
   },
   {
     title: 'Flexible\nPackaging',
     sub: 'Pouches • sachets • wraps',
     img: '/figma-v2/pkg_flexible.jpg',
+    w: 188,
+    h: 140,
     variant: 'is-lavender',
   },
   {
     title: 'Bottles &\nJars',
     sub: 'Labels • sleeves • containers',
     img: '/figma-v2/pkg_bottles.jpg',
+    w: 188,
+    h: 140,
     variant: 'is-green',
   },
   {
     title: 'Tins &\nCanisters',
     sub: 'Premium and everyday formats',
     img: '/figma-v2/pkg_tins.jpg',
+    w: 188,
+    h: 140,
     variant: 'is-white',
   },
   {
     title: 'Labels &\nInserts',
     sub: 'Product labels • cards • sleeves',
     img: '/figma-v2/pkg_salt_burn.jpg',
+    w: 355,
+    h: 282,
     variant: 'is-lavender',
   },
   {
     title: 'Mailers &\nunboxing',
     sub: 'Shipping • gifting • e-commerce',
     img: '/figma-v2/pkg_salt_burn.jpg',
+    w: 355,
+    h: 282,
     variant: 'is-green',
   },
 ];
@@ -319,7 +331,7 @@ export default function NewPackagingPage() {
                     }}
                   >
                     <div className="npkg-deck-img-wrap">
-                      <img src={activeDeck.img} alt={activeDeck.title.replace('\n', ' ')} />
+                      <img src={activeDeck.img} alt={activeDeck.title.replace('\n', ' ')} width={activeDeck.w} height={activeDeck.h} loading="lazy" decoding="async" />
                     </div>
                     <h3 className="npkg-deck-title" style={{ whiteSpace: 'pre-line' }}>
                       {activeDeck.title}
@@ -358,6 +370,10 @@ export default function NewPackagingPage() {
                 <img
                   src="/figma-v2/pkg_dieline.png"
                   alt="FORM. skincare structural dieline blueprint showing Cut, Fold, Bleed and Safe Area"
+                  width="675"
+                  height="422"
+                  loading="lazy"
+                  decoding="async"
                   className="npkg-dieline-img"
                 />
                 <div className="npkg-legend-pill">
@@ -369,7 +385,7 @@ export default function NewPackagingPage() {
               </div>
 
               <div className="npkg-assembled-card">
-                <img src="/figma-v2/pkg_assembled_carton.png" alt="FORM. skincare assembled 3D carton" />
+                <img src="/figma-v2/pkg_assembled_carton.png" alt="FORM. skincare assembled 3D carton" width="261" height="300" loading="lazy" decoding="async" />
                 <div>
                   <h3>Assembled Carton</h3>
                   <p>The final, folded and ready-to-use packaging.</p>
@@ -465,7 +481,7 @@ export default function NewPackagingPage() {
             <div className="npkg-mat-strip" aria-label="Material and finish photography strip">
               {MATERIAL_IMAGES.map((src, i) => (
                 <div key={src} className="npkg-mat-tile">
-                  <img src={src} alt={`Packaging finish sample ${i + 1}`} />
+                  <img src={src} alt={`Packaging finish sample ${i + 1}`} width="405" height="540" loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>

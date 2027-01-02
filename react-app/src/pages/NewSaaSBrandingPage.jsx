@@ -306,6 +306,10 @@ export default function NewSaaSBrandingPage() {
             <img
               src="/figma-v2/saas_radiance.jpg"
               alt="Radiance minimalist card photography on mossy wood"
+              width="341"
+              height="224"
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
         </section>
@@ -347,7 +351,7 @@ export default function NewSaaSBrandingPage() {
             {PRODUCT_SERVICES.map((item) => (
               <article key={item.title} className="nsaas-product-card">
                 <div className="nsaas-product-img">
-                  <img src={item.img} alt={item.title} />
+                  <img src={item.img} alt={item.title} width="158" height="86" loading="lazy" decoding="async" />
                 </div>
                 <div className="nsaas-product-body">
                   <h3>{item.title}</h3>
@@ -455,6 +459,10 @@ export default function NewSaaSBrandingPage() {
               <img
                 src="/figma-v2/saas_bloom.png"
                 alt="Bloom mobile product UI showcase"
+                width="180"
+                height="347"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>

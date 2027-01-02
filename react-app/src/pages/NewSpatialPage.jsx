@@ -122,6 +122,10 @@ export default function NewSpatialPage() {
             <img
               src="/figma-v2/spatial_hero.jpg"
               alt="Custom branded retail and commercial interior space"
+              width="685"
+              height="733"
+              fetchPriority="high"
+              decoding="async"
               className="nsp-hero-img"
             />
           </div>
@@ -194,6 +198,10 @@ export default function NewSpatialPage() {
               <img
                 src="/figma-v2/spatial_space_1.jpg"
                 alt="Hospitality lounge and dining alcove with warm architectural arches"
+                width="639"
+                height="759"
+                loading="lazy"
+                decoding="async"
                 className="nsp-space-img"
               />
             </figure>
@@ -201,6 +209,10 @@ export default function NewSpatialPage() {
               <img
                 src="/figma-v2/spatial_space_2.jpg"
                 alt="Sculptural showroom and contemporary lounge interior"
+                width="637"
+                height="847"
+                loading="lazy"
+                decoding="async"
                 className="nsp-space-img"
               />
             </figure>

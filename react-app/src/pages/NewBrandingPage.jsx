@@ -5,58 +5,20 @@ import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import V2TestimonialsSection from '../components/V2TestimonialsSection';
 import { CoreIdentityIcon, AdditionalAppsIcon } from '../components/FigmaV2Illustrations';
+import { ROW1_LOGOS, ROW2_LOGOS, ROW3_LOGOS } from '../data/v2BrandLogos';
 import { optImg } from '../utils/optimizeMedia';
 import '../styles/figmaV2Shared.css';
 import './NewBrandingPage.css';
 
-const ROW1_LOGOS = [
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473008/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_clip_path_group.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473009/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001687.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473009/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001964.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473010/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001965.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473010/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001966.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473011/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000002217.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473012/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000002324.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473012/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000003522.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473013/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000003523.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473014/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000004603.png',
-];
-
-const ROW2_LOGOS = [
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473014/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_13.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473014/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_17_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473015/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_18_4.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473015/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_19_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473016/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_2_6.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473017/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_20_3.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473017/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_24_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473017/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_25_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473018/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_26_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473019/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_30_1.png',
-];
-
-const ROW3_LOGOS = [
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473019/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_4_6.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473019/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5_5.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473020/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5137_1.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473020/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5138_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473021/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5139_1.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473021/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5140_3.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473021/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5141_3.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473022/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5145.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473022/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5148.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473023/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_6_9.png',
-];
-
 const SELECTED_WORK = [
-  { title: 'After8® Wellness', img: optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 800), slug: 'after8%C2%AE---reimagining-intimacy-for-a-new-generation.' },
-  { title: 'Dabbo Madrid', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', 800), slug: 'dabbo-madrid-hot-dog-coffee-branding' },
-  { title: 'Forte Architecture', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471000/drawingsboard/01-case-studies/forte-luxury-architecture/forte_02.png', 800), slug: 'forte-luxury-architecture-brand-identity' },
-  { title: 'Bonta Gelato', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', 800), slug: 'bontà-gelato-luxury-packaging-identity' },
-  { title: 'Gusto Pottery', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471270/drawingsboard/01-case-studies/gusto-pottery/gusto_01.png', 800), slug: 'gusto-pottery' },
-  { title: 'High Life Residences', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471469/drawingsboard/01-case-studies/high-life-residences/high_life_04.jpg', 800), slug: 'high-life-residences' },
-  { title: 'Ajumma Kitchen', img: optImg('https://framerusercontent.com/images/lDJGRw6ojn1T4R3Kty0DiGRtA.jpg', 800), slug: 'ajumma-kitchen-modern-asian-bistro' },
-  { title: 'Orient Developers', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472304/drawingsboard/01-case-studies/orient-developers/orient_page_04.jpg', 800), slug: 'orient-developers' },
+  { title: 'After8® Wellness', img: optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 560), slug: 'after8%C2%AE---reimagining-intimacy-for-a-new-generation.' },
+  { title: 'Dabbo Madrid', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', 560), slug: 'dabbo-madrid-hot-dog-coffee-branding' },
+  { title: 'Forte Architecture', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471000/drawingsboard/01-case-studies/forte-luxury-architecture/forte_02.png', 560), slug: 'forte-luxury-architecture-brand-identity' },
+  { title: 'Bonta Gelato', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', 560), slug: 'bontà-gelato-luxury-packaging-identity' },
+  { title: 'Gusto Pottery', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471270/drawingsboard/01-case-studies/gusto-pottery/gusto_01.png', 560), slug: 'gusto-pottery' },
+  { title: 'High Life Residences', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471469/drawingsboard/01-case-studies/high-life-residences/high_life_04.jpg', 560), slug: 'high-life-residences' },
+  { title: 'Ajumma Kitchen', img: optImg('https://framerusercontent.com/images/lDJGRw6ojn1T4R3Kty0DiGRtA.jpg', 560), slug: 'ajumma-kitchen-modern-asian-bistro' },
+  { title: 'Orient Developers', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472304/drawingsboard/01-case-studies/orient-developers/orient_page_04.jpg', 560), slug: 'orient-developers' },
 ];
 
 const STAGES = [
@@ -131,21 +93,29 @@ const STAGES = [
 const IDENTITY_ELEMENTS = [
   {
     img: '/figma-v2/brand_maki.jpg',
+    w: 163,
+    h: 74,
     title: 'Logo architecture',
     desc: 'Primary logo, secondary marks and monograms.',
   },
   {
     img: '/figma-v2/brand_typography.jpg',
+    w: 338,
+    h: 174,
     title: 'Typography',
     desc: 'Font families, hierarchy and type applications.',
   },
   {
     img: '/figma-v2/brand_colour.jpg',
+    w: 163,
+    h: 74,
     title: 'Colour system',
     desc: 'Primary, secondary and supporting palettes.',
   },
   {
     img: '/figma-v2/brand_visual.jpg',
+    w: 163,
+    h: 74,
     title: 'Visual language',
     desc: 'Patterns, graphics, icons and image direction.',
   },
@@ -360,13 +330,15 @@ export default function NewBrandingPage() {
           {[ROW1_LOGOS, ROW2_LOGOS, ROW3_LOGOS].map((row, idx) => (
             <div key={idx} className="nbr-logo-marquee">
               <div className={`nbr-logo-row ${idx === 1 ? 'is-reverse' : ''}`}>
-                {[...row, ...row].map((src, i) => (
+                {[...row, ...row].map((logo, i) => (
                   <img
                     key={`${idx}-${i}`}
-                    src={optImg(src, { h: 52, upscale: true })}
+                    src={optImg(logo.url, { h: 52, upscale: true })}
                     alt="Client brand logo"
                     className="nbr-logo-img"
-                    height="26"
+                    width={logo.w}
+                    height={logo.h}
+                    loading="lazy"
                     decoding="async"
                   />
                 ))}
@@ -404,7 +376,7 @@ export default function NewBrandingPage() {
           <div ref={workRailRef} className="nbr-work-rail">
             {SELECTED_WORK.map((work) => (
               <Link key={work.title} to={`/newwork/${work.slug}`} className="nbr-work-card">
-                <img src={work.img} alt={work.title} decoding="async" />
+                <img src={work.img} alt={work.title} width="380" height="295" loading="lazy" decoding="async" />
                 <div className="nbr-work-card-title">{work.title}</div>
               </Link>
             ))}
@@ -429,6 +401,10 @@ export default function NewBrandingPage() {
               <img
                 src="/figma-v2/brand_dabbo.jpg"
                 alt="Dabbo custom matchbook and packaging application"
+                width="346"
+                height="328"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -500,7 +476,7 @@ export default function NewBrandingPage() {
             {IDENTITY_ELEMENTS.map((el) => (
               <article key={el.title} className="nbr-element-card">
                 <div className="nbr-element-img-wrap">
-                  <img src={el.img} alt={el.title} />
+                  <img src={el.img} alt={el.title} width={el.w} height={el.h} loading="lazy" decoding="async" />
                 </div>
                 <div className="nbr-element-body">
                   <h3>{el.title}</h3>
@@ -529,6 +505,10 @@ export default function NewBrandingPage() {
                 <img
                   src="/figma-v2/brand_real_world.jpg"
                   alt="GET YOUR GREEN ON framed poster display"
+                  width="351"
+                  height="342"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>

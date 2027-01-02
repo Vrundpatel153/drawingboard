@@ -7,49 +7,13 @@ import V2Navbar from '../components/V2Navbar';
 import V2Select from '../components/V2Select';
 import EditorialFooter from '../components/EditorialFooter';
 import { clientTestimonials } from '../data/clientTestimonials';
+import { ROW1_LOGOS, ROW2_LOGOS, ROW3_LOGOS } from '../data/v2BrandLogos';
 import { optImg, optVideo } from '../utils/optimizeMedia';
 import './NewHomePage.css';
 
 const WORDS = ['brands', 'packaging', 'websites', 'launches'];
 
-const ROW1_LOGOS = [
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473008/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_clip_path_group.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473009/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001687.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473009/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001964.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473010/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001965.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473010/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000001966.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473011/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000002217.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473012/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000002324.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473012/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000003522.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473013/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000003523.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473014/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_1000004603.png'
-];
-
-const ROW2_LOGOS = [
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473014/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_13.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473014/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_17_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473015/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_18_4.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473015/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_19_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473016/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_2_6.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473017/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_20_3.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473017/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_24_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473017/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_25_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473018/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_26_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473019/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_30_1.png'
-];
-
-const ROW3_LOGOS = [
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473019/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_4_6.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473019/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5_5.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473020/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5137_1.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473020/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5138_2.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473021/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5139_1.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473021/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5140_3.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473021/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5141_3.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473022/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5145.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473022/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_5148.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795473023/drawingsboard/05-brand-logos/partner-and-client-marks/brand_logo_group_6_9.png'
-];
+const HERO_SHOWCASE_IMG = optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 1024);
 
 const CASE_STUDIES = [
   {
@@ -58,7 +22,7 @@ const CASE_STUDIES = [
     category: 'Wellness',
     index: '01',
     description: 'Intimate care for a generation that’s done whispering. A full identity, packaging and digital system.',
-    image: optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 900),
+    image: optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 720),
     spanClass: 's7',
     bg: '#D1D84E',
     color: '#2B2675',
@@ -70,7 +34,7 @@ const CASE_STUDIES = [
     category: 'Architecture',
     index: '02',
     description: 'A refined identity for an architecture and real estate practice: arch monogram, high-contrast serif, forest green and warm cream, from signage to shopping bags.',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471086/drawingsboard/01-case-studies/forte-luxury-architecture/forte_01.png', 900),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471086/drawingsboard/01-case-studies/forte-luxury-architecture/forte_01.png', 720),
     spanClass: 's5',
     bg: '#A99BF7',
     color: '#2B2675',
@@ -82,7 +46,7 @@ const CASE_STUDIES = [
     category: 'Food & beverage',
     index: '03',
     description: 'Retro street food for Madrid: folding hot dog clamshells, carrier boxes, coffee cups and greaseproof paper, made to be held and photographed.',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', 900),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', 720),
     spanClass: 's5',
     bg: '#FCFAEF',
     color: '#2B2675',
@@ -94,7 +58,7 @@ const CASE_STUDIES = [
     category: 'Real estate',
     index: '04',
     description: '“It’s High Life.” Light trails and architectural grids for a luxury residential tower, from gold-foil sales folios to a resident app.',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471371/drawingsboard/01-case-studies/high-life-residences/high_life_02.jpg', 900),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471371/drawingsboard/01-case-studies/high-life-residences/high_life_02.jpg', 720),
     spanClass: 's7',
     bg: '#FCFAEF',
     color: '#2B2675',
@@ -106,7 +70,7 @@ const CASE_STUDIES = [
     category: 'Spatial',
     index: '05',
     description: 'Crafting spaces, building legacies. Spatial design, wayfinding, a corporate identity suite and a sales gallery system.',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472292/drawingsboard/01-case-studies/orient-developers/orient_page_02.jpg', 900),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472292/drawingsboard/01-case-studies/orient-developers/orient_page_02.jpg', 720),
     spanClass: 's7',
     bg: '#D1D84E',
     color: '#2B2675',
@@ -118,7 +82,7 @@ const CASE_STUDIES = [
     category: 'Food & beverage',
     index: '06',
     description: 'Gelato from the great outdoors. Cascade mountain contours meet melting-gelato texture on bright, activewear-style packaging.',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', 900),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', 720),
     spanClass: 's5',
     bg: '#A99BF7',
     color: '#2B2675',
@@ -503,10 +467,10 @@ export default function NewHomePage() {
                 </div>
                 <div className="hero-showcase-media">
                   <img
-                    src={CASE_STUDIES[0].image}
+                    src={HERO_SHOWCASE_IMG}
                     alt="After8® brand identity and packaging"
-                    width="1685"
-                    height="933"
+                    width="1024"
+                    height="567"
                     fetchPriority="high"
                     decoding="async"
                   />
@@ -533,7 +497,7 @@ export default function NewHomePage() {
           <div className="nh-marquee-track fast">
             {ROW1_LOGOS.concat(ROW1_LOGOS).map((logo, i) => (
               <div key={i} className="nh-marquee-item">
-                <img src={optImg(logo, { h: 52, upscale: true })} alt={`Trusted brand ${i + 1}`} height="26" decoding="async" />
+                <img src={optImg(logo.url, { h: 52, upscale: true })} alt={`Trusted brand ${i + 1}`} width={logo.w} height={logo.h} decoding="async" />
               </div>
             ))}
           </div>
@@ -542,7 +506,7 @@ export default function NewHomePage() {
           <div className="nh-marquee-track rtl">
             {ROW2_LOGOS.concat(ROW2_LOGOS).map((logo, i) => (
               <div key={i} className="nh-marquee-item">
-                <img src={optImg(logo, { h: 52, upscale: true })} alt={`Trusted brand ${i + 1}`} height="26" decoding="async" />
+                <img src={optImg(logo.url, { h: 52, upscale: true })} alt={`Trusted brand ${i + 1}`} width={logo.w} height={logo.h} decoding="async" />
               </div>
             ))}
           </div>
@@ -551,7 +515,7 @@ export default function NewHomePage() {
           <div className="nh-marquee-track slow">
             {ROW3_LOGOS.concat(ROW3_LOGOS).map((logo, i) => (
               <div key={i} className="nh-marquee-item">
-                <img src={optImg(logo, { h: 52, upscale: true })} alt={`Trusted brand ${i + 1}`} height="26" decoding="async" />
+                <img src={optImg(logo.url, { h: 52, upscale: true })} alt={`Trusted brand ${i + 1}`} width={logo.w} height={logo.h} decoding="async" />
               </div>
             ))}
           </div>
@@ -569,7 +533,7 @@ export default function NewHomePage() {
       <div className="stripw" aria-hidden="true">
         <div className="strip">
           {[...STRIP_IMAGES, ...STRIP_IMAGES].map((src, i) => (
-            <img key={i} src={src} alt="Studio work preview" width="320" height="240" decoding="async" />
+            <img key={i} src={src} alt="Studio work preview" width="320" height="240" loading="lazy" decoding="async" />
           ))}
         </div>
       </div>
@@ -627,7 +591,7 @@ export default function NewHomePage() {
                   <span>{c.index}</span>
                 </div>
                 <div className="im" onClick={() => setActiveModalCase(c)}>
-                  <img src={c.image} alt={`${c.title} case study`} width="430" height="269" decoding="async" />
+                  <img src={c.image} alt={`${c.title} case study`} width="430" height="269" loading="lazy" decoding="async" />
                   <span className="im-hint mono">Click for Quick Preview ↗</span>
                 </div>
                 <div className="c-info">
@@ -861,6 +825,7 @@ export default function NewHomePage() {
                     className="nhp-founder-img"
                     width="300"
                     height="360"
+                    loading="lazy"
                     decoding="async"
                     style={{
                       objectPosition: t.imgPosition || 'center 25%',
@@ -922,6 +887,7 @@ export default function NewHomePage() {
                         className="nhp-video-poster"
                         width="300"
                         height="360"
+                        loading="lazy"
                         decoding="async"
                         style={mediaStyle}
                       />
@@ -970,8 +936,10 @@ export default function NewHomePage() {
 
             <form onSubmit={handleBriefSubmit}>
               <div className="form-group">
-                <label>Your Name</label>
+                <label htmlFor="nh-brief-name">Your Name</label>
                 <input
+                  id="nh-brief-name"
+                  name="name"
                   type="text"
                   required
                   placeholder="e.g. Maya Sharma"
@@ -981,8 +949,10 @@ export default function NewHomePage() {
               </div>
 
               <div className="form-group">
-                <label>Work Email</label>
+                <label htmlFor="nh-brief-email">Work Email</label>
                 <input
+                  id="nh-brief-email"
+                  name="email"
                   type="email"
                   required
                   placeholder="e.g. maya@brand.com"
@@ -992,7 +962,7 @@ export default function NewHomePage() {
               </div>
 
               <div className="form-group">
-                <label>Primary Service</label>
+                <label id="nh-brief-service-label">Primary Service</label>
                 <V2Select
                   ariaLabel="Primary Service"
                   value={briefData.service}
@@ -1002,7 +972,7 @@ export default function NewHomePage() {
               </div>
 
               <div className="form-group">
-                <label>Target Investment Range</label>
+                <label id="nh-brief-budget-label">Target Investment Range</label>
                 <V2Select
                   ariaLabel="Target Investment Range"
                   value={briefData.budget}
@@ -1012,8 +982,10 @@ export default function NewHomePage() {
               </div>
 
               <div className="form-group">
-                <label>Project Context</label>
+                <label htmlFor="nh-brief-notes">Project Context</label>
                 <textarea
+                  id="nh-brief-notes"
+                  name="notes"
                   rows="3"
                   required
                   placeholder="What is your brand building, and what does success look like?"
@@ -1031,7 +1003,7 @@ export default function NewHomePage() {
 
             {briefOutput && (
               <div className="brief-output">
-                <textarea readOnly value={briefOutput} rows="5" />
+                <textarea aria-label="Generated project brief" readOnly value={briefOutput} rows="5" />
                 <div className="brief-actions">
                   <button type="button" className="btn y" onClick={handleCopyBrief}>
                     Copy to Clipboard

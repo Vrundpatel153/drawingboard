@@ -99,6 +99,7 @@ export default function V2TestimonialsSection() {
                   className="v2t-founder-img"
                   width="300"
                   height="360"
+                  loading="lazy"
                   decoding="async"
                   style={{
                     objectPosition: t.imgPosition || 'center 25%',
@@ -160,6 +161,7 @@ export default function V2TestimonialsSection() {
                       className="v2t-video-poster"
                       width="300"
                       height="360"
+                      loading="lazy"
                       decoding="async"
                       style={mediaStyle}
                     />

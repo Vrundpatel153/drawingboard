@@ -14,52 +14,52 @@ import '../styles/figmaV2Shared.css';
 import './NewStudioPage.css';
 
 const CLIENT_AVATARS = [
-  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472768/drawingsboard/04-brand-pages/studio/studio_studio_about_04.jpg', 160),
-  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472792/drawingsboard/04-brand-pages/studio/studio_studio_about_05.jpg', 160),
-  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472772/drawingsboard/04-brand-pages/studio/studio_studio_about_06.jpg', 160),
-  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472767/drawingsboard/04-brand-pages/studio/studio_studio_about_07.webp', 160),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472768/drawingsboard/04-brand-pages/studio/studio_studio_about_04.jpg', 110),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472792/drawingsboard/04-brand-pages/studio/studio_studio_about_05.jpg', 110),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472772/drawingsboard/04-brand-pages/studio/studio_studio_about_06.jpg', 110),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472767/drawingsboard/04-brand-pages/studio/studio_studio_about_07.webp', 110),
 ];
 
 const TEAM_MEMBERS = [
   {
     name: 'Vinayak Agarwal',
     role: 'Founder',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472771/drawingsboard/04-brand-pages/studio/studio_studio_about_10.jpg', 500),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472771/drawingsboard/04-brand-pages/studio/studio_studio_about_10.jpg', 360),
   },
   {
     name: 'RajLaxmi',
     role: 'Brand Designer & illustrator',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472773/drawingsboard/04-brand-pages/studio/studio_studio_about_12.jpg', 500),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472773/drawingsboard/04-brand-pages/studio/studio_studio_about_12.jpg', 360),
   },
   {
     name: 'Ajit Biswas',
     role: 'Web & App Developer',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472773/drawingsboard/04-brand-pages/studio/studio_studio_about_13.jpg', 500),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472773/drawingsboard/04-brand-pages/studio/studio_studio_about_13.jpg', 360),
   },
   {
     name: 'Vrund Patel',
     role: 'Web & App Developer',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472793/drawingsboard/04-brand-pages/studio/studio_vrund_patel.jpg', 500),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472793/drawingsboard/04-brand-pages/studio/studio_vrund_patel.jpg', 360),
   },
   {
     name: 'Jane Taylor',
     role: 'UI/UX Designer',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472799/drawingsboard/04-brand-pages/studio/studio_studio_about_14.jpg', 500),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472799/drawingsboard/04-brand-pages/studio/studio_studio_about_14.jpg', 360),
   },
   {
     name: 'Michael Wilson',
     role: 'Photographer',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472796/drawingsboard/04-brand-pages/studio/studio_studio_about_15.jpg', 500),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472796/drawingsboard/04-brand-pages/studio/studio_studio_about_15.jpg', 360),
   },
   {
     name: 'Trisha Agarwal',
     role: 'Brand Designer',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472775/drawingsboard/04-brand-pages/studio/studio_studio_about_16.jpg', 500),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472775/drawingsboard/04-brand-pages/studio/studio_studio_about_16.jpg', 360),
   },
   {
     name: 'Omisha Ghandi',
     role: 'Creative Head',
-    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472758/drawingsboard/04-brand-pages/studio/studio_omisha_ghandi.webp', 500),
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472758/drawingsboard/04-brand-pages/studio/studio_omisha_ghandi.webp', 360),
   },
 ];
 
@@ -144,7 +144,7 @@ export default function NewStudioPage() {
               <div className="fv2-mono nstd-eyebrow">CLIENT CONFIDENCE &amp; REPUTATION</div>
               <div className="nstd-avatars-wrap">
                 {CLIENT_AVATARS.map((src, idx) => (
-                  <img key={src} src={src} alt={`Client ${idx + 1}`} className="nstd-avatar" />
+                  <img key={src} src={src} alt={`Client ${idx + 1}`} width="52" height="52" decoding="async" className="nstd-avatar" />
                 ))}
                 <div className="nstd-avatar-badge">
                   65+
@@ -191,6 +191,9 @@ export default function NewStudioPage() {
                 src={optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472779/drawingsboard/04-brand-pages/studio/studio_studio_about_09.jpg', 700)}
                 alt="Commercial food photography and packaging production"
                 className="nstd-shoot-photo"
+                width="700"
+                height="467"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -270,6 +273,10 @@ export default function NewStudioPage() {
               <img
                 src={currentMember.image}
                 alt={currentMember.name}
+                width="168"
+                height="200"
+                loading="lazy"
+                decoding="async"
                 className="nstd-team-hero-img"
               />
               <div className="nstd-team-info">
@@ -289,7 +296,7 @@ export default function NewStudioPage() {
                   className={`nstd-thumb-btn ${idx === activeTeam ? 'is-active' : ''}`}
                   onClick={() => setActiveTeam(idx)}
                 >
-                  <img src={member.image} alt={member.name} />
+                  <img src={member.image} alt={member.name} width="82" height="82" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>

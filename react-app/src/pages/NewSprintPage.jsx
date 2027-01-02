@@ -385,7 +385,7 @@ export default function NewSprintPage() {
         <div className="stripw">
           <div className="strip">
             {STRIP_IMAGES.concat(STRIP_IMAGES).map((src, i) => (
-              <span key={i}><img src={src} alt={`Brand showcase ${i + 1}`} decoding="async" /></span>
+              <span key={i}><img src={src} alt={`Brand showcase ${i + 1}`} width="280" height="200" loading="lazy" decoding="async" /></span>
             ))}
           </div>
         </div>

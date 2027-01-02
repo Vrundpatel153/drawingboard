@@ -303,6 +303,10 @@ export default function NewHospitalityPage() {
             <img
               src="/figma-v2/hosp_hero.jpg"
               alt="Boutique resort pool framed by palm trees and cabanas"
+              width="780"
+              height="452"
+              fetchPriority="high"
+              decoding="async"
               className="nhosp-hero-img"
             />
           </div>
@@ -357,7 +361,7 @@ export default function NewHospitalityPage() {
               return (
                 <article key={disc.id} className="nhosp-disc-card">
                   <div className="nhosp-disc-media">
-                    <img src={disc.image} alt={disc.alt} />
+                    <img src={disc.image} alt={disc.alt} width="692" height="410" loading="lazy" decoding="async" />
                   </div>
                   <div className="nhosp-disc-drawer">
                     <button
@@ -403,6 +407,10 @@ export default function NewHospitalityPage() {
             <img
               src="/figma-v2/hosp_bedroom.jpg"
               alt="Boutique resort bedroom suite opening onto tropical terrace"
+              width="684"
+              height="454"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -446,7 +454,7 @@ export default function NewHospitalityPage() {
 
           <div className="nhosp-nuvaya-card">
             <div className="nhosp-nuvaya-media">
-              <img src={activeNuvaya.image} alt={activeNuvaya.alt} />
+              <img src={activeNuvaya.image} alt={activeNuvaya.alt} width="684" height="462" loading="lazy" decoding="async" />
             </div>
             <div className="nhosp-nuvaya-body">
               <div className="nhosp-nuvaya-kicker fv2-mono">{activeNuvaya.kicker}</div>

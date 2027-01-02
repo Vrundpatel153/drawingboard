@@ -299,6 +299,10 @@ export default function NewDevelopmentPage() {
             <img
               src="/figma-v2/hcw_hero.jpg"
               alt="Laptop displaying high-code editorial website design in studio environment"
+              width="626"
+              height="614"
+              fetchPriority="high"
+              decoding="async"
               className="ndev-hero-img"
             />
           </div>
@@ -323,7 +327,7 @@ export default function NewDevelopmentPage() {
               return (
                 <article key={track.id} className="ndev-build-card">
                   <div className="ndev-build-media">
-                    <img src={track.image} alt={track.alt} />
+                    <img src={track.image} alt={track.alt} width="696" height="390" loading="lazy" decoding="async" />
                   </div>
                   <div className="ndev-build-body">
                     <button
