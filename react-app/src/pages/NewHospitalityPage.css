@@ -1,4 +1,8 @@
 .newhosp-page {
+  padding-bottom: 0;
+}
+
+.newhosp-page main {
   padding-bottom: 56px;
 }
 

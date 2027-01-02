@@ -1,4 +1,8 @@
 .newpricing-page {
+  padding-bottom: 0;
+}
+
+.newpricing-page main {
   padding-bottom: 64px;
 }
 
