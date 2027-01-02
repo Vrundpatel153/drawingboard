@@ -1,8 +1,16 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { clientTestimonials } from '../data/clientTestimonials';
 import './V2TestimonialsSection.css';
 
-const FOUNDER_IDS = ['fahmi-rootly', 'sai-ghare', 'ashish-sharma', 'rajiv-sangoi'];
+const FOUNDER_IDS = [
+  'fahmi-rootly',
+  'sai-ghare',
+  'ashish-sharma',
+  'rajiv-sangoi',
+  'komal-makwana',
+  'chaitanya-kuchinad',
+  'shweta-goyal'
+];
 
 const VIDEO_TESTIMONIALS = [
   {
@@ -10,33 +18,42 @@ const VIDEO_TESTIMONIALS = [
     name: 'Rashika Jain',
     role: 'CEO, Northbyte',
     posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0001_d7jsfz.jpg',
-    embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0001_d7jsfz&autoplay=1'
+    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0001_d7jsfz.mp4',
+    videoScale: 1.16,
+    videoPos: 'center 42%'
   },
   {
     id: 'jagriti',
     name: 'Jagriti Bansal',
     role: "Owner, Shiba's Bar & kitchen",
     posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0000_anm7wf.jpg',
-    embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0000_anm7wf&autoplay=1'
+    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0000_anm7wf.mp4',
+    videoScale: 1,
+    videoPos: 'center 22%'
   },
   {
     id: 'priya',
     name: 'Priya Sharma',
     role: 'Founder, Lumen Fine Jewellery',
     posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0003_kca11r.jpg',
-    embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0003_kca11r&autoplay=1'
+    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0003_kca11r.mp4',
+    videoScale: 1,
+    videoPos: 'center 22%'
   },
   {
     id: 'sarah',
     name: 'Sarah Halder',
     role: 'Product Lead, Sonar Platform',
     posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0002_xy7yox.jpg',
-    embedUrl: 'https://player.cloudinary.com/embed/?cloud_name=vkrgr9y0&public_id=VID-20260727-WA0002_xy7yox&autoplay=1'
+    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0002_xy7yox.mp4',
+    videoScale: 1,
+    videoPos: 'center 22%'
   }
 ];
 
 export default function V2TestimonialsSection() {
   const [activeVideoId, setActiveVideoId] = useState(null);
+  const founderTrackRef = useRef(null);
 
   return (
     <section className="v2t-section" aria-label="Client stories and testimonials">
@@ -48,8 +65,28 @@ export default function V2TestimonialsSection() {
           Real client stories.
         </h2>
 
-        <div className="v2t-subhead">REAL FOUNDER STORIES &amp; TESTIMONIALS</div>
-        <div className="v2t-track">
+        <div className="v2t-subhead-row">
+          <div className="v2t-subhead">REAL FOUNDER STORIES &amp; TESTIMONIALS</div>
+          <div className="v2t-nav-group" aria-label="Scroll founder stories">
+            <button
+              type="button"
+              className="v2t-nav-btn"
+              aria-label="Previous founder stories"
+              onClick={() => founderTrackRef.current?.scrollBy({ left: -290, behavior: 'smooth' })}
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className="v2t-nav-btn"
+              aria-label="Next founder stories"
+              onClick={() => founderTrackRef.current?.scrollBy({ left: 290, behavior: 'smooth' })}
+            >
+              →
+            </button>
+          </div>
+        </div>
+        <div className="v2t-track v2t-founder-track" ref={founderTrackRef}>
           {FOUNDER_IDS.map((id) => {
             const t = clientTestimonials.find((item) => item.id === id);
             if (!t) return null;
@@ -59,6 +96,11 @@ export default function V2TestimonialsSection() {
                   src={t.image}
                   alt={`${t.name} — ${t.role}`}
                   className="v2t-founder-img"
+                  style={{
+                    objectPosition: t.imgPosition || 'center 25%',
+                    transform: t.imgScale && t.imgScale !== 1 ? `scale(${t.imgScale})` : undefined,
+                    transformOrigin: 'center 28%'
+                  }}
                 />
                 <div className="v2t-founder-top">
                   <div className="v2t-founder-name">{t.name}</div>
@@ -77,22 +119,42 @@ export default function V2TestimonialsSection() {
         <div className="v2t-track">
           {VIDEO_TESTIMONIALS.map((vid) => {
             const isPlaying = activeVideoId === vid.id;
+            const mediaStyle = {
+              objectPosition: vid.videoPos || 'center 25%',
+              ...(vid.videoScale && vid.videoScale !== 1
+                ? { transform: `scale(${vid.videoScale})`, transformOrigin: 'center 42%' }
+                : {})
+            };
             return (
               <div key={vid.id} className="v2t-video-card">
                 {isPlaying ? (
-                  <iframe
-                    src={vid.embedUrl}
-                    title={`${vid.name} testimonial video`}
-                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                    allowFullScreen
-                    className="v2t-video-iframe"
-                  />
+                  <>
+                    <video
+                      src={vid.videoUrl}
+                      poster={vid.posterUrl}
+                      autoPlay
+                      playsInline
+                      className="v2t-video-player"
+                      style={mediaStyle}
+                      onClick={() => setActiveVideoId(null)}
+                      onEnded={() => setActiveVideoId(null)}
+                    />
+                    <button
+                      type="button"
+                      className="v2t-video-close"
+                      aria-label={`Pause video testimonial from ${vid.name}`}
+                      onClick={() => setActiveVideoId(null)}
+                    >
+                      ❚❚
+                    </button>
+                  </>
                 ) : (
                   <>
                     <img
                       src={vid.posterUrl}
                       alt={`${vid.name} — ${vid.role}`}
                       className="v2t-video-poster"
+                      style={mediaStyle}
                     />
                     <button
                       type="button"
@@ -102,12 +164,12 @@ export default function V2TestimonialsSection() {
                     >
                       <span className="v2t-video-triangle" aria-hidden="true">▶</span>
                     </button>
-                    <div className="v2t-video-foot">
-                      <div className="v2t-video-name">{vid.name}</div>
-                      <div className="v2t-video-role">{vid.role}</div>
-                    </div>
                   </>
                 )}
+                <div className="v2t-video-foot">
+                  <div className="v2t-video-name">{vid.name}</div>
+                  <div className="v2t-video-role">{vid.role}</div>
+                </div>
               </div>
             );
           })}

@@ -11,6 +11,8 @@ export const clientTestimonials = [
     role: 'Founder, KORO',
     badge: 'E-Commerce & Brand Website',
     image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472784/drawingsboard/04-brand-pages/testimonials/testimonial_komal_makwana.webp',
+    imgPosition: 'center 8%',
+    imgScale: 1.0,
     quote: "Great experience with The Drawing Board on KORO's website. The team was patient, supportive, and coordinated smoothly; they brought our vision to life beautifully, while helping ease budget concerns. Truly happy with the outcome!"
   },
   {
@@ -19,6 +21,8 @@ export const clientTestimonials = [
     role: 'Director, M. K. Ghare',
     badge: 'Jewellery & Heritage Identity',
     image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472787/drawingsboard/04-brand-pages/testimonials/testimonial_sai_ghare.webp',
+    imgPosition: 'center 10%',
+    imgScale: 1.0,
     quote: "I really liked their service and prompt response. It was a pleasure to collaborate, and I'm definitely looking forward to more potential collaborations in the future."
   },
   {
@@ -27,6 +31,8 @@ export const clientTestimonials = [
     role: 'Marketing Head, Rootly',
     badge: 'Beverage & Packaging System',
     image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472783/drawingsboard/04-brand-pages/testimonials/testimonial_fahmi_rootly.webp',
+    imgPosition: 'center 32%',
+    imgScale: 1.04,
     quote: "Huge thanks to The Drawing Board for creating Rootly with thoughtful branding, beautiful packaging, honoring Ethiopian roots. Excited for many future collaborations."
   },
   {
@@ -35,6 +41,8 @@ export const clientTestimonials = [
     role: 'Founder, Beanfull',
     badge: 'Food & Consumer Goods',
     image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472782/drawingsboard/04-brand-pages/testimonials/testimonial_chaitanya_kuchinad.webp',
+    imgPosition: 'center 14%',
+    imgScale: 1.0,
     quote: "I'm incredibly grateful for the incredible work The Drawing Board has done. The team provided invaluable guidance. I highly recommend The Drawing Board for professional branding solutions."
   },
   {
@@ -43,6 +51,8 @@ export const clientTestimonials = [
     role: 'Co-Founder, Rio',
     badge: 'Beverage Can & Packaging',
     image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472786/drawingsboard/04-brand-pages/testimonials/testimonial_rajiv_sangoi.webp',
+    imgPosition: 'center 52%',
+    imgScale: 1.12,
     quote: "We recently got an energy drink can designed by The Drawing Board team. The team delivered very good results within the agreed timelines, and we are very happy with their work. We shall come back with more work for you very soon."
   },
   {
@@ -51,6 +61,8 @@ export const clientTestimonials = [
     role: 'Founder, TSH',
     badge: 'Full Brand Architecture & Web',
     image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472781/drawingsboard/04-brand-pages/testimonials/testimonial_ashish_sharma.webp',
+    imgPosition: 'center 14%',
+    imgScale: 1.04,
     quote: "The Drawing Board delivered a seamless brand identity experience, including naming, brand mark, packaging, website and trademark support. They understood our vision, communicated promptly, and welcomed feedback. Truly a creative, reliable team for building a strong brand."
   },
   {
@@ -59,6 +71,8 @@ export const clientTestimonials = [
     role: 'Founder, Nivala',
     badge: 'D2C Packaging & Unboxing Kit',
     image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472789/drawingsboard/04-brand-pages/testimonials/testimonial_shweta_goyal.webp',
+    imgPosition: 'center 6%',
+    imgScale: 1.0,
     quote: "Every single person who has seen the Nivala kit has said - the packaging and design are gorgeous!! All thanks to you guys for bringing this concept to life!"
   }
 ];
