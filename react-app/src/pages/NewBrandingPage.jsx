@@ -199,10 +199,71 @@ const BRAND_FAQS = [
     a: 'Yes — you can start with Brand-to-shelf now and add your custom website later as a clean phase 2 engagement once your visual identity is locked.',
   },
   {
-    q: 'Are prices in rupees and dollars?',
-    a: 'Yes. We display both ₹ INR (domestic billing) and $ USD (international billing) transparently so you can switch with one click.',
+    q: 'Are prices available in INR, USD and GBP?',
+    a: 'Yes. We display ₹ INR (domestic billing), $ USD, and £ GBP (international billing) transparently so you can switch with one click.',
   },
 ];
+
+const CURRENCY_OPTIONS = [
+  { code: 'USD', label: '$ USD' },
+  { code: 'GBP', label: '£ GBP' },
+  { code: 'INR', label: '₹ INR' },
+];
+
+const BRANDING_PRICES = {
+  INR: {
+    heroFrom: '₹4,75,000',
+    investMain: '₹ 4.75 – 7 LAKH',
+    investEq: '= $ 4,960 - $ 7,300 USD · £ 3,870 - £ 5,700 GBP',
+    shelf: '₹ 3,50,000',
+    shelfEq: '= $ 3,650 USD · £ 2,850 GBP',
+    market: '₹ 4,65,000',
+    marketEq: '= $ 4,850 USD · £ 3,830 GBP',
+    web: '₹ 1,15,000',
+  },
+  USD: {
+    heroFrom: '$4,960',
+    investMain: '$ 4,960 – 7,300',
+    investEq: '= ₹ 4.75 - ₹ 7 lakh',
+    shelf: '$ 3,650',
+    shelfEq: '= ₹ 3,50,000 INR',
+    market: '$ 4,850',
+    marketEq: '= ₹ 4,65,000 INR',
+    web: '$ 1,200',
+  },
+  GBP: {
+    heroFrom: '£3,870',
+    investMain: '£ 3,870 – 5,700',
+    investEq: '= ₹ 4.75 - ₹ 7 lakh',
+    shelf: '£ 2,850',
+    shelfEq: '= ₹ 3,50,000 INR',
+    market: '£ 3,830',
+    marketEq: '= ₹ 4,65,000 INR',
+    web: '£ 980',
+  },
+};
+
+function CurrencyCapsuleToggle({ currency, onChange, ariaLabel, compact = false }) {
+  return (
+    <div
+      className={`fv2-currency-toggle ${compact ? 'nbr-hero-currency-toggle' : ''}`}
+      role="group"
+      aria-label={ariaLabel}
+    >
+      {CURRENCY_OPTIONS.map((opt) => (
+        <button
+          key={opt.code}
+          type="button"
+          className={`fv2-currency-btn ${currency === opt.code ? 'is-active' : ''}`}
+          onClick={() => onChange(opt.code)}
+          aria-pressed={currency === opt.code}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function NewBrandingPage() {
   useSEO({
@@ -248,10 +309,18 @@ export default function NewBrandingPage() {
           <p className="nbr-hero-copy">
             We build distinctive brands for ambitious founders. From positioning and verbal identity to a complete visual system, we make every design decision accountable to your business ambition.
           </p>
-          <div className="fv2-mono nbr-hero-from">
-            BRAND IDENTITY ENGAGEMENTS FROM
-            <br />
-            {currency === 'USD' ? '$4,960' : '₹4,75,000'}
+          <div className="nbr-hero-from-row">
+            <div className="fv2-mono nbr-hero-from">
+              BRAND IDENTITY ENGAGEMENTS FROM
+              <br />
+              {(BRANDING_PRICES[currency] || BRANDING_PRICES.INR).heroFrom}
+            </div>
+            <CurrencyCapsuleToggle
+              currency={currency}
+              onChange={setCurrency}
+              ariaLabel="Hero currency toggle"
+              compact
+            />
           </div>
           <div className="nbr-hero-ctas">
             <Link to="/newquote?service=brand-identity" className="fv2-btn-lime">
@@ -551,32 +620,19 @@ export default function NewBrandingPage() {
                   Distinction.
                 </h2>
 
-                <div className="fv2-currency-toggle" role="group" aria-label="Investment currency toggle">
-                  <button
-                    type="button"
-                    className={`fv2-currency-btn ${currency === 'USD' ? 'is-active' : ''}`}
-                    onClick={() => setCurrency('USD')}
-                    aria-pressed={currency === 'USD'}
-                  >
-                    $ USD
-                  </button>
-                  <button
-                    type="button"
-                    className={`fv2-currency-btn ${currency === 'INR' ? 'is-active' : ''}`}
-                    onClick={() => setCurrency('INR')}
-                    aria-pressed={currency === 'INR'}
-                  >
-                    ₹ INR
-                  </button>
-                </div>
+                <CurrencyCapsuleToggle
+                  currency={currency}
+                  onChange={setCurrency}
+                  ariaLabel="Investment currency toggle"
+                />
               </div>
 
               <div className="nbr-price-banner">
                 <div className="nbr-price-big">
-                  {currency === 'USD' ? '$ 4,960 – 7,300' : '₹ 4.75 – 7 LAKH'}
+                  {(BRANDING_PRICES[currency] || BRANDING_PRICES.INR).investMain}
                 </div>
                 <div className="nbr-price-eq">
-                  {currency === 'USD' ? '= ₹ 4.75 - ₹ 7 lakh' : '= $ 4,960 - $ 7,300 USD'}
+                  {(BRANDING_PRICES[currency] || BRANDING_PRICES.INR).investEq}
                 </div>
               </div>
 
@@ -686,24 +742,11 @@ export default function NewBrandingPage() {
                 </h2>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div className="fv2-currency-toggle" role="group" aria-label="Sprint currency toggle">
-                  <button
-                    type="button"
-                    className={`fv2-currency-btn ${currency === 'USD' ? 'is-active' : ''}`}
-                    onClick={() => setCurrency('USD')}
-                    aria-pressed={currency === 'USD'}
-                  >
-                    $ USD
-                  </button>
-                  <button
-                    type="button"
-                    className={`fv2-currency-btn ${currency === 'INR' ? 'is-active' : ''}`}
-                    onClick={() => setCurrency('INR')}
-                    aria-pressed={currency === 'INR'}
-                  >
-                    ₹ INR
-                  </button>
-                </div>
+                <CurrencyCapsuleToggle
+                  currency={currency}
+                  onChange={setCurrency}
+                  ariaLabel="Sprint currency toggle"
+                />
                 <button
                   type="button"
                   className="nbr-modal-close"
@@ -723,10 +766,10 @@ export default function NewBrandingPage() {
                 </div>
                 <h3 className="nbr-tier-title">Invest in Distinction.</h3>
                 <div className="nbr-tier-price">
-                  {currency === 'USD' ? '$ 3,650' : '₹ 3,50,000'}
+                  {(BRANDING_PRICES[currency] || BRANDING_PRICES.INR).shelf}
                 </div>
                 <div className="nbr-price-eq">
-                  {currency === 'USD' ? '= ₹ 3,50,000 INR' : '= $ 3,650 USD'}
+                  {(BRANDING_PRICES[currency] || BRANDING_PRICES.INR).shelfEq}
                 </div>
                 <ul className="nbr-tier-list">
                   <li>Discovery, competitive analysis, positioning, story and personas.</li>
@@ -752,10 +795,10 @@ export default function NewBrandingPage() {
                 </div>
                 <h3 className="nbr-tier-title">Everthing + Website</h3>
                 <div className="nbr-tier-price">
-                  {currency === 'USD' ? '$ 4,850' : '₹ 4,65,000'}
+                  {(BRANDING_PRICES[currency] || BRANDING_PRICES.INR).market}
                 </div>
                 <div className="nbr-price-eq">
-                  {currency === 'USD' ? '= ₹ 4,65,000 INR' : '= $ 4,850 USD'}
+                  {(BRANDING_PRICES[currency] || BRANDING_PRICES.INR).marketEq}
                 </div>
                 <ul className="nbr-tier-list">
                   <li>Everything in Brand-to-shelf</li>
@@ -777,19 +820,19 @@ export default function NewBrandingPage() {
               <div className="nbr-eq-pill">
                 Brand-to-shelf
                 <br />
-                {currency === 'USD' ? '$ 3,650' : '₹ 3,50,000'}
+                {(BRANDING_PRICES[currency] || BRANDING_PRICES.INR).shelf}
               </div>
               <span className="nbr-eq-op">+</span>
               <div className="nbr-eq-pill">
                 Website
                 <br />
-                {currency === 'USD' ? '$ 1,200' : '₹ 1,15,000'}
+                {(BRANDING_PRICES[currency] || BRANDING_PRICES.INR).web}
               </div>
               <span className="nbr-eq-op">=</span>
               <div className="nbr-eq-pill">
                 Brand-to-market
                 <br />
-                {currency === 'USD' ? '$ 4,850' : '₹ 4,65,000'}
+                {(BRANDING_PRICES[currency] || BRANDING_PRICES.INR).market}
               </div>
             </div>
           </div>
