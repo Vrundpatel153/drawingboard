@@ -95,10 +95,10 @@
 
 .nsvc-specs-corner {
   position: absolute;
-  top: -1.5px;
-  right: -1.5px;
-  width: 34px;
-  height: 34px;
+  top: -2.5px;
+  right: -8px;
+  width: 31px;
+  height: 31px;
   pointer-events: none;
   z-index: 3;
   display: block;
@@ -217,10 +217,10 @@
 
 .nsvc-principle-corner {
   position: absolute;
-  top: -1.5px;
-  right: -1.5px;
-  width: 34px;
-  height: 34px;
+  top: -2.5px;
+  right: -8px;
+  width: 31px;
+  height: 31px;
   pointer-events: none;
   z-index: 3;
   display: block;

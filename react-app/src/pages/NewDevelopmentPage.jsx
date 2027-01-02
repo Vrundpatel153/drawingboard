@@ -501,12 +501,12 @@ export default function NewDevelopmentPage() {
               <svg
                 className="ndev-tech-corner-svg"
                 viewBox="0 0 36 36"
-                width="34"
-                height="34"
+                width="31"
+                height="31"
                 aria-hidden="true"
               >
                 <path
-                  d="M 3,0 H 33 Q 36,0 36,3 V 33 Q 36,36 33,33 L 3,3 Q 0,0 3,0 Z"
+                  d="M 4.5,1.0 L 31.5,1.1 Q 35.5,1.1 34.8,5.0 L 28.6,32.2 Q 27.6,36.2 25.0,33.0 L 1.6,4.8 Q -0.6,1.2 4.5,1.0 Z"
                   fill="#B091FD"
                 />
               </svg>
@@ -528,12 +528,12 @@ export default function NewDevelopmentPage() {
               <svg
                 className="ndev-tech-corner-svg"
                 viewBox="0 0 36 36"
-                width="34"
-                height="34"
+                width="31"
+                height="31"
                 aria-hidden="true"
               >
                 <path
-                  d="M 3,0 H 33 Q 36,0 36,3 V 33 Q 36,36 33,33 L 3,3 Q 0,0 3,0 Z"
+                  d="M 4.5,1.0 L 31.5,1.1 Q 35.5,1.1 34.8,5.0 L 28.6,32.2 Q 27.6,36.2 25.0,33.0 L 1.6,4.8 Q -0.6,1.2 4.5,1.0 Z"
                   fill="#B091FD"
                 />
               </svg>
