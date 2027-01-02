@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import V2TestimonialsSection from '../components/V2TestimonialsSection';
+import { optImg } from '../utils/optimizeMedia';
 import {
   MagnifyingGlassIcon,
   ChessKnightIcon,
@@ -13,52 +14,52 @@ import '../styles/figmaV2Shared.css';
 import './NewStudioPage.css';
 
 const CLIENT_AVATARS = [
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472768/drawingsboard/04-brand-pages/studio/studio_studio_about_04.jpg',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472792/drawingsboard/04-brand-pages/studio/studio_studio_about_05.jpg',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472772/drawingsboard/04-brand-pages/studio/studio_studio_about_06.jpg',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472767/drawingsboard/04-brand-pages/studio/studio_studio_about_07.webp',
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472768/drawingsboard/04-brand-pages/studio/studio_studio_about_04.jpg', 160),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472792/drawingsboard/04-brand-pages/studio/studio_studio_about_05.jpg', 160),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472772/drawingsboard/04-brand-pages/studio/studio_studio_about_06.jpg', 160),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472767/drawingsboard/04-brand-pages/studio/studio_studio_about_07.webp', 160),
 ];
 
 const TEAM_MEMBERS = [
   {
     name: 'Vinayak Agarwal',
     role: 'Founder',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472771/drawingsboard/04-brand-pages/studio/studio_studio_about_10.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472771/drawingsboard/04-brand-pages/studio/studio_studio_about_10.jpg', 500),
   },
   {
     name: 'RajLaxmi',
     role: 'Brand Designer & illustrator',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472773/drawingsboard/04-brand-pages/studio/studio_studio_about_12.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472773/drawingsboard/04-brand-pages/studio/studio_studio_about_12.jpg', 500),
   },
   {
     name: 'Ajit Biswas',
     role: 'Web & App Developer',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472773/drawingsboard/04-brand-pages/studio/studio_studio_about_13.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472773/drawingsboard/04-brand-pages/studio/studio_studio_about_13.jpg', 500),
   },
   {
     name: 'Vrund Patel',
     role: 'Web & App Developer',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472793/drawingsboard/04-brand-pages/studio/studio_vrund_patel.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472793/drawingsboard/04-brand-pages/studio/studio_vrund_patel.jpg', 500),
   },
   {
     name: 'Jane Taylor',
     role: 'UI/UX Designer',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472799/drawingsboard/04-brand-pages/studio/studio_studio_about_14.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472799/drawingsboard/04-brand-pages/studio/studio_studio_about_14.jpg', 500),
   },
   {
     name: 'Michael Wilson',
     role: 'Photographer',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472796/drawingsboard/04-brand-pages/studio/studio_studio_about_15.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472796/drawingsboard/04-brand-pages/studio/studio_studio_about_15.jpg', 500),
   },
   {
     name: 'Trisha Agarwal',
     role: 'Brand Designer',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472775/drawingsboard/04-brand-pages/studio/studio_studio_about_16.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472775/drawingsboard/04-brand-pages/studio/studio_studio_about_16.jpg', 500),
   },
   {
     name: 'Omisha Ghandi',
     role: 'Creative Head',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472758/drawingsboard/04-brand-pages/studio/studio_omisha_ghandi.webp',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472758/drawingsboard/04-brand-pages/studio/studio_omisha_ghandi.webp', 500),
   },
 ];
 
@@ -187,9 +188,10 @@ export default function NewStudioPage() {
 
             <div className="nstd-shoot-photo-wrap">
               <img
-                src="https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472779/drawingsboard/04-brand-pages/studio/studio_studio_about_09.jpg"
+                src={optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472779/drawingsboard/04-brand-pages/studio/studio_studio_about_09.jpg', 700)}
                 alt="Commercial food photography and packaging production"
                 className="nstd-shoot-photo"
+                decoding="async"
               />
             </div>
           </section>

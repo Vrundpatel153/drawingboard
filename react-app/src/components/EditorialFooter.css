@@ -207,14 +207,16 @@ footer.tdb-footer nav {
 }
 
 .tdb-footer .footer-wordmark {
-  font-size: clamp(28px, 8.3vw, 130px);
-  font-weight: 800;
-  letter-spacing: -0.075em;
-  line-height: 1.05;
-  color: #A99BF7 !important;
   padding: 0 0 24px;
-  opacity: 0.35;
   user-select: none;
+  line-height: 0;
+}
+
+.tdb-footer .footer-wordmark-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
 @media (max-width: 768px) {
@@ -239,7 +241,6 @@ footer.tdb-footer nav {
   }
 
   .tdb-footer .footer-wordmark {
-    font-size: clamp(24px, 7.5vw, 42px);
     padding-bottom: 16px;
   }
 

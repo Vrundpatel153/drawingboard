@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 @font-face {
   font-family: 'Naugh';
   src: url('/fonts/naugh/naugh.otf') format('opentype');
@@ -53,7 +51,7 @@
 }
 
 .newhome-root .d {
-  font-family: 'Big Shoulders Display', 'Bricolage Grotesque', Impact, sans-serif;
+  font-family: 'Big Shoulders Display', 'BigShouldersFallback', Impact, sans-serif;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.04em;
@@ -221,7 +219,7 @@
 }
 
 .newhome-root .hero h1 {
-  font-family: 'Big Shoulders Display', 'Bricolage Grotesque', sans-serif;
+  font-family: 'Big Shoulders Display', 'BigShouldersFallback', sans-serif;
   font-size: clamp(44px, 6.8vw, 88px);
   line-height: 0.9;
   letter-spacing: -0.03em;
@@ -397,6 +395,7 @@
 
 .newhome-root .nh-marquee-row {
   overflow: hidden;
+  height: 32px;
   margin-bottom: 14px;
   width: 100%;
 }
@@ -524,6 +523,7 @@
 /* Work Image Strip */
 .newhome-root .stripw {
   overflow: hidden;
+  min-height: calc(clamp(160px, 20vw, 280px) + 38px);
   border-bottom: 1.5px solid var(--ink);
   background: var(--paper);
 }

@@ -4,6 +4,7 @@ import useSEO from '../hooks/useSEO';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import { CONTACT_EMAIL, WHATSAPP_URL } from '../utils/siteConfig';
+import { optImg } from '../utils/optimizeMedia';
 import './NewHomePage.css';
 import './NewSprintPage.css';
 
@@ -88,14 +89,14 @@ const SPRINT_STAGES = [
 ];
 
 const STRIP_IMAGES = [
-  'https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471000/drawingsboard/01-case-studies/forte-luxury-architecture/forte_02.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471270/drawingsboard/01-case-studies/gusto-pottery/gusto_01.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471469/drawingsboard/01-case-studies/high-life-residences/high_life_04.jpg',
-  'https://framerusercontent.com/images/lDJGRw6ojn1T4R3Kty0DiGRtA.jpg',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472304/drawingsboard/01-case-studies/orient-developers/orient_page_04.jpg'
+  optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471000/drawingsboard/01-case-studies/forte-luxury-architecture/forte_02.png', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471270/drawingsboard/01-case-studies/gusto-pottery/gusto_01.png', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471469/drawingsboard/01-case-studies/high-life-residences/high_life_04.jpg', 560),
+  optImg('https://framerusercontent.com/images/lDJGRw6ojn1T4R3Kty0DiGRtA.jpg', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472304/drawingsboard/01-case-studies/orient-developers/orient_page_04.jpg', 560)
 ];
 
 function detectInitialCurrency() {
@@ -188,6 +189,7 @@ export default function NewSprintPage() {
     <div className="newhome-root newsprint-root">
       {/* Consistent V2 Navbar */}
       <V2Navbar />
+      <main>
 
       {/* Hero */}
       <section className="hero">
@@ -383,7 +385,7 @@ export default function NewSprintPage() {
         <div className="stripw">
           <div className="strip">
             {STRIP_IMAGES.concat(STRIP_IMAGES).map((src, i) => (
-              <span key={i}><img loading="lazy" src={src} alt={`Brand showcase ${i + 1}`} /></span>
+              <span key={i}><img src={src} alt={`Brand showcase ${i + 1}`} decoding="async" /></span>
             ))}
           </div>
         </div>
@@ -431,6 +433,7 @@ export default function NewSprintPage() {
           </form>
         </div>
       </section>
+      </main>
 
       <EditorialFooter />
     </div>

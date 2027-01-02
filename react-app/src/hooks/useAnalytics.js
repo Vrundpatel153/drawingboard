@@ -68,12 +68,31 @@ export default function useAnalytics() {
   const location = useLocation();
   const initialized = useRef(false);
 
-  // Initialize on first render
+  // Initialize GA4/GTM only after first user interaction or idle delay to keep initial paint fast
   useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;
-    if (GA_MEASUREMENT_ID)  initGA4(GA_MEASUREMENT_ID);
-    if (GTM_CONTAINER_ID)   initGTM(GTM_CONTAINER_ID);
+    window.dataLayer = window.dataLayer || [];
+
+    const boot = () => {
+      if (GA_MEASUREMENT_ID) initGA4(GA_MEASUREMENT_ID);
+      if (GTM_CONTAINER_ID) initGTM(GTM_CONTAINER_ID);
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) =>
+        window.removeEventListener(ev, boot)
+      );
+    };
+
+    const timer = setTimeout(boot, 3800);
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) =>
+      window.addEventListener(ev, boot, { once: true, passive: true })
+    );
+
+    return () => {
+      clearTimeout(timer);
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) =>
+        window.removeEventListener(ev, boot)
+      );
+    };
   }, []);
 
   // Send page_view on every route change

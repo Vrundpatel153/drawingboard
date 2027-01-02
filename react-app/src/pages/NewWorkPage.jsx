@@ -7,6 +7,7 @@ import useSEO from '../hooks/useSEO';
 import projectsData from '../data/projectsData.json';
 import saasProjectsData from '../data/saasProjectsData.json';
 import { SHIPPED_WEB_BUILDS } from '../data/webBuildsData';
+import { optImg } from '../utils/optimizeMedia';
 import './NewWorkPage.css';
 
 const FILTER_TABS = [
@@ -282,10 +283,11 @@ export default function NewWorkPage() {
                 <div className="nw-card-eyebrow">{eyebrow}</div>
                 <div className="nw-card-img-wrap">
                   <img
-                    src={proj.coverImage}
+                    src={optImg(proj.coverImage, 700)}
                     alt={title}
                     className="nw-card-img"
                     loading={idx < 6 ? 'eager' : 'lazy'}
+                    decoding="async"
                   />
                 </div>
                 <h2 className="nw-card-title">{title}</h2>

@@ -317,7 +317,6 @@ export default function NewPackagingPage() {
                         setDeckIdx((i) => (i + 1) % FORMAT_DECK.length);
                       }
                     }}
-                    aria-label="Next packaging format card"
                   >
                     <div className="npkg-deck-img-wrap">
                       <img src={activeDeck.img} alt={activeDeck.title.replace('\n', ' ')} />

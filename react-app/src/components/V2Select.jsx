@@ -31,7 +31,7 @@ export default function V2Select({ value, onChange, options, ariaLabel }) {
         className="v2-select-trigger"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={ariaLabel}
+        aria-label={`${selected?.label || ''} — ${ariaLabel}`}
         onClick={() => setOpen((o) => !o)}
       >
         <span>{selected?.label}</span>

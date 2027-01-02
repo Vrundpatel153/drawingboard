@@ -76,8 +76,19 @@ export default defineConfig({
     host: true,
   },
   build: {
-    sourcemap: false,
+    target: 'es2020',
+    sourcemap: true,
+    cssCodeSplit: true,
     chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/react-router')) {
+            return 'vendor-react';
+          }
+        }
+      }
+    }
   },
   // Ensure env vars are available
   envPrefix: 'VITE_',

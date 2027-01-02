@@ -5,6 +5,7 @@ import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import V2TestimonialsSection from '../components/V2TestimonialsSection';
 import { CoreIdentityIcon, AdditionalAppsIcon } from '../components/FigmaV2Illustrations';
+import { optImg } from '../utils/optimizeMedia';
 import '../styles/figmaV2Shared.css';
 import './NewBrandingPage.css';
 
@@ -48,14 +49,14 @@ const ROW3_LOGOS = [
 ];
 
 const SELECTED_WORK = [
-  { title: 'After8® Wellness', img: 'https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', slug: 'after8%C2%AE---reimagining-intimacy-for-a-new-generation.' },
-  { title: 'Dabbo Madrid', img: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', slug: 'dabbo-madrid-hot-dog-coffee-branding' },
-  { title: 'Forte Architecture', img: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471000/drawingsboard/01-case-studies/forte-luxury-architecture/forte_02.png', slug: 'forte-luxury-architecture-brand-identity' },
-  { title: 'Bonta Gelato', img: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', slug: 'bontà-gelato-luxury-packaging-identity' },
-  { title: 'Gusto Pottery', img: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471270/drawingsboard/01-case-studies/gusto-pottery/gusto_01.png', slug: 'gusto-pottery' },
-  { title: 'High Life Residences', img: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471469/drawingsboard/01-case-studies/high-life-residences/high_life_04.jpg', slug: 'high-life-residences' },
-  { title: 'Ajumma Kitchen', img: 'https://framerusercontent.com/images/lDJGRw6ojn1T4R3Kty0DiGRtA.jpg', slug: 'ajumma-kitchen-modern-asian-bistro' },
-  { title: 'Orient Developers', img: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472304/drawingsboard/01-case-studies/orient-developers/orient_page_04.jpg', slug: 'orient-developers' },
+  { title: 'After8® Wellness', img: optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 800), slug: 'after8%C2%AE---reimagining-intimacy-for-a-new-generation.' },
+  { title: 'Dabbo Madrid', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', 800), slug: 'dabbo-madrid-hot-dog-coffee-branding' },
+  { title: 'Forte Architecture', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471000/drawingsboard/01-case-studies/forte-luxury-architecture/forte_02.png', 800), slug: 'forte-luxury-architecture-brand-identity' },
+  { title: 'Bonta Gelato', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', 800), slug: 'bontà-gelato-luxury-packaging-identity' },
+  { title: 'Gusto Pottery', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471270/drawingsboard/01-case-studies/gusto-pottery/gusto_01.png', 800), slug: 'gusto-pottery' },
+  { title: 'High Life Residences', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471469/drawingsboard/01-case-studies/high-life-residences/high_life_04.jpg', 800), slug: 'high-life-residences' },
+  { title: 'Ajumma Kitchen', img: optImg('https://framerusercontent.com/images/lDJGRw6ojn1T4R3Kty0DiGRtA.jpg', 800), slug: 'ajumma-kitchen-modern-asian-bistro' },
+  { title: 'Orient Developers', img: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472304/drawingsboard/01-case-studies/orient-developers/orient_page_04.jpg', 800), slug: 'orient-developers' },
 ];
 
 const STAGES = [
@@ -293,9 +294,11 @@ export default function NewBrandingPage() {
                 {[...row, ...row].map((src, i) => (
                   <img
                     key={`${idx}-${i}`}
-                    src={src}
+                    src={optImg(src, { h: 52, upscale: true })}
                     alt="Client brand logo"
                     className="nbr-logo-img"
+                    height="26"
+                    decoding="async"
                   />
                 ))}
               </div>
@@ -332,7 +335,7 @@ export default function NewBrandingPage() {
           <div ref={workRailRef} className="nbr-work-rail">
             {SELECTED_WORK.map((work) => (
               <Link key={work.title} to={`/newwork/${work.slug}`} className="nbr-work-card">
-                <img src={work.img} alt={work.title} />
+                <img src={work.img} alt={work.title} decoding="async" />
                 <div className="nbr-work-card-title">{work.title}</div>
               </Link>
             ))}

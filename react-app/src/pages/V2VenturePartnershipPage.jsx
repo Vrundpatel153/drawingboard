@@ -5,6 +5,7 @@ import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import { VENTURE_LOGOS } from '../data/ventureLogos';
 import { CONTACT_EMAIL } from '../utils/siteConfig';
+import { optImg } from '../utils/optimizeMedia';
 import './V2VenturePartnershipPage.css';
 
 export default function V2VenturePartnershipPage() {
@@ -76,6 +77,7 @@ export default function V2VenturePartnershipPage() {
       {/* Global V2 Navbar with side burger drawer */}
       <V2Navbar />
 
+      <main>
       {/* Hero */}
       <section className="vp-hero">
         <div className="wrap">
@@ -292,7 +294,8 @@ export default function V2VenturePartnershipPage() {
               <span className="im hat">
                 <img
                   loading="lazy"
-                  src="https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png"
+                  decoding="async"
+                  src={optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 800)}
                   alt="After8® by The Drawing Board"
                 />
               </span>
@@ -310,7 +313,8 @@ export default function V2VenturePartnershipPage() {
               <span className="im hat">
                 <img
                   loading="lazy"
-                  src="https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg"
+                  decoding="async"
+                  src={optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', 800)}
                   alt="Dabbo by The Drawing Board"
                 />
               </span>
@@ -328,7 +332,8 @@ export default function V2VenturePartnershipPage() {
               <span className="im hat">
                 <img
                   loading="lazy"
-                  src="https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg"
+                  decoding="async"
+                  src={optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', 800)}
                   alt="Bontà by The Drawing Board"
                 />
               </span>
@@ -581,6 +586,7 @@ export default function V2VenturePartnershipPage() {
           </form>
         </div>
       </section>
+      </main>
 
       <EditorialFooter />
     </div>

@@ -9,7 +9,6 @@ const IMAGE_CACHE = 'tdb-images-v1';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
-  '/404.html',
   '/favicon.svg',
   '/site.webmanifest',
   '/logo.svg',

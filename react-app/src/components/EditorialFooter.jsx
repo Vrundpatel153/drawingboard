@@ -94,7 +94,27 @@ export default function EditorialFooter() {
         </div>
 
         <div className="footer-wordmark" aria-hidden="true">
-          THE DRAWING BOARD.
+          <svg
+            viewBox="0 0 1142 126"
+            width="100%"
+            preserveAspectRatio="xMinYMid meet"
+            role="presentation"
+            aria-hidden="true"
+            className="footer-wordmark-svg"
+          >
+            <text
+              x="0"
+              y="102"
+              fill="#A99BF7"
+              fillOpacity="0.35"
+              fontFamily="'Bricolage Grotesque', Arial, sans-serif"
+              fontWeight="800"
+              fontSize="106"
+              letterSpacing="-7.5"
+            >
+              THE DRAWING BOARD.
+            </text>
+          </svg>
         </div>
       </div>
     </footer>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import V2Navbar from '../components/V2Navbar';
 import EditorialFooter from '../components/EditorialFooter';
 import V2TestimonialsSection from '../components/V2TestimonialsSection';
+import { optImg, optVideo } from '../utils/optimizeMedia';
 import {
   BinocularsIcon,
   LayersStackIcon,
@@ -74,7 +75,7 @@ const DISCIPLINES = [
     eyebrow: 'FRONTEND & HIGH-CODE',
     num: '03',
     variant: 'is-white',
-    image: 'https://framerusercontent.com/images/uDdH4r3dDH0e0oPRnTJg7WFpE.webp?width=2404&height=1938',
+    image: optImg('https://framerusercontent.com/images/uDdH4r3dDH0e0oPRnTJg7WFpE.webp?width=2404&height=1938', 900),
     title: 'WEBSITE',
     desc: 'From high-impact marketing websites to custom website applications,we engineer digital products that load fast,scale cleanly,and deliver sub-second performance without sacrificing design integrity.',
     pricePill: 'From ₹1,43,145 ( $1,500 )',
@@ -86,7 +87,7 @@ const DISCIPLINES = [
     eyebrow: 'STRUCTURAL PACKAGING',
     num: '04',
     variant: 'is-green',
-    image: 'https://framerusercontent.com/images/RQJI69utdAxFprNWe2HKz94CqO0.webp?width=2100&height=1183',
+    image: optImg('https://framerusercontent.com/images/RQJI69utdAxFprNWe2HKz94CqO0.webp?width=2100&height=1183', 900),
     title: 'PRINT SPEC',
     desc: 'We engineer physical packaging systems that command retail shelves and elevate unboxing moments. From structural dielines to tactile foil debossing, we ensure your physical product matches your brand prestige.',
     pricePill: 'From ₹3,25,000 ( $3,400 )',
@@ -98,7 +99,7 @@ const DISCIPLINES = [
     eyebrow: 'SPATIAL BRANDING',
     num: '05',
     variant: 'is-white',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472759/drawingsboard/03-spatial-environments/spatial-general/spatial_general_cafe_interior.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472759/drawingsboard/03-spatial-environments/spatial-general/spatial_general_cafe_interior.jpg', 900),
     title: 'SPACES',
     desc: 'From the first sketch on paper to the spaces people remember. We translate brand identity into physical rooms,environmental graphics,material palettes,signage systems, and cohesive commercial experiences.',
     pricePill: 'From ₹5,45,000 ( $6,500 )',
@@ -247,8 +248,9 @@ export default function NewServicesPage() {
             <div className="nsvc-seneca-frame">
               <video
                 className="nsvc-seneca-video"
-                poster="https://res.cloudinary.com/f4xvzpqg/video/upload/so_0/drawingsboard/07-site-meta/ambient-video/site_ambient_services_reel_loop.jpg"
-                src="https://res.cloudinary.com/f4xvzpqg/video/upload/v1795473027/drawingsboard/07-site-meta/ambient-video/site_ambient_services_reel_loop.mp4"
+                poster={optImg('https://res.cloudinary.com/f4xvzpqg/video/upload/so_0/drawingsboard/07-site-meta/ambient-video/site_ambient_services_reel_loop.jpg', 900)}
+                src={optVideo('https://res.cloudinary.com/f4xvzpqg/video/upload/v1795473027/drawingsboard/07-site-meta/ambient-video/site_ambient_services_reel_loop.mp4', 960)}
+                preload="metadata"
                 autoPlay
                 loop
                 muted

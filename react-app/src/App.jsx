@@ -1,53 +1,64 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Home from './pages/Home';
-import Insights from './pages/Insights';
-import Services from './pages/Services';
-import Studio from './pages/Studio';
-import Work from './pages/Work';
-import WorkDetail from './pages/WorkDetail';
-import ServiceDetail from './pages/ServiceDetail';
-import BrandingPage from './pages/BrandingPage';
-import PackagingPage from './pages/PackagingPage';
-import DevelopmentPage from './pages/DevelopmentPage';
-import SaaSBrandingPage from './pages/SaaSBrandingPage';
-import SpatialBrandingPage from './pages/SpatialBrandingPage';
-import SpatialWork from './pages/SpatialWork';
-import Contact from './pages/Contact';
-import BlogDetail from './pages/BlogDetail';
-import LegalDetail from './pages/LegalDetail';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsOfService from './pages/TermsOfService';
-import Admin from './pages/Admin';
-import ThankYou from './pages/ThankYou';
-import BrandReadiness from './pages/BrandReadiness';
-import PricingPage from './pages/PricingPage';
-import NewPricingPage from './pages/NewPricingPage';
-import NewDevelopmentPage from './pages/NewDevelopmentPage';
-import NewHospitalityPage from './pages/NewHospitalityPage';
-import NewHomePage from './pages/NewHomePage';
-import NewContactPage from './pages/NewContactPage';
-import NewBrandingPage from './pages/NewBrandingPage';
-import NewSprintPage from './pages/NewSprintPage';
-import NewSaaSBrandingPage from './pages/NewSaaSBrandingPage';
-import NewQuotePage from './pages/NewQuotePage';
-import NewServicesPage from './pages/NewServicesPage';
-import NewStudioPage from './pages/NewStudioPage';
-import NewPackagingPage from './pages/NewPackagingPage';
-import NewVenturePage from './pages/NewVenturePage';
-import NewSpatialPage from './pages/NewSpatialPage';
-import NewThankYouPage from './pages/NewThankYouPage';
-import NewErrorPage from './pages/NewErrorPage';
-import NewWorkPage from './pages/NewWorkPage';
-import VenturePartnershipPage from './pages/VenturePartnershipPage';
-import V2VenturePartnershipPage from './pages/V2VenturePartnershipPage';
-import V2PageShell from './components/V2PageShell';
 import SmoothScroll from './components/SmoothScroll';
 import WhatsAppButton from './components/WhatsAppButton';
 import GlobalCTAInterceptor from './components/GlobalCTAInterceptor';
 import useAnalytics from './hooks/useAnalytics';
 import useSEO from './hooks/useSEO';
 import usePWA from './hooks/usePWA';
+
+const Home = lazy(() => import('./pages/Home'));
+const Insights = lazy(() => import('./pages/Insights'));
+const Services = lazy(() => import('./pages/Services'));
+const Studio = lazy(() => import('./pages/Studio'));
+const Work = lazy(() => import('./pages/Work'));
+const WorkDetail = lazy(() => import('./pages/WorkDetail'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const BrandingPage = lazy(() => import('./pages/BrandingPage'));
+const PackagingPage = lazy(() => import('./pages/PackagingPage'));
+const DevelopmentPage = lazy(() => import('./pages/DevelopmentPage'));
+const SaaSBrandingPage = lazy(() => import('./pages/SaaSBrandingPage'));
+const SpatialBrandingPage = lazy(() => import('./pages/SpatialBrandingPage'));
+const SpatialWork = lazy(() => import('./pages/SpatialWork'));
+const Contact = lazy(() => import('./pages/Contact'));
+const BlogDetail = lazy(() => import('./pages/BlogDetail'));
+const LegalDetail = lazy(() => import('./pages/LegalDetail'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./pages/TermsOfService'));
+const Admin = lazy(() => import('./pages/Admin'));
+const ThankYou = lazy(() => import('./pages/ThankYou'));
+const BrandReadiness = lazy(() => import('./pages/BrandReadiness'));
+const PricingPage = lazy(() => import('./pages/PricingPage'));
+const NewPricingPage = lazy(() => import('./pages/NewPricingPage'));
+const NewDevelopmentPage = lazy(() => import('./pages/NewDevelopmentPage'));
+const NewHospitalityPage = lazy(() => import('./pages/NewHospitalityPage'));
+const NewHomePage = lazy(() => import('./pages/NewHomePage'));
+const NewContactPage = lazy(() => import('./pages/NewContactPage'));
+const NewBrandingPage = lazy(() => import('./pages/NewBrandingPage'));
+const NewSprintPage = lazy(() => import('./pages/NewSprintPage'));
+const NewSaaSBrandingPage = lazy(() => import('./pages/NewSaaSBrandingPage'));
+const NewQuotePage = lazy(() => import('./pages/NewQuotePage'));
+const NewServicesPage = lazy(() => import('./pages/NewServicesPage'));
+const NewStudioPage = lazy(() => import('./pages/NewStudioPage'));
+const NewPackagingPage = lazy(() => import('./pages/NewPackagingPage'));
+const NewVenturePage = lazy(() => import('./pages/NewVenturePage'));
+const NewSpatialPage = lazy(() => import('./pages/NewSpatialPage'));
+const NewThankYouPage = lazy(() => import('./pages/NewThankYouPage'));
+const NewErrorPage = lazy(() => import('./pages/NewErrorPage'));
+const NewWorkPage = lazy(() => import('./pages/NewWorkPage'));
+const VenturePartnershipPage = lazy(() => import('./pages/VenturePartnershipPage'));
+const V2VenturePartnershipPage = lazy(() => import('./pages/V2VenturePartnershipPage'));
+const V2PageShell = lazy(() => import('./components/V2PageShell'));
+
+function RouteFallback() {
+  const isV2 = typeof window !== 'undefined' && (
+    window.location.pathname.startsWith('/new') ||
+    window.location.pathname.startsWith('/pricing') ||
+    window.location.pathname.startsWith('/investment') ||
+    window.location.pathname.startsWith('/v2')
+  );
+  return <div style={{ minHeight: '100vh', background: isV2 ? '#FCFAEF' : '#EFEBE2' }} aria-busy="true" />;
+}
 
 /* ── RouterAnalytics must live inside <Router> to access location context ── */
 function RouterAnalytics() {
@@ -66,6 +77,7 @@ export default function App() {
       <GlobalCTAInterceptor />
       <SmoothScroll>
         <div id="main">
+          <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
 
@@ -266,6 +278,7 @@ export default function App() {
             {/* Catch-all redirect to Home */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          </Suspense>
           <WhatsAppButton />
         </div>
       </SmoothScroll>

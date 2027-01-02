@@ -7,6 +7,7 @@ import V2Navbar from '../components/V2Navbar';
 import V2Select from '../components/V2Select';
 import EditorialFooter from '../components/EditorialFooter';
 import { clientTestimonials } from '../data/clientTestimonials';
+import { optImg, optVideo } from '../utils/optimizeMedia';
 import './NewHomePage.css';
 
 const WORDS = ['brands', 'packaging', 'websites', 'launches'];
@@ -57,7 +58,7 @@ const CASE_STUDIES = [
     category: 'Wellness',
     index: '01',
     description: 'Intimate care for a generation that’s done whispering. A full identity, packaging and digital system.',
-    image: 'https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png',
+    image: optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 900),
     spanClass: 's7',
     bg: '#D1D84E',
     color: '#2B2675',
@@ -69,7 +70,7 @@ const CASE_STUDIES = [
     category: 'Architecture',
     index: '02',
     description: 'A refined identity for an architecture and real estate practice: arch monogram, high-contrast serif, forest green and warm cream, from signage to shopping bags.',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471086/drawingsboard/01-case-studies/forte-luxury-architecture/forte_01.png',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471086/drawingsboard/01-case-studies/forte-luxury-architecture/forte_01.png', 900),
     spanClass: 's5',
     bg: '#A99BF7',
     color: '#2B2675',
@@ -81,7 +82,7 @@ const CASE_STUDIES = [
     category: 'Food & beverage',
     index: '03',
     description: 'Retro street food for Madrid: folding hot dog clamshells, carrier boxes, coffee cups and greaseproof paper, made to be held and photographed.',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', 900),
     spanClass: 's5',
     bg: '#FCFAEF',
     color: '#2B2675',
@@ -93,7 +94,7 @@ const CASE_STUDIES = [
     category: 'Real estate',
     index: '04',
     description: '“It’s High Life.” Light trails and architectural grids for a luxury residential tower, from gold-foil sales folios to a resident app.',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471371/drawingsboard/01-case-studies/high-life-residences/high_life_02.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471371/drawingsboard/01-case-studies/high-life-residences/high_life_02.jpg', 900),
     spanClass: 's7',
     bg: '#FCFAEF',
     color: '#2B2675',
@@ -105,7 +106,7 @@ const CASE_STUDIES = [
     category: 'Spatial',
     index: '05',
     description: 'Crafting spaces, building legacies. Spatial design, wayfinding, a corporate identity suite and a sales gallery system.',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472292/drawingsboard/01-case-studies/orient-developers/orient_page_02.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472292/drawingsboard/01-case-studies/orient-developers/orient_page_02.jpg', 900),
     spanClass: 's7',
     bg: '#D1D84E',
     color: '#2B2675',
@@ -117,7 +118,7 @@ const CASE_STUDIES = [
     category: 'Food & beverage',
     index: '06',
     description: 'Gelato from the great outdoors. Cascade mountain contours meet melting-gelato texture on bright, activewear-style packaging.',
-    image: 'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg',
+    image: optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', 900),
     spanClass: 's5',
     bg: '#A99BF7',
     color: '#2B2675',
@@ -126,14 +127,14 @@ const CASE_STUDIES = [
 ];
 
 const STRIP_IMAGES = [
-  'https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471086/drawingsboard/01-case-studies/forte-luxury-architecture/forte_01.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472292/drawingsboard/01-case-studies/orient-developers/orient_page_02.jpg',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471270/drawingsboard/01-case-studies/gusto-pottery/gusto_01.png',
-  'https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471371/drawingsboard/01-case-studies/high-life-residences/high_life_02.jpg',
-  'https://framerusercontent.com/images/lDJGRw6ojn1T4R3Kty0DiGRtA.jpg'
+  optImg('https://framerusercontent.com/images/GI9hs6gABp4QhAbVBk1Ej9TVE0.png', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471086/drawingsboard/01-case-studies/forte-luxury-architecture/forte_01.png', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470425/drawingsboard/01-case-studies/dabbo-madrid/dabbo_01.jpg', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795472292/drawingsboard/01-case-studies/orient-developers/orient_page_02.jpg', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795470037/drawingsboard/01-case-studies/bonta-gelato/bonta_01.jpg', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471270/drawingsboard/01-case-studies/gusto-pottery/gusto_01.png', 560),
+  optImg('https://res.cloudinary.com/f4xvzpqg/image/upload/v1795471371/drawingsboard/01-case-studies/high-life-residences/high_life_02.jpg', 560),
+  optImg('https://framerusercontent.com/images/lDJGRw6ojn1T4R3Kty0DiGRtA.jpg', 560)
 ];
 
 const STORY_DATA = [
@@ -182,8 +183,8 @@ const HOME_VIDEO_TESTIMONIALS = [
     id: 'rashika',
     name: 'Rashika Jain',
     role: 'CEO, Northbyte',
-    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0001_d7jsfz.jpg',
-    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0001_d7jsfz.mp4',
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0001_d7jsfz.jpg', 500),
+    videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0001_d7jsfz.mp4', 720),
     videoScale: 1.16,
     videoPos: 'center 42%'
   },
@@ -191,8 +192,8 @@ const HOME_VIDEO_TESTIMONIALS = [
     id: 'jagriti',
     name: 'Jagriti Bansal',
     role: "Owner, Shiba's Bar & kitchen",
-    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0000_anm7wf.jpg',
-    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0000_anm7wf.mp4',
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0000_anm7wf.jpg', 500),
+    videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0000_anm7wf.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'
   },
@@ -200,8 +201,8 @@ const HOME_VIDEO_TESTIMONIALS = [
     id: 'priya',
     name: 'Priya Sharma',
     role: 'Founder, Lumen Fine Jewellery',
-    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0003_kca11r.jpg',
-    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0003_kca11r.mp4',
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0003_kca11r.jpg', 500),
+    videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0003_kca11r.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'
   },
@@ -209,8 +210,8 @@ const HOME_VIDEO_TESTIMONIALS = [
     id: 'sarah',
     name: 'Sarah Halder',
     role: 'Product Lead, Sonar Platform',
-    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0002_xy7yox.jpg',
-    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0002_xy7yox.mp4',
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0002_xy7yox.jpg', 500),
+    videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0002_xy7yox.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'
   }
@@ -439,6 +440,7 @@ export default function NewHomePage() {
       {/* Header & Navigation */}
       <V2Navbar />
 
+      <main>
       {/* Hero Section */}
       <section className="hero">
         <div className="wrap">
@@ -496,6 +498,10 @@ export default function NewHomePage() {
                   <img
                     src={CASE_STUDIES[0].image}
                     alt="After8® brand identity and packaging"
+                    width="1685"
+                    height="933"
+                    fetchPriority="high"
+                    decoding="async"
                   />
                 </div>
                 <div className="hero-showcase-foot">
@@ -520,7 +526,7 @@ export default function NewHomePage() {
           <div className="nh-marquee-track fast">
             {ROW1_LOGOS.concat(ROW1_LOGOS).map((logo, i) => (
               <div key={i} className="nh-marquee-item">
-                <img src={logo} alt={`Trusted brand ${i + 1}`} loading="lazy" />
+                <img src={optImg(logo, { h: 52, upscale: true })} alt={`Trusted brand ${i + 1}`} height="26" decoding="async" />
               </div>
             ))}
           </div>
@@ -529,7 +535,7 @@ export default function NewHomePage() {
           <div className="nh-marquee-track rtl">
             {ROW2_LOGOS.concat(ROW2_LOGOS).map((logo, i) => (
               <div key={i} className="nh-marquee-item">
-                <img src={logo} alt={`Trusted brand ${i + 1}`} loading="lazy" />
+                <img src={optImg(logo, { h: 52, upscale: true })} alt={`Trusted brand ${i + 1}`} height="26" decoding="async" />
               </div>
             ))}
           </div>
@@ -538,7 +544,7 @@ export default function NewHomePage() {
           <div className="nh-marquee-track slow">
             {ROW3_LOGOS.concat(ROW3_LOGOS).map((logo, i) => (
               <div key={i} className="nh-marquee-item">
-                <img src={logo} alt={`Trusted brand ${i + 1}`} loading="lazy" />
+                <img src={optImg(logo, { h: 52, upscale: true })} alt={`Trusted brand ${i + 1}`} height="26" decoding="async" />
               </div>
             ))}
           </div>
@@ -556,7 +562,7 @@ export default function NewHomePage() {
       <div className="stripw" aria-hidden="true">
         <div className="strip">
           {[...STRIP_IMAGES, ...STRIP_IMAGES].map((src, i) => (
-            <img key={i} src={src} alt="Studio work preview" loading="lazy" />
+            <img key={i} src={src} alt="Studio work preview" width="320" height="240" decoding="async" />
           ))}
         </div>
       </div>
@@ -614,7 +620,7 @@ export default function NewHomePage() {
                   <span>{c.index}</span>
                 </div>
                 <div className="im" onClick={() => setActiveModalCase(c)}>
-                  <img loading="lazy" src={c.image} alt={`${c.title} case study`} />
+                  <img src={c.image} alt={`${c.title} case study`} width="430" height="269" decoding="async" />
                   <span className="im-hint mono">Click for Quick Preview ↗</span>
                 </div>
                 <div className="c-info">
@@ -846,6 +852,9 @@ export default function NewHomePage() {
                     src={t.image}
                     alt={`${t.name} — ${t.role}`}
                     className="nhp-founder-img"
+                    width="300"
+                    height="360"
+                    decoding="async"
                     style={{
                       objectPosition: t.imgPosition || 'center 25%',
                       transform: t.imgScale && t.imgScale !== 1 ? `scale(${t.imgScale})` : undefined,
@@ -904,6 +913,9 @@ export default function NewHomePage() {
                         src={vid.posterUrl}
                         alt={`${vid.name} — ${vid.role}`}
                         className="nhp-video-poster"
+                        width="300"
+                        height="360"
+                        decoding="async"
                         style={mediaStyle}
                       />
                       <button
@@ -1031,6 +1043,7 @@ export default function NewHomePage() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* Editorial Global Footer */}
       <EditorialFooter />

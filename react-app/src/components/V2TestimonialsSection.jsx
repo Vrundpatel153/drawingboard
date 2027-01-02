@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { clientTestimonials } from '../data/clientTestimonials';
+import { optImg, optVideo } from '../utils/optimizeMedia';
 import './V2TestimonialsSection.css';
 
 const FOUNDER_IDS = [
@@ -17,8 +18,8 @@ const VIDEO_TESTIMONIALS = [
     id: 'rashika',
     name: 'Rashika Jain',
     role: 'CEO, Northbyte',
-    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0001_d7jsfz.jpg',
-    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0001_d7jsfz.mp4',
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0001_d7jsfz.jpg', 500),
+    videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0001_d7jsfz.mp4', 720),
     videoScale: 1.16,
     videoPos: 'center 42%'
   },
@@ -26,8 +27,8 @@ const VIDEO_TESTIMONIALS = [
     id: 'jagriti',
     name: 'Jagriti Bansal',
     role: "Owner, Shiba's Bar & kitchen",
-    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0000_anm7wf.jpg',
-    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0000_anm7wf.mp4',
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0000_anm7wf.jpg', 500),
+    videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0000_anm7wf.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'
   },
@@ -35,8 +36,8 @@ const VIDEO_TESTIMONIALS = [
     id: 'priya',
     name: 'Priya Sharma',
     role: 'Founder, Lumen Fine Jewellery',
-    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0003_kca11r.jpg',
-    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0003_kca11r.mp4',
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0003_kca11r.jpg', 500),
+    videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0003_kca11r.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'
   },
@@ -44,8 +45,8 @@ const VIDEO_TESTIMONIALS = [
     id: 'sarah',
     name: 'Sarah Halder',
     role: 'Product Lead, Sonar Platform',
-    posterUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0002_xy7yox.jpg',
-    videoUrl: 'https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0002_xy7yox.mp4',
+    posterUrl: optImg('https://res.cloudinary.com/vkrgr9y0/video/upload/so_0/VID-20260727-WA0002_xy7yox.jpg', 500),
+    videoUrl: optVideo('https://res.cloudinary.com/vkrgr9y0/video/upload/VID-20260727-WA0002_xy7yox.mp4', 720),
     videoScale: 1,
     videoPos: 'center 22%'
   }
@@ -96,6 +97,9 @@ export default function V2TestimonialsSection() {
                   src={t.image}
                   alt={`${t.name} — ${t.role}`}
                   className="v2t-founder-img"
+                  width="300"
+                  height="360"
+                  decoding="async"
                   style={{
                     objectPosition: t.imgPosition || 'center 25%',
                     transform: t.imgScale && t.imgScale !== 1 ? `scale(${t.imgScale})` : undefined,
@@ -154,6 +158,9 @@ export default function V2TestimonialsSection() {
                       src={vid.posterUrl}
                       alt={`${vid.name} — ${vid.role}`}
                       className="v2t-video-poster"
+                      width="300"
+                      height="360"
+                      decoding="async"
                       style={mediaStyle}
                     />
                     <button
